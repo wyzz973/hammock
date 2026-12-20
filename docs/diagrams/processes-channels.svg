@@ -16,14 +16,15 @@
   <text x="190.0" y="514.5" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="600">目标应用</text>
   <text x="190.0" y="533.5" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">任意 macOS 应用</text>
   <rect x="430" y="100" width="260" height="274" rx="8" fill="#F6F8FA" stroke="#8C959F" stroke-width="1"/>
-  <text x="560.0" y="204.0" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="600">指挥进程</text>
-  <text x="560.0" y="223.0" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">Node · 会话时间线</text>
-  <text x="560.0" y="242.0" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">节拍调度</text>
-  <text x="560.0" y="261.0" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">安全闸门</text>
-  <text x="560.0" y="280.0" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">上下文管理</text>
+  <text x="560.0" y="194.5" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="600">指挥进程</text>
+  <text x="560.0" y="213.5" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">Node · 会话时间线</text>
+  <text x="560.0" y="232.5" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">节拍调度</text>
+  <text x="560.0" y="251.5" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">安全闸门</text>
+  <text x="560.0" y="270.5" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">上下文管理</text>
+  <text x="560.0" y="289.5" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">模型适配层</text>
   <rect x="800" y="100" width="260" height="84" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
   <text x="930.0" y="128.0" font-size="15" fill="#3C3489" text-anchor="middle" font-weight="600">模型服务</text>
-  <text x="930.0" y="147.0" font-size="12.5" fill="#534AB7" text-anchor="middle" font-weight="400">云端接口 · 流式</text>
+  <text x="930.0" y="147.0" font-size="12.5" fill="#534AB7" text-anchor="middle" font-weight="400">多家厂商 · 云端或本机</text>
   <text x="930.0" y="166.0" font-size="12.5" fill="#534AB7" text-anchor="middle" font-weight="400">规划、判定、意图</text>
   <rect x="800" y="290" width="260" height="84" rx="8" fill="#F6F8FA" stroke="#8C959F" stroke-width="1"/>
   <text x="930.0" y="318.0" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="600">聊天与设置窗口</text>

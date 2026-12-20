@@ -1,6 +1,6 @@
 # Skydive
 
-在 macOS 上做实时 computer use：你说话或打字，它在你眼前的桌面上操作应用，并且默认不占用你的真实鼠标。目标是达到并超过 OpenAI Skydive 这一类产品的体验。
+在 macOS 上做实时 computer use：你说话或打字，它在你眼前的桌面上操作应用，默认不占用你的真实鼠标，并且不绑定模型厂商。目标是达到并超过 OpenAI Skydive 这一类产品的体验。
 
 ![整体架构](docs/diagrams/architecture-overview.svg)
 
