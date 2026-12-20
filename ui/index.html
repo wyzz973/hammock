@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeepSeek Harness · 自动电脑操作</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <img src="/assets/icon.svg" alt="" class="brand-icon" width="26" height="26" />
+          <div class="brand-text">
+            <span class="brand-title">DeepSeek Harness</span>
+            <span class="brand-sub">Skydive · Computer Use</span>
+          </div>
+        </div>
+        <button id="btn-new-session" class="btn-icon" title="新建会话" aria-label="新建会话">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-section-label">会话</div>
+      <div id="session-list" class="session-list"></div>
+
+      <div id="active-apps-section" class="active-apps-section hidden">
+        <div class="sidebar-section-label">自动电脑操作</div>
+        <ul id="active-apps-list" class="active-apps-list"></ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="btn-nav-settings" class="sidebar-nav-btn">
+          <img src="/assets/icon.svg" alt="" width="18" height="18" />
+          <span class="sidebar-nav-label">自动电脑操作</span>
+          <span id="sidebar-perm-dot" class="status-dot" title="系统权限状态"></span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-area">
+      <!-- Conversation View -->
+      <section id="view-chat" class="view-chat">
+        <header class="topbar">
+          <div class="topbar-left">
+            <h1 id="chat-title" class="topbar-title">新会话</h1>
+            <span id="model-badge" class="pill-badge">deepseek-chat</span>
+            <span id="perm-warning-pill" class="pill-badge warn hidden" role="button" tabindex="0">需要授予系统权限</span>
+          </div>
+          <div class="topbar-actions">
+            <button id="btn-toggle-preview" class="btn btn-outline btn-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+              <span>实时预览</span>
+            </button>
+            <button id="btn-open-settings-top" class="btn btn-outline btn-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>插件设置</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="chat-body-split">
+          <div class="chat-column">
+            <div id="messages-scroll" class="messages-scroll">
+              <div id="messages-container" class="messages-container"></div>
+            </div>
+
+            <!-- In-Composer Slot: FirstUseNotice / ApplicationApproval / SystemInputApproval -->
+            <div id="composer-slot" class="composer-slot"></div>
+
+            <!-- Main Composer -->
+            <div class="composer-wrap">
+              <div class="composer-card">
+                <textarea
+                  id="composer-input"
+                  class="composer-input"
+                  rows="1"
+                  placeholder="告诉我你想让我帮你操作什么桌面应用…（Enter 发送，Shift+Enter 换行）"
+                ></textarea>
+                <div class="composer-toolbar">
+                  <div class="composer-hint">
+                    <span class="composer-tag">PTC · cua_run_code</span>
+                    <span id="composer-vision-tag" class="composer-tag muted">原生多模态</span>
+                  </div>
+                  <div class="composer-btns">
+                    <button id="btn-stop" class="btn btn-danger btn-sm hidden">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2.5"/></svg>
+                      <span>停止</span>
+                    </button>
+                    <button id="btn-send" class="btn-send" title="发送" aria-label="发送">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Window Preview Drawer -->
+          <aside id="preview-drawer" class="preview-drawer hidden">
+            <div class="preview-header">
+              <div class="preview-title-group">
+                <span class="preview-dot"></span>
+                <span id="preview-app-name" class="preview-title">实时窗口预览</span>
+              </div>
+              <div class="preview-actions">
+                <button id="btn-refresh-preview" class="btn btn-outline btn-xs">刷新</button>
+                <button id="btn-close-preview" class="btn-icon-xs" title="关闭预览">×</button>
+              </div>
+            </div>
+            <div id="preview-stage" class="preview-stage">
+              <div class="preview-empty">智能体操作应用窗口后，这里会实时显示窗口画面</div>
+            </div>
+            <div id="preview-meta" class="preview-meta"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- DSH Computer Use Settings & Permission Panel View -->
+      <section id="view-settings" class="view-settings hidden">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button id="btn-back-chat" class="btn btn-outline btn-sm">← 返回对话</button>
+            <div class="settings-crumb">插件 &nbsp;/&nbsp; <strong>自动电脑操作</strong></div>
+          </div>
+          <div class="topbar-actions">
+            <button id="btn-refresh-perms" class="btn btn-outline btn-sm">刷新状态</button>
+          </div>
+        </header>
+
+        <div class="settings-scroll">
+          <div class="settings-container">
+            <!-- Plugin Header -->
+            <div class="plugin-header-row">
+              <div class="plugin-header-info">
+                <img src="/assets/icon.svg" alt="" width="40" height="40" />
+                <div>
+                  <h2 class="plugin-title">自动电脑操作</h2>
+                  <p class="plugin-desc">允许智能体直接操作电脑上的应用程序。</p>
+                </div>
+              </div>
+              <label class="dsw-switch" title="启用自动电脑操作">
+                <input type="checkbox" id="toggle-enabled" checked />
+                <span class="dsw-switch-track"></span>
+              </label>
+            </div>
+
+            <!-- DSH Hero Preview Illustration -->
+            <div class="preview-hero">
+              <img src="/assets/preview.zh.svg" alt="自动电脑操作预览" class="preview-img" />
+            </div>
+
+            <!-- DSH PermissionPanel (exact CSS & copy) -->
+            <div id="permission-panels" class="panels">
+              <div class="guidance">
+                <p>自动化操作你选定的应用程序，且大多数情况下无需将应用切到前台。<strong class="introCaution">请确保目标应用允许自动化操作，并注意操作风险。</strong></p>
+                <p>建议配合 PTC 模式使用，让智能体在同一段代码中完成应用操作并调用其他工具。当前已默认启用 <code>cua_run_code</code> 持久化 TypeScript 引擎与原生 Metal 边框/虚拟指针动画。</p>
+              </div>
+
+              <!-- System Permissions Section -->
+              <section class="panel" aria-label="系统权限">
+                <h3>系统权限</h3>
+                <div id="perm-error-box" class="dangerNotice hidden" role="alert">
+                  <div class="noticeMain">
+                    <span class="dangerIcon">⚠</span>
+                    <div class="cautionBody">
+                      <p id="perm-error-title" class="cautionTitle"></p>
+                      <p>请尝试关闭并重新启用此插件，或检查 Skydive.app 是否已完成签名授权。</p>
+                    </div>
+                  </div>
+                  <button id="btn-perm-retry" class="btn btn-outline btn-sm">重试</button>
+                </div>
+                <p>自动电脑操作需要以下两项系统权限才能运行：</p>
+                <div id="perm-card" class="card">
+                  <!-- Populated dynamically with real Skydive.app icon + status -->
+                </div>
+              </section>
+
+              <!-- Preferences Section -->
+              <section class="panel" aria-label="偏好设置">
+                <h3>偏好设置</h3>
+                <div class="card">
+                  <div class="permission">
+                    <div>
+                      <strong>显示实时预览</strong>
+                      <p>智能体自动化操作应用时，在 DeepSeek Harness 中显示窗口实时预览。</p>
+                    </div>
+                    <label class="dsw-switch">
+                      <input type="checkbox" id="toggle-preview" />
+                      <span class="dsw-switch-track"></span>
+                    </label>
+                  </div>
+                  <div class="permission">
+                    <div>
+                      <strong>显示操作动画</strong>
+                      <p>为虚拟指针与目标窗口边框显示原生 Metal 动画效果。关闭后将切换为静态低动态模式以获得更快的执行速度。</p>
+                    </div>
+                    <label class="dsw-switch">
+                      <input type="checkbox" id="toggle-animations" />
+                      <span class="dsw-switch-track"></span>
+                    </label>
+                  </div>
+                  <div class="permission">
+                    <div>
+                      <strong>允许请求使用系统鼠标和键盘</strong>
+                      <p>允许智能体在会话中申请接管你的鼠标和键盘。每次会话仍需你手动确认后才会生效。</p>
+                    </div>
+                    <label class="dsw-switch">
+                      <input type="checkbox" id="toggle-system-input" />
+                      <span class="dsw-switch-track"></span>
+                    </label>
+                  </div>
+                  <div class="permission">
+                    <div>
+                      <strong>自动允许访问应用（跳过每次询问）</strong>
+                      <p>开启后智能体调用 <code>cua.getApp()</code> 时不再弹出按应用确认卡片，适合连续自动化调试。</p>
+                    </div>
+                    <label class="dsw-switch">
+                      <input type="checkbox" id="toggle-auto-approve" />
+                      <span class="dsw-switch-track"></span>
+                    </label>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Saved Application Permissions Section -->
+              <section class="panel" aria-label="已保存的应用权限">
+                <h3>已保存的应用权限</h3>
+                <div id="saved-apps-card" class="card">
+                  <p class="emptyState">暂无已保存的应用权限。</p>
+                </div>
+              </section>
+
+              <!-- Model & DeepSeek API Config Section -->
+              <section class="panel" aria-label="模型与 API 配置">
+                <h3>模型与 API 配置</h3>
+                <div class="card">
+                  <div class="form-grid">
+                    <label class="form-field">
+                      <span>API Key <em id="api-key-status" class="field-badge"></em></span>
+                      <input type="password" id="cfg-api-key" placeholder="留空保持当前已保存密钥，或输入新的 sk-..." autocomplete="off" />
+                    </label>
+                    <label class="form-field">
+                      <span>Base URL</span>
+                      <input type="text" id="cfg-base-url" placeholder="https://api.deepseek.com/v1" />
+                    </label>
+                    <label class="form-field">
+                      <span class="field-label-row">
+                        <span>模型选择（实时拉取自 <code>/v1/models</code>）</span>
+                        <button type="button" id="btn-refresh-models" class="btn btn-outline btn-xs">刷新模型列表</button>
+                      </span>
+                      <div id="remote-model-list" class="remote-model-list"></div>
+                      <input type="text" id="cfg-model" placeholder="deepseek-flash" />
+                    </label>
+                    <div class="form-actions">
+                      <button id="btn-save-api" class="btn btn-primary btn-sm">保存配置</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Risk Modal (exact DSH approvalRiskNotice) -->
+  <div id="risk-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>自动电脑操作风险提示</h3>
+        <button id="btn-close-risk" class="btn-icon-xs" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body">
+        <p>智能体只能访问你已授权的应用，并可在后台读取应用内容、操作应用。</p>
+        <p>网络游戏、即时通讯等应用可能对自动化操作有所限制。违反相关规则可能导致你在该应用中的账号被暂停使用或封禁。</p>
+        <p>请自行承担使用风险。如需停止自动化操作，可随时点击 DeepSeek Harness 中的停止按钮。</p>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-ok-risk" class="btn btn-primary btn-sm">我知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox -->
+  <div id="lightbox" class="lightbox hidden">
+    <img id="lightbox-img" alt="截图预览" />
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

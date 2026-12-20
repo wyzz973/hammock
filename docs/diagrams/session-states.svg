@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 596" width="1120" height="596" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif'>
+  <rect width="1120" height="596" rx="14" fill="#FFFFFF"/>
+  <rect x="0.5" y="0.5" width="1119" height="595" rx="13.5" fill="none" stroke="#D0D7DE"/>
+  <rect x="40" y="28" width="4" height="22" rx="2" fill="#0F6E56"/>
+  <text x="54.0" y="45.0" font-size="18" fill="#1F2328" text-anchor="start" font-weight="600">会话状态</text>
+  <text x="54.0" y="68.0" font-size="13" fill="#57606A" text-anchor="start" font-weight="400">一次会话里外壳显示的状态，以及什么事件让它切换</text>
+  <rect x="60" y="270" width="150" height="64" rx="8" fill="#F6F8FA" stroke="#8C959F" stroke-width="1"/>
+  <text x="135.0" y="297.5" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="600">待命</text>
+  <text x="135.0" y="316.5" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">悬浮球收起</text>
+  <rect x="270" y="270" width="150" height="64" rx="8" fill="#F6F8FA" stroke="#8C959F" stroke-width="1"/>
+  <text x="345.0" y="297.5" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="600">聆听</text>
+  <text x="345.0" y="316.5" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">边说边出字</text>
+  <rect x="480" y="270" width="150" height="64" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+  <text x="555.0" y="297.5" font-size="15" fill="#085041" text-anchor="middle" font-weight="600">规划</text>
+  <text x="555.0" y="316.5" font-size="12.5" fill="#0F6E56" text-anchor="middle" font-weight="400">等模型出动作</text>
+  <rect x="690" y="270" width="150" height="64" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+  <text x="765.0" y="297.5" font-size="15" fill="#085041" text-anchor="middle" font-weight="600">执行</text>
+  <text x="765.0" y="316.5" font-size="12.5" fill="#0F6E56" text-anchor="middle" font-weight="400">逐步守卫派发</text>
+  <rect x="900" y="270" width="150" height="64" rx="8" fill="#F6F8FA" stroke="#8C959F" stroke-width="1"/>
+  <text x="975.0" y="297.5" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="600">核对完成</text>
+  <text x="975.0" y="316.5" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">回执和画面为证</text>
+  <rect x="585" y="130" width="150" height="64" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="1"/>
+  <text x="660.0" y="157.5" font-size="15" fill="#633806" text-anchor="middle" font-weight="600">等待确认</text>
+  <text x="660.0" y="176.5" font-size="12.5" fill="#854F0B" text-anchor="middle" font-weight="400">发送、删除、支付</text>
+  <rect x="725" y="410" width="150" height="64" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="1"/>
+  <text x="800.0" y="437.5" font-size="15" fill="#633806" text-anchor="middle" font-weight="600">已让出</text>
+  <text x="800.0" y="456.5" font-size="12.5" fill="#854F0B" text-anchor="middle" font-weight="400">保留现场，等你发话</text>
+  <rect x="910" y="410" width="150" height="64" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="1"/>
+  <text x="985.0" y="437.5" font-size="15" fill="#712B13" text-anchor="middle" font-weight="600">已停止</text>
+  <text x="985.0" y="456.5" font-size="12.5" fill="#993C1D" text-anchor="middle" font-weight="400">任何状态按两次 Esc</text>
+  <polyline points="212.0,302.0 268.0,302.0" fill="none" stroke="#6E7781" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="268.0,302.0 260.2,305.5 260.2,298.5" fill="#6E7781"/>
+  <rect x="204.8" y="247.5" width="70.5" height="17.5" fill="#FFFFFF"/>
+  <text x="240.0" y="259.0" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">热键或开口</text>
+  <polyline points="422.0,302.0 478.0,302.0" fill="none" stroke="#6E7781" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="478.0,302.0 470.2,305.5 470.2,298.5" fill="#6E7781"/>
+  <rect x="421.0" y="247.5" width="58.0" height="17.5" fill="#FFFFFF"/>
+  <text x="450.0" y="259.0" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">意图完整</text>
+  <polyline points="632.0,302.0 688.0,302.0" fill="none" stroke="#6E7781" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="688.0,302.0 680.2,305.5 680.2,298.5" fill="#6E7781"/>
+  <rect x="624.8" y="247.5" width="70.5" height="17.5" fill="#FFFFFF"/>
+  <text x="660.0" y="259.0" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">动作过闸门</text>
+  <polyline points="842.0,302.0 898.0,302.0" fill="none" stroke="#6E7781" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="898.0,302.0 890.2,305.5 890.2,298.5" fill="#6E7781"/>
+  <rect x="841.0" y="247.5" width="58.0" height="17.5" fill="#FFFFFF"/>
+  <text x="870.0" y="259.0" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">声明完成</text>
+  <polyline points="555.0,268.0 555.0,162.0 583.0,162.0" fill="none" stroke="#6E7781" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="583.0,162.0 575.2,165.5 575.2,158.5" fill="#6E7781"/>
+  <rect x="559.0" y="220.5" width="83.0" height="17.5" fill="#FFFFFF"/>
+  <text x="563.0" y="232.0" font-size="12.5" fill="#57606A" text-anchor="start" font-weight="400">命中风险规则</text>
+  <polyline points="737.0,162.0 765.0,162.0 765.0,267.0" fill="none" stroke="#6E7781" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="765.0,267.0 761.5,259.2 768.5,259.2" fill="#6E7781"/>
+  <rect x="769.0" y="220.5" width="108.0" height="17.5" fill="#FFFFFF"/>
+  <text x="773.0" y="232.0" font-size="12.5" fill="#57606A" text-anchor="start" font-weight="400">批准或倒计时结束</text>
+  <polyline points="975.0,268.0 975.0,102.0 500.0,102.0 500.0,267.0" fill="none" stroke="#6E7781" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="500.0,267.0 496.5,259.2 503.5,259.2" fill="#6E7781"/>
+  <rect x="676.8" y="82.5" width="120.5" height="17.5" fill="#FFFFFF"/>
+  <text x="737.0" y="94.0" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">证据不足，继续规划</text>
+  <polyline points="720.0,336.0 720.0,362.0 555.0,362.0 555.0,337.0" fill="none" stroke="#6E7781" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="555.0,337.0 558.5,344.8 551.5,344.8" fill="#6E7781"/>
+  <rect x="570.5" y="369.5" width="133.0" height="17.5" fill="#FFFFFF"/>
+  <text x="637.0" y="381.0" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">本批结束或被守卫拒绝</text>
+  <polyline points="800.0,336.0 800.0,407.0" fill="none" stroke="#6E7781" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="800.0,407.0 796.5,399.2 803.5,399.2" fill="#6E7781"/>
+  <rect x="804.0" y="374.5" width="120.5" height="17.5" fill="#FFFFFF"/>
+  <text x="808.0" y="386.0" font-size="12.5" fill="#57606A" text-anchor="start" font-weight="400">你碰了被操作的窗口</text>
+  <polyline points="723.0,442.0 520.0,442.0 520.0,337.0" fill="none" stroke="#6E7781" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="520.0,337.0 523.5,344.8 516.5,344.8" fill="#6E7781"/>
+  <rect x="561.8" y="449.5" width="120.5" height="17.5" fill="#FFFFFF"/>
+  <text x="622.0" y="461.0" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">你说继续，重新观察</text>
+  <polyline points="1052.0,302.0 1084.0,302.0 1084.0,540.0 135.0,540.0 135.0,337.0" fill="none" stroke="#6E7781" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="135.0,337.0 138.5,344.8 131.5,344.8" fill="#6E7781"/>
+  <rect x="506.0" y="547.5" width="108.0" height="17.5" fill="#FFFFFF"/>
+  <text x="560.0" y="559.0" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">有证据，任务结束</text>
+  <polyline points="985.0,476.0 985.0,540.0" fill="none" stroke="#6E7781" stroke-width="1.4" stroke-linejoin="round"/>
+  <rect x="989.0" y="502.5" width="83.0" height="17.5" fill="#FFFFFF"/>
+  <text x="993.0" y="514.0" font-size="12.5" fill="#57606A" text-anchor="start" font-weight="400">释放按住的键</text>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 600" width="1120" height="600" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif'>
+  <rect width="1120" height="600" rx="14" fill="#FFFFFF"/>
+  <rect x="0.5" y="0.5" width="1119" height="599" rx="13.5" fill="none" stroke="#D0D7DE"/>
+  <rect x="40" y="28" width="4" height="22" rx="2" fill="#0F6E56"/>
+  <text x="54.0" y="45.0" font-size="18" fill="#1F2328" text-anchor="start" font-weight="600">进程与通道</text>
+  <text x="54.0" y="68.0" font-size="13" fill="#57606A" text-anchor="start" font-weight="400">三个本机进程各管一件事；停止信号不经过指挥进程</text>
+  <rect x="60" y="100" width="260" height="84" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+  <text x="190.0" y="128.0" font-size="15" fill="#085041" text-anchor="middle" font-weight="600">外壳进程</text>
+  <text x="190.0" y="147.0" font-size="12.5" fill="#0F6E56" text-anchor="middle" font-weight="400">Swift · 由动画进程扩展</text>
+  <text x="190.0" y="166.0" font-size="12.5" fill="#0F6E56" text-anchor="middle" font-weight="400">悬浮球、光标、标注、语音</text>
+  <rect x="60" y="290" width="260" height="84" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+  <text x="190.0" y="318.0" font-size="15" fill="#085041" text-anchor="middle" font-weight="600">驱动进程</text>
+  <text x="190.0" y="337.0" font-size="12.5" fill="#0F6E56" text-anchor="middle" font-weight="400">Swift helper · 持有系统权限</text>
+  <text x="190.0" y="356.0" font-size="12.5" fill="#0F6E56" text-anchor="middle" font-weight="400">观察、守卫执行、派发</text>
+  <rect x="60" y="484" width="260" height="70" rx="8" fill="#F6F8FA" stroke="#8C959F" stroke-width="1"/>
+  <text x="190.0" y="514.5" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="600">目标应用</text>
+  <text x="190.0" y="533.5" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">任意 macOS 应用</text>
+  <rect x="430" y="100" width="260" height="274" rx="8" fill="#F6F8FA" stroke="#8C959F" stroke-width="1"/>
+  <text x="560.0" y="204.0" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="600">指挥进程</text>
+  <text x="560.0" y="223.0" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">Node · 会话时间线</text>
+  <text x="560.0" y="242.0" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">节拍调度</text>
+  <text x="560.0" y="261.0" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">安全闸门</text>
+  <text x="560.0" y="280.0" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">上下文管理</text>
+  <rect x="800" y="100" width="260" height="84" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+  <text x="930.0" y="128.0" font-size="15" fill="#3C3489" text-anchor="middle" font-weight="600">模型服务</text>
+  <text x="930.0" y="147.0" font-size="12.5" fill="#534AB7" text-anchor="middle" font-weight="400">云端接口 · 流式</text>
+  <text x="930.0" y="166.0" font-size="12.5" fill="#534AB7" text-anchor="middle" font-weight="400">规划、判定、意图</text>
+  <rect x="800" y="290" width="260" height="84" rx="8" fill="#F6F8FA" stroke="#8C959F" stroke-width="1"/>
+  <text x="930.0" y="318.0" font-size="15" fill="#1F2328" text-anchor="middle" font-weight="600">聊天与设置窗口</text>
+  <text x="930.0" y="337.0" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">WebView · 次要界面</text>
+  <text x="930.0" y="356.0" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">历史、设置、权限</text>
+  <polyline points="322.0,127.0 428.0,127.0" fill="none" stroke="#6E7781" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="428.0,127.0 420.2,130.5 420.2,123.5" fill="#6E7781"/>
+  <rect x="339.8" y="106.5" width="70.5" height="17.5" fill="#FFFFFF"/>
+  <text x="375.0" y="118.0" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">意图与接管</text>
+  <polyline points="428.0,159.0 322.0,159.0" fill="none" stroke="#6E7781" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="322.0,159.0 329.8,155.5 329.8,162.5" fill="#6E7781"/>
+  <rect x="333.5" y="166.5" width="83.0" height="17.5" fill="#FFFFFF"/>
+  <text x="375.0" y="178.0" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">光标标注字幕</text>
+  <polyline points="322.0,317.0 428.0,317.0" fill="none" stroke="#6E7781" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="428.0,317.0 420.2,320.5 420.2,313.5" fill="#6E7781"/>
+  <rect x="327.2" y="296.5" width="95.5" height="17.5" fill="#FFFFFF"/>
+  <text x="375.0" y="308.0" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">回执、帧、事件</text>
+  <polyline points="428.0,349.0 322.0,349.0" fill="none" stroke="#6E7781" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="322.0,349.0 329.8,345.5 329.8,352.5" fill="#6E7781"/>
+  <rect x="352.2" y="356.5" width="45.5" height="17.5" fill="#FFFFFF"/>
+  <text x="375.0" y="368.0" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">动作批</text>
+  <polyline points="692.0,127.0 798.0,127.0" fill="none" stroke="#6E7781" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="798.0,127.0 790.2,130.5 790.2,123.5" fill="#6E7781"/>
+  <rect x="703.5" y="106.5" width="83.0" height="17.5" fill="#FFFFFF"/>
+  <text x="745.0" y="118.0" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">观察包与事件</text>
+  <polyline points="798.0,159.0 692.0,159.0" fill="none" stroke="#6E7781" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="692.0,159.0 699.8,155.5 699.8,162.5" fill="#6E7781"/>
+  <rect x="722.2" y="166.5" width="45.5" height="17.5" fill="#FFFFFF"/>
+  <text x="745.0" y="178.0" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">动作流</text>
+  <polyline points="798.0,332.0 692.0,332.0" fill="none" stroke="#6E7781" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="692.0,332.0 699.8,328.5 699.8,335.5" fill="#6E7781"/>
+  <polygon points="798.0,332.0 790.2,335.5 790.2,328.5" fill="#6E7781"/>
+  <rect x="710.5" y="311.5" width="69.0" height="17.5" fill="#FFFFFF"/>
+  <text x="745.0" y="323.0" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">本机 HTTP</text>
+  <rect x="709.8" y="340.5" width="70.5" height="17.5" fill="#FFFFFF"/>
+  <text x="745.0" y="352.0" font-size="12.5" fill="#57606A" text-anchor="middle" font-weight="400">带令牌校验</text>
+  <polyline points="190.0,186.0 190.0,287.0" fill="none" stroke="#C2410C" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <polygon points="190.0,287.0 186.5,279.2 193.5,279.2" fill="#C2410C"/>
+  <rect x="196.0" y="229.5" width="58.0" height="17.5" fill="#FFFFFF"/>
+  <text x="200.0" y="241.0" font-size="12.5" fill="#C2410C" text-anchor="start" font-weight="400">带外停止</text>
+  <polyline points="110.0,376.0 110.0,481.0" fill="none" stroke="#6E7781" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="110.0,481.0 106.5,473.2 113.5,473.2" fill="#6E7781"/>
+  <polyline points="150.0,482.0 150.0,377.0" fill="none" stroke="#6E7781" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="150.0,377.0 153.5,384.8 146.5,384.8" fill="#6E7781"/>
+  <rect x="160.0" y="412.5" width="153.0" height="17.5" fill="#FFFFFF"/>
+  <text x="164.0" y="424.0" font-size="12.5" fill="#57606A" text-anchor="start" font-weight="400">向下：AX 动作与定向事件</text>
+  <rect x="160.0" y="434.5" width="133.0" height="17.5" fill="#FFFFFF"/>
+  <text x="164.0" y="446.0" font-size="12.5" fill="#57606A" text-anchor="start" font-weight="400">向上：画面与元素变化</text>
+</svg>
