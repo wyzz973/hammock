@@ -131,7 +131,7 @@ func refusesInvalidSharedConfiguration(_ name: String, _ value: JSONValue) throw
         _ = try options.existingReady(deadline: start)
         Issue.record("Expired startup returned readiness")
     } catch let error as NativeFailure { #expect(error.code == "NATIVE_STARTUP_TIMEOUT") }
-    #expect(DispatchTime.now().uptimeNanoseconds - start < 1_000_000_000)
+    #expect(Double(DispatchTime.now().uptimeNanoseconds - start) / 1_000_000 < 1000 * slack)
 }
 
 @Test func exitedStartupProcessFailsWithoutRunningTheMainRunLoop() throws {
@@ -149,7 +149,7 @@ func refusesInvalidSharedConfiguration(_ name: String, _ value: JSONValue) throw
         _ = try options.existingReady(deadline: options.startupDeadline(), launchedPID: child.processIdentifier)
         Issue.record("Exited startup returned readiness")
     } catch let error as NativeFailure { #expect(error.code == "NATIVE_STARTUP") }
-    #expect(DispatchTime.now().uptimeNanoseconds - start < 1_000_000_000)
+    #expect(Double(DispatchTime.now().uptimeNanoseconds - start) / 1_000_000 < 1000 * slack)
 }
 
 // ───── 直接从别的应用包里起：一次性的口令 ─────

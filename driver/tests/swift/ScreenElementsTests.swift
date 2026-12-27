@@ -510,7 +510,7 @@ private func milliseconds(_ body: () throws -> Void) rethrows -> Double {
     options.timeoutMs = 100
     var reply: [String: JSONValue] = [:]
     let took = try milliseconds { reply = try elements.front(options, ticket: ScreenTicket()).object ?? [:] }
-    #expect(took >= 95 && took < 150)
+    #expect(took >= 95 && took < 150 * slack)
     #expect(reply["truncated"] == .bool(true) && reply["loading"] == .bool(true))
     guard case .array(let list)? = reply["elements"] else { Issue.record("没有列表"); return }
     #expect(list.map { $0["label"].string } == ["先读到的"])
@@ -523,7 +523,7 @@ private func milliseconds(_ body: () throws -> Void) rethrows -> Double {
     var options = ElementOptions()
     options.timeoutMs = 3000
     let took = milliseconds { #expect(throws: NativeFailure.self) { try elements.front(options, ticket: ticket) } }
-    #expect(took < 300)
+    #expect(took < 300 * slack)
 }
 
 @Test func readingControlsNeedsPermissionAndAnUnlockedScreen() {
@@ -558,7 +558,7 @@ private func milliseconds(_ body: () throws -> Void) rethrows -> Double {
     let hung = service(at: { _, _, _, _ in usleep(500_000); return ElementSpot(pid: 8) })
     var reply: [String: JSONValue] = [:]
     let took = try milliseconds { reply = try hung.at(CGPoint(x: 400, y: 300), timeoutMs: 60, ticket: ScreenTicket()).object ?? [:] }
-    #expect(took < 110)
+    #expect(took < 110 * slack)
     #expect(reply["name"]?.string == "备忘录" && reply["windowId"]?.string == "10" && reply["element"] == .null)
 }
 

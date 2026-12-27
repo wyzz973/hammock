@@ -25,11 +25,14 @@ struct SettingsModelTests {
     @Test func 先照改好的样子画() async {
         let service = FakeSettings(SampleStatus.deepseek.status), model = model(service)
         await model.load()
-        service.delay = .milliseconds(40)
+        service.hold = true
         model.change(.screenKeepAwake(false), .voiceSound(false))
-        await until { model.status?.settings.screenKeepAwake.using == false }
+        await until { !service.held.isEmpty }
+        #expect(model.status?.settings.screenKeepAwake.using == false)
         #expect(service.now.settings.screenKeepAwake.using, "那头还没答，画面已经变了")
         #expect(model.status?.voice.sound == false)
+        service.hold = false
+        service.release()
         await until { restarts.count == 1 }
         #expect(!service.now.settings.screenKeepAwake.using)
         #expect(model.status?.settings.screenKeepAwake.from == .config)
@@ -232,16 +235,20 @@ struct ConnectingTests {
     }
 
     @Test func 一步一步试再存() async {
-        service.delay = .milliseconds(40)
+        service.hold = true
         let one = home.connecting(.model, to: "openai")
         one.key = "fake-openai-key"
         one.model = "gpt-6.2-astra"
         var seen: [Int] = [], stored: (String, String?)?
         one.tryAndSave { stored = ($0.id, $1) }
-        await until {
-            if case .trying(let steps) = one.phase, seen.last != steps.count { seen.append(steps.count) }
-            return stored != nil
+        for step in service.steps {
+            await until { !service.held.isEmpty }
+            guard case .trying(let steps) = one.phase, !service.held.isEmpty else { Issue.record("停在 \(one.phase)"); return }
+            seen.append(steps.count)
+            service.hold = step != service.steps.last
+            service.release()
         }
+        await until { stored != nil }
         #expect(seen == [0, 1, 2], "走一步说一步，最后一步和结果一起到")
         #expect(stored?.0 == "openai")
         #expect(stored?.1 == "gpt-6.2-astra", "自带的模型不另存一份")
@@ -266,13 +273,17 @@ struct ConnectingTests {
     }
 
     @Test func 半路取消() async throws {
-        service.delay = .milliseconds(60)
+        service.hold = true
         let one = home.connecting(.model, to: "openai")
         one.key = "fake-openai-key"
         one.tryAndSave { _, _ in Issue.record("取消了") }
-        await until { if case .trying(let steps) = one.phase { steps.count == 1 } else { false } }
+        await until { !service.held.isEmpty }
+        service.release()
+        await until { !service.held.isEmpty }
+        guard case .trying(let steps) = one.phase, steps.count == 1, !service.held.isEmpty else { Issue.record("停在 \(one.phase)"); return }
         one.cancel()
         #expect(one.phase == .idle)
+        service.release()
         try await Task.sleep(for: .milliseconds(250))
         #expect(one.phase == .idle, "晚到的结果不算")
         #expect(one.key == "fake-openai-key", "取消的是这一次试，填的还在")

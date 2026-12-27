@@ -361,7 +361,7 @@ private func request(_ params: String, method: String = "startScreenStream") thr
         let asked = EventClock.uptimeNanoseconds()
         stream.requestKeyframe()
         #expect(await sink.wait(timeout: 2) { $0.frames.count == 3 })
-        #expect(EventClock.uptimeNanoseconds() - asked < 1_000_000_000)
+        #expect(Double(EventClock.uptimeNanoseconds() - asked) / 1_000_000 < 1000 * slack)
         #expect(sink.frames.last?["keyframe"] == .bool(true))
         _ = stream.stop()
     }

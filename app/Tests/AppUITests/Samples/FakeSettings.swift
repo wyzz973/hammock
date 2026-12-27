@@ -13,7 +13,7 @@ public final class FakeSettings: SettingsService {
     public private(set) var drafts: [ConnectionDraft] = []
     /// 每一问等多久才答。
     public var delay: Duration = .zero
-    /// 按住不答的那几问。hold 是真的时候，问一个按一个，release 放最早的那个。
+    /// 按住不答的那几问。hold 是真的时候，问一个按一个，release 放最早的那个。测试是走一步按一次。
     public var hold = false
     public private(set) var held: [CheckedContinuation<Void, Never>] = []
     public func release() { held.removeFirst().resume() }
@@ -50,9 +50,13 @@ public final class FakeSettings: SettingsService {
 
     private func answer(_ what: String) async throws {
         asked.append(what)
+        try await wait()
+        if let failure { throw failure }
+    }
+
+    private func wait() async throws {
         if hold { await withCheckedContinuation { held.append($0) } }
         try await Task.sleep(for: delay)
-        if let failure { throw failure }
     }
 
     public func status() async throws -> SettingsStatus {
@@ -125,7 +129,7 @@ public final class FakeSettings: SettingsService {
         drafts.append(connection)
         asked.append("connection.check \(connection) \(kind.rawValue) \(model)")
         for step in steps {
-            try await Task.sleep(for: delay)
+            try await wait()
             progress(try! JSONDecoder().decode(CheckStep.self, from: Data(#"{"step":"\#(step.rawValue)","ok":true}"#.utf8)))
         }
         if stuck { try await Task.sleep(for: .seconds(600)) }

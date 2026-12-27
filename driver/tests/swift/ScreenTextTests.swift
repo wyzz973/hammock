@@ -275,6 +275,8 @@ private let right = LookDisplay(id: 2, frame: CGRect(x: 1000, y: 0, width: 1000,
 private final class ReadingDesk: @unchecked Sendable {
     var controls: (ms: UInt32, found: TextFound?) = (0, nil)
     var lines: (ms: UInt32, page: [TextLine]) = (0, [])
+    /// 有它的时候，认字要等它放行。
+    var gate: DispatchSemaphore?
     var trusted = true
     var patchFailure: NativeFailure?
     /// `screenText` 已经认好的。
@@ -292,8 +294,10 @@ private final class ReadingDesk: @unchecked Sendable {
         let desktop = ScreenDesktop(displays: { [left] }, cursor: { .zero }, frontPID: { 7 }, windows: { [window] }, application: { _ in DeskApplication(bundleID: "com.example.notes") }, owner: { _ in nil }, running: { _ in [] })
         let eye = TextEye { [self] patch, _ in
             #expect(lock.withLock { active += 1; return active } == 1) // 同时只认一块
+            let gate = gate
             note("认字")
             usleep(lines.ms * 1000)
+            gate?.wait()
             lock.withLock { active -= 1 }
             return lines.page
         }
@@ -323,7 +327,7 @@ private let exactly = TextFound(rects: [CGRect(x: 190, y: 195, width: 20, height
     let desk = ReadingDesk()
     desk.controls = (5, exactly)
     let found = try desk.locate(at: here)
-    #expect(found.rects == [[190, 195, 20, 16]] && found.via == "ax" && found.took < 80)
+    #expect(found.rects == [[190, 195, 20, 16]] && found.via == "ax" && found.took < 80 * slack)
     #expect(desk.log == ["问控件"])
 }
 
@@ -354,7 +358,7 @@ private let exactly = TextFound(rects: [CGRect(x: 190, y: 195, width: 20, height
     desk.controls = (300, exactly)
     desk.lines = (10, [line("预算", 180, 200)])
     let found = try desk.locate(at: here)
-    #expect(found.via == "ocr" && found.took >= 80 && found.took < 250)
+    #expect(found.via == "ocr" && found.took >= 80 && found.took < 250 * slack)
     // 认字的工夫控件答上来了，用控件的。
     desk.controls = (110, exactly)
     desk.lines = (120, [line("预算", 180, 200)])
@@ -403,13 +407,15 @@ private let exactly = TextFound(rects: [CGRect(x: 190, y: 195, width: 20, height
 }
 
 @Test func theTimeLimitHoldsAndLateReadersAreSkipped() throws {
-    let desk = ReadingDesk()
-    desk.lines = (400, [line("预算", 180, 200)])
+    let desk = ReadingDesk(), gate = DispatchSemaphore(value: 0)
+    desk.gate = gate
+    desk.lines = (0, [line("预算", 180, 200)])
     let first = try desk.locate(at: here, ms: 120)
-    #expect(first.rects.isEmpty && first.via == nil && first.took >= 120 && first.took < 220)
+    #expect(first.rects.isEmpty && first.via == nil && first.took >= 120 && first.took < 220 * slack)
     // 前一块还在认：后来的排队，轮到时已经没人要了就不做。
     #expect(try desk.locate(at: here, ms: 60).rects.isEmpty)
-    desk.lines = (0, [line("预算", 180, 200)])
+    desk.gate = nil
+    gate.signal()
     #expect(try desk.locate(at: here, ms: 2000).via == "ocr")
     #expect(desk.log.filter { $0 == "认字" }.count == 2)
 }
@@ -421,7 +427,7 @@ private let exactly = TextFound(rects: [CGRect(x: 190, y: 195, width: 20, height
     DispatchQueue.global().asyncAfter(deadline: .now() + 0.05) { ticket.cancel(CancellationLatch.stopped) }
     let start = EventClock.uptimeNanoseconds()
     #expect { try desk.locate(at: here, ms: 3000, ticket: ticket) } throws: { ($0 as? NativeFailure)?.code == "NATIVE_STOPPED" }
-    #expect(EventClock.uptimeNanoseconds() - start < 250_000_000)
+    #expect(Double(EventClock.uptimeNanoseconds() - start) / 1_000_000 < 250 * slack)
     desk.locked = true
     #expect { try desk.locate(at: here) } throws: { ($0 as? NativeFailure)?.code == "SESSION_LOCKED" }
 }

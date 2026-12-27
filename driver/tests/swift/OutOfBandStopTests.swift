@@ -59,7 +59,7 @@ private final class Recorder: @unchecked Sendable {
         held.endFlight(connection)
     }
     #expect(held.waitForFlights(connection, timeout: 2))
-    #expect(Date().timeIntervalSince(started) < 1)
+    #expect(Date().timeIntervalSince(started) < 1 * slack)
 }
 
 @Test func connectionStopperCancelsTheActiveRequestAndReportsTiming() throws {

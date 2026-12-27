@@ -76,7 +76,7 @@ need_node "$NODE_BIN"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 # 你自己的设置和密钥不许影响结果，测试也不该有机会读到它们；带着开关能动真桌面的那几条也不许被打开。记录也不写进你的目录和仓库
-for name in $(compgen -e | grep -E '^(HAMMOCK|SKYDIVE)_|_API_KEY$|_API_ORIGIN$|_BASE_URL$' | grep -vx HAMMOCK_HEADLESS_BROWSER || true); do unset "$name"; done
+for name in $(compgen -e | grep -E '^(HAMMOCK|SKYDIVE)_|_API_KEY$|_API_ORIGIN$|_BASE_URL$' | grep -vxE 'HAMMOCK_HEADLESS_BROWSER|HAMMOCK_TEST_SLACK' || true); do unset "$name"; done
 export HAMMOCK_SECRETS_FILE="$WORK/no-such-file" HAMMOCK_CONFIG_DIR="$WORK/config" HAMMOCK_TRACE_DIR="$WORK/traces"
 
 failed=() lines=()

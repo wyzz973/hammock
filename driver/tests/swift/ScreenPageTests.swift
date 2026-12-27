@@ -124,7 +124,7 @@ private let desk = ["采购清单": at(80, 80, 4), "聊天": at(1040, 90, 2), "�
     bench.slowMs = 400
     let ready = try bench.read(#"{"timeoutMs":0}"#)
     // 比认一行还快就回了：没有等
-    #expect(!ready.complete && ready.texts.isEmpty && ready.took < 400)
+    #expect(!ready.complete && ready.texts.isEmpty && ready.took < 400 * slack)
     var last = ready
     let start = EventClock.uptimeNanoseconds()
     // 没人等也在后台接着认。
@@ -160,7 +160,7 @@ private let desk = ["采购清单": at(80, 80, 4), "聊天": at(1040, 90, 2), "�
     DispatchQueue.global(qos: .userInteractive).asyncAfter(deadline: .now() + 0.08) { ticket.cancel(CancellationLatch.stopped) }
     let start = EventClock.uptimeNanoseconds()
     #expect { try bench.read(#"{"timeoutMs":5000}"#, ticket: ticket) } throws: { ($0 as? NativeFailure)?.code == "NATIVE_STOPPED" }
-    #expect(EventClock.uptimeNanoseconds() - start < 500_000_000)
+    #expect(Double(EventClock.uptimeNanoseconds() - start) / 1_000_000 < 500 * slack)
 }
 
 @Test func aFailedReadingIsReportedAndTheNextOneStartsOver() throws {

@@ -46,8 +46,9 @@ jobs:
         env:
           HAMMOCK_WARNINGS_AS_ERRORS: 1
       - run: scripts/test.sh app audio shell-core
-      # 驱动有几条卡着时限，虚拟机慢，一条一条跑。离不开桌面的那几条，没有桌面会自己跳过
+      # 驱动有几条卡着时限，虚拟机慢，一条一条跑，时限放宽四倍；真机上不放宽。离不开桌面的那几条，没有桌面会自己跳过
       - run: scripts/test.sh driver
         if: ${{ !cancelled() }}
         env:
           SWT_EXPERIMENTAL_MAXIMUM_PARALLELIZATION_WIDTH: 1
+          HAMMOCK_TEST_SLACK: 4

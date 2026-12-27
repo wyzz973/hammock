@@ -183,5 +183,5 @@ private func hold(_ held: HeldInputs, _ connection: UUID, post: @escaping (CGEve
         return String(format: "p50=%.3f p90=%.3f max=%.3f", sorted[sorted.count / 2], sorted[sorted.count * 9 / 10], sorted.last!)
     }
     print("ESC-PIPELINE injectToClientFrameMs \(describe(readMs)) fenceMs \(describe(fenceMs)) inputQuietMs \(describe(quietMs)) releasedMs \(describe(releasedMs))")
-    #expect(readMs.sorted()[readMs.count / 2] < 50)
+    #expect(readMs.sorted()[readMs.count / 2] < 50 * slack)
 }

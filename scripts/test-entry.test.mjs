@@ -76,9 +76,10 @@ test('Node 太旧：当场说清楚要哪一版，一组都不跑；从仓库里
 
 test('你自己的密钥和开关进不去：测试读不到密钥，也不会被打开去动真的桌面；它写的记录也不落在你的目录和仓库里', async (t) => {
   const b = entry(t)
-  await b.run('scripts/test.sh', ['host'], { MOSS_API_KEY: 'fake-key-for-tests', SKYDIVE_PROXY_KEY_A: 'fake-key-for-tests', HAMMOCK_DESKTOP_TEST: '1', HAMMOCK_PORT: '1', HAMMOCK_CONFIG_DIR: '/somewhere', HAMMOCK_HEADLESS_BROWSER: '/browser' })
+  await b.run('scripts/test.sh', ['host'], { MOSS_API_KEY: 'fake-key-for-tests', SKYDIVE_PROXY_KEY_A: 'fake-key-for-tests', HAMMOCK_DESKTOP_TEST: '1', HAMMOCK_PORT: '1', HAMMOCK_CONFIG_DIR: '/somewhere', HAMMOCK_HEADLESS_BROWSER: '/browser', HAMMOCK_TEST_SLACK: '4' })
   const env = Object.fromEntries(readFileSync(join(b.top, 'env'), 'utf8').trim().split('\n').map((line) => line.split('=')))
-  const { HAMMOCK_HEADLESS_BROWSER: _, ...places } = env
+  const { HAMMOCK_HEADLESS_BROWSER: browser, HAMMOCK_TEST_SLACK: slack, ...places } = env
+  assert.deepEqual([browser, slack], ['/browser', '4'], '只有这两样照样带进去')
   assert.deepEqual(Object.keys(places).sort(), ['HAMMOCK_CONFIG_DIR', 'HAMMOCK_SECRETS_FILE', 'HAMMOCK_TRACE_DIR'])
   for (const path of Object.values(places)) assert.ok(path !== '/somewhere' && !path.startsWith(b.top) && !existsSync(path), path)
 })
