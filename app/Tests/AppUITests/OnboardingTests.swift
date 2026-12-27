@@ -477,9 +477,9 @@ struct OnboardingTests {
         await it.until { flow.known }
         await it.pass(0.1)
         #expect(Finger.press(Self.start, in: window))
-        await it.until { says(words, in: window) }
+        await it.until { says(words, in: window) && !said.isEmpty }
         await it.pass(0.3)
-        #expect(says(words, in: window) && said == [words])
+        #expect(says(words, in: window) && said == [words], "\(said)")
         #expect(flow.screen == .welcome && !flow.waiting && it.record.read()?.skipped == [])
         #expect(says(Self.row, in: window) && !says(Self.failed, in: window) && !Finger.controls(in: window).contains { $0.name == Self.start })
         #expect(!Finger.press(Self.row, in: window) && flow.bringing, "带过了，这时候去掉勾也退不回去")

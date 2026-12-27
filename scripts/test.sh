@@ -29,6 +29,15 @@ exam_free() { grep -LE 'exam\.mjs|speech-exam|unseen|music-cases|apps/(music|cho
 tests_in() { find "$@" -name '*.test.mjs' | sort; }
 # 要一个个列：给目录，Node 24 不认；一个都不给，它自己去把整个仓库的都找出来跑，连考题那边的
 node_tests() { (( $# )) || die "这一组一份测试都没找到。"; "$NODE_BIN" --test "$@"; }
+# 一个包里的几份测试分开跑：较旧的 SwiftPM 把它们放进同一个进程，两份抢一个主线程、改同一个全局的东西，互相搅
+swift_tests() {
+  local package="$1" dir failed=0
+  for dir in "$package"/Tests/*/; do
+    [[ -d "$dir" ]] || die "$package 里一份测试都没找到。"
+    swift test --package-path "$package" --filter "^$(basename "$dir")\\." || failed=1
+  done
+  return "$failed"
+}
 run_group() {
   local files=() file
   case "$1" in
@@ -47,7 +56,7 @@ run_group() {
       fi
       while IFS= read -r file; do files+=("$file"); done < <(exam_free bench/screen/test/*.test.mjs)
       node_tests "${files[@]}" ;;
-    app | shell | audio) swift test --package-path "$1" ;;
+    app | shell | audio) swift_tests "$1" ;;
     shell-core) swift test --package-path shell --filter ShellCoreTests ;;
     driver) python3 driver/tests/test_swift.py ;;
   esac
@@ -76,9 +85,10 @@ for group in "${CHOSEN[@]}"; do
   echo "── ${group}：$(about "$group")"
   began=$SECONDS
   if run_group "$group" 2>&1 | tee "$WORK/$group.log"; then mark="过  "; else mark="没过"; failed+=("$group"); fi
-  # node 和 swift 各自最后报的数
+  # node 最后报的数；swift 每份报一次，加起来
   count="$(awk '/^ℹ (tests|pass|fail|skipped) /{n[$2]=$3} END{if ("tests" in n) printf "%s 条，过 %s，没过 %s，跳过 %s", n["tests"], n["pass"], n["fail"], n["skipped"]}' "$WORK/$group.log")"
-  [[ -n "$count" ]] || count="$(grep -E 'Test run with [0-9]+ test|^跳过|^看了' "$WORK/$group.log" | tail -1 | sed -E 's/^[^A-Za-z一-龥]*//' || true)"
+  [[ -n "$count" ]] || count="$(sed -nE 's/^.*Test run with ([0-9]+) test.*$/\1/p' "$WORK/$group.log" | awk '{n += $1} END{if (NR) print n " 条"}')"
+  [[ -n "$count" ]] || count="$(grep -E '^跳过|^看了' "$WORK/$group.log" | tail -1 || true)"
   lines+=("$(printf '%s  %-12s%4s 秒  %s' "$mark" "$group" "$((SECONDS - began))" "$count")")
 done
 

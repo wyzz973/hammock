@@ -846,7 +846,7 @@ struct SettingsPagesTests {
         #expect(stage.control("恢复默认") == nil, "没改过就不出")
         #expect(stage.says("未安装"), "名单里自带的，没装的标一声")
         await stage.tap("添加应用…")
-        await stage.until { !stage.sets.isEmpty }
+        await stage.until { stage.service.now.settings.screenHiddenApps.using != before }
         #expect(own.did == ["chooseApps"] && stage.service.now.settings.screenHiddenApps.using == before + ["com.example.diary"], "已经在里面的不重复")
         await TestWindow.pass(0.1)
         await stage.tap("移除日记")

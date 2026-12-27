@@ -16,6 +16,7 @@ function entry(t) {
     ['bench/ear/ear.test.mjs', ''], ['bench/test/run.test.mjs', ''], ['bench/test/nine-app.test.mjs', "import '../e2e/apps/nine/cases.mjs'\n"], ['bench/test/heard.test.mjs', "import '../e2e/speech-exam/x.json'\n"],
     ['bench/screen/test/desk.test.mjs', ''], ['bench/screen/test/cases.test.mjs', "import '../exam.mjs'\n"], ['bench/e2e/some.test.mjs', ''],
     ['app/tools/bundle.test.mjs', ''], ['driver/tools/check.test.mjs', ''], ['scripts/lib/deep.test.mjs', ''], ['app/host/entry.test.mjs', ''], ['host/models/test/deep.test.mjs', ''], ['host/models/test/helpers.mjs', ''],
+    ['app/Tests/CoreTests/a.swift', ''], ['app/Tests/UITests/a.swift', ''], ['shell/Tests/ShellTests/a.swift', ''], ['audio/Tests/AudioTests/a.swift', ''],
   ]) b.file(path, body)
   const run = async (...args) => { const done = await b.run(...args); return { ...done, calls: done.calls.filter(([, first]) => first !== '-p') } }
   return { ...b, node, run }
@@ -27,7 +28,7 @@ test('只跑点到的几组；引用到考题的、考题目录里的都不碰',
   assert.equal(code, 0, stderr)
   assert.deepEqual(calls, [['node', '--test', 'bench/ear/ear.test.mjs', 'bench/test/run.test.mjs'], ['swift', 'test', '--package-path', 'shell', '--filter', 'ShellCoreTests']])
   assert.match(stdout, /过 +bench .*3 条，过 2，没过 0，跳过 1/)
-  assert.match(stdout, /过 +shell-core .*Test run with 7 tests/)
+  assert.match(stdout, /过 +shell-core .* 7 条/)
 })
 
 test('不带参数全跑；没有浏览器就说一声跳过，不当作没过', async (t) => {
@@ -37,7 +38,8 @@ test('不带参数全跑；没有浏览器就说一声跳过，不当作没过',
   const { code, stdout, stderr, called } = await b.run('scripts/test.sh')
   assert.equal(code, 0, stderr)
   assert.match(stdout, /跳过：没有 chrome-headless-shell/)
-  assert.deepEqual(called('swift').map((args) => args[2]), ['app', 'shell', 'audio'])
+  assert.deepEqual(called('swift').map((args) => [args[2], args[4]]), [['app', '^CoreTests\\.'], ['app', '^UITests\\.'], ['shell', '^ShellTests\\.'], ['audio', '^AudioTests\\.']], '一个包里的几份分开跑')
+  assert.match(stdout, /过 +app .* 14 条/, '几份的数加起来')
   assert.deepEqual(called('python3'), [['driver/tests/test_swift.py']])
   assert.ok(called('node').some((args) => args[0] === 'scripts/check-repo.mjs'))
   assert.ok(!called('node').flat().some((arg) => /screen\/test\//.test(arg)))
@@ -83,10 +85,10 @@ test('你自己的密钥和开关进不去：测试读不到密钥，也不会�
 
 test('有一组没过：后面的照样跑完，最后报出来，以 1 退出；写错组名什么都不跑', async (t) => {
   const b = entry(t)
-  b.stub('swift', '[[ "$3" != app ]]')
+  b.stub('swift', '[[ "$5" != *CoreTests* ]]')
   const { code, stdout, called } = await b.run('scripts/test.sh', ['app', 'audio', 'tools'])
   assert.equal(code, 1)
-  assert.equal(called('swift').length, 2)
+  assert.equal(called('swift').length, 3, '同一个包里的另一份也照样跑')
   assert.match(stdout, /没过 +app/)
   assert.match(stdout, /没过的：app\n/)
   const typo = await b.run('scripts/test.sh', ['host', 'hosts'])

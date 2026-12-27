@@ -56,8 +56,9 @@ test('双击、右键、按住、悬停、组合键：照说的做算中，换�
     await p.click(at); if (kind === 'double') await wait(760)
     assert.ok(await p.trial(), `${kind} 单点一下不该算做成`)
     if (kind === 'hover') await p.mouse('mouseMoved', [5, 400])
-    await right[kind](p, at); await wait(30)
-    const [r] = await p.results()
+    await right[kind](p, at)
+    let r
+    for (let i = 0; i < 100 && !r; i++) { await wait(30); [r] = await p.results() }
     assert.deepEqual([r?.ok, r?.first, r?.why], [true, false, [wrong[kind]]], kind)
   }))
 })

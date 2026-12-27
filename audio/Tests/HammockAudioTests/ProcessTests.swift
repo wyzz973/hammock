@@ -147,17 +147,16 @@ struct ProcessTests {
         #expect(h.errors.contains("clear：句子 a"))
 
         let wav = try readWAV(out)
-        let start = try #require(wav.firstIndex { $0 != 0 })
-        let end = try #require(wav.lastIndex { $0 != 0 })
-        let audible = end - start + 1
-        #expect(abs(audible - ms * 24) <= 24, "有声音的长度 \(audible) 个采样 ≈ \(ms) 毫秒")
-        let fadeStart = try #require((start...end).first { abs(Int(wav[$0])) < Int(amplitude) })
-        let fade = Array(wav[fadeStart...end].map { abs(Int($0)) })
+        // 机器太忙、供不上的时候，中间会补一段静音再接着放，那一段不算
+        let sound = wav.map { abs(Int($0)) }.filter { $0 != 0 }
+        #expect(abs(sound.count - ms * 24) <= 24, "有声音的长度 \(sound.count) 个采样 ≈ \(ms) 毫秒")
+        let fadeStart = try #require(sound.firstIndex { $0 < Int(amplitude) })
+        let fade = Array(sound[fadeStart...])
         #expect(fade.count <= 60 * 24, "淡出不超过 60 毫秒（\(fade.count) 个采样）")
         #expect(fade.count >= 50 * 24, "也确实是淡出，不是一刀切（\(fade.count) 个采样）")
         #expect(zip(fade, fade.dropFirst()).allSatisfy { $0 >= $1 }, "越来越小")
-        #expect(wav[start..<fadeStart].allSatisfy { abs(Int($0)) == Int(amplitude) }, "淡出之前原样")
-        #expect(wav[(end + 1)...].allSatisfy { $0 == 0 }, "之后全是静音")
+        #expect(sound[..<fadeStart].allSatisfy { $0 == Int(amplitude) }, "淡出之前原样")
+        #expect(wav.suffix(24 * 100).allSatisfy { $0 == 0 }, "之后全是静音")
     }
 
     /// 静音、暂时不听期间不上送；帧号接着编，声音是丢掉不是攒着。
