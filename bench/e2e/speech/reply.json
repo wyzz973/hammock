@@ -1,0 +1,468 @@
+{
+ "name": "reply",
+ "say": [
+  "回复陈晨那封，就说周四下午可以，不对，说周五上午可以，先不要发送。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 7200,
+ "events": [
+  [
+   395,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2156,
+   "user_text",
+   {
+    "text": "回复",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   2592,
+   "user_text",
+   {
+    "text": "回复晨",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   3089,
+   "user_text",
+   {
+    "text": "回复晨晨那",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   3612,
+   "user_text",
+   {
+    "text": "回复晨晨那封",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   4121,
+   "user_text",
+   {
+    "text": "回复晨晨那封，",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   5109,
+   "user_text",
+   {
+    "text": "回复晨晨那封，就说周四",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   5638,
+   "user_text",
+   {
+    "text": "回复晨晨那封，就说周四下午可以。",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   6126,
+   "user_text",
+   {
+    "text": "回复晨晨那封，就说周四下午可以。不对",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   6646,
+   "user_text",
+   {
+    "text": "回复晨晨那封，就说周四下午可以。不对，",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   7165,
+   "user_text",
+   {
+    "text": "回复晨晨那封，就说周四下午可以。不对，说周五",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   7655,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   7678,
+   "user_text",
+   {
+    "text": "回复晨晨那封，就说周四下午可以。不对，说周五上午",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   7774,
+   "user_text",
+   {
+    "text": "回复晨晨那封，就说周四下午可以。不对，说周五上午可以。先不要发送。",
+    "final": true,
+    "turnId": "2"
+   }
+  ],
+  [
+   8028,
+   "user_turn",
+   {
+    "text": "回复晨晨那封，就说周四下午可以。不对，说周五上午可以。先不要发送。",
+    "addressed": true,
+    "turnId": "2"
+   }
+  ],
+  [
+   9118,
+   "delegate",
+   {
+    "request": "在邮件里回复晨晨发来的那封邮件，正文写“周五上午可以”，不要发送，先保存为草稿。",
+    "mode": "act",
+    "turnId": "2"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   796,
+   {
+    "n": 0,
+    "text": "回",
+    "final": false,
+    "silenceMs": 18
+   }
+  ],
+  [
+   800,
+   {
+    "n": 0,
+    "text": "回复",
+    "final": false,
+    "silenceMs": 1
+   }
+  ],
+  [
+   1547,
+   {
+    "n": 0,
+    "text": "回复陈",
+    "final": false,
+    "silenceMs": 209
+   }
+  ],
+  [
+   1550,
+   {
+    "n": 0,
+    "text": "回复陈陈",
+    "final": false,
+    "silenceMs": 212
+   }
+  ],
+  [
+   1553,
+   {
+    "n": 0,
+    "text": "回复陈陈那",
+    "final": false,
+    "silenceMs": 215
+   }
+  ],
+  [
+   1556,
+   {
+    "n": 0,
+    "text": "回复陈陈那峰",
+    "final": false,
+    "silenceMs": 218
+   }
+  ],
+  [
+   1562,
+   {
+    "n": 0,
+    "text": "回复陈陈那峰。",
+    "final": false,
+    "silenceMs": 225
+   }
+  ],
+  [
+   1578,
+   {
+    "n": 0,
+    "text": "回复陈陈那峰。",
+    "final": true,
+    "silenceMs": 240
+   }
+  ],
+  [
+   2432,
+   {
+    "n": 1,
+    "text": "就",
+    "final": false,
+    "silenceMs": 18
+   }
+  ],
+  [
+   2437,
+   {
+    "n": 1,
+    "text": "就说",
+    "final": false,
+    "silenceMs": 22
+   }
+  ],
+  [
+   3384,
+   {
+    "n": 1,
+    "text": "就说周",
+    "final": false,
+    "silenceMs": 66
+   }
+  ],
+  [
+   3393,
+   {
+    "n": 1,
+    "text": "就说周四",
+    "final": false,
+    "silenceMs": 72
+   }
+  ],
+  [
+   3393,
+   {
+    "n": 1,
+    "text": "就说周四下",
+    "final": false,
+    "silenceMs": 72
+   }
+  ],
+  [
+   3393,
+   {
+    "n": 1,
+    "text": "就说周四下午",
+    "final": false,
+    "silenceMs": 75
+   }
+  ],
+  [
+   3397,
+   {
+    "n": 1,
+    "text": "就说周四下午可",
+    "final": false,
+    "silenceMs": 78
+   }
+  ],
+  [
+   3526,
+   {
+    "n": 1,
+    "text": "就说周四下午可以",
+    "final": false,
+    "silenceMs": 207
+   }
+  ],
+  [
+   3544,
+   {
+    "n": 1,
+    "text": "就说周四下午可以",
+    "final": true,
+    "silenceMs": 225
+   }
+  ],
+  [
+   4235,
+   {
+    "n": 2,
+    "text": "不",
+    "final": false,
+    "silenceMs": 219
+   }
+  ],
+  [
+   4238,
+   {
+    "n": 2,
+    "text": "不对",
+    "final": false,
+    "silenceMs": 222
+   }
+  ],
+  [
+   4243,
+   {
+    "n": 2,
+    "text": "不对。",
+    "final": false,
+    "silenceMs": 227
+   }
+  ],
+  [
+   4255,
+   {
+    "n": 2,
+    "text": "不对。",
+    "final": true,
+    "silenceMs": 239
+   }
+  ],
+  [
+   5095,
+   {
+    "n": 3,
+    "text": "说",
+    "final": false,
+    "silenceMs": 16
+   }
+  ],
+  [
+   5101,
+   {
+    "n": 3,
+    "text": "说周",
+    "final": false,
+    "silenceMs": 4
+   }
+  ],
+  [
+   6017,
+   {
+    "n": 3,
+    "text": "说周五",
+    "final": false,
+    "silenceMs": 214
+   }
+  ],
+  [
+   6026,
+   {
+    "n": 3,
+    "text": "说周五上",
+    "final": false,
+    "silenceMs": 223
+   }
+  ],
+  [
+   6026,
+   {
+    "n": 3,
+    "text": "说周五上午",
+    "final": false,
+    "silenceMs": 223
+   }
+  ],
+  [
+   6026,
+   {
+    "n": 3,
+    "text": "说周五上午可",
+    "final": false,
+    "silenceMs": 224
+   }
+  ],
+  [
+   6028,
+   {
+    "n": 3,
+    "text": "说周五上午可以",
+    "final": false,
+    "silenceMs": 230
+   }
+  ],
+  [
+   6052,
+   {
+    "n": 3,
+    "text": "说周五上午可以",
+    "final": true,
+    "silenceMs": 252
+   }
+  ],
+  [
+   6856,
+   {
+    "n": 4,
+    "text": "先",
+    "final": false,
+    "silenceMs": 20
+   }
+  ],
+  [
+   6859,
+   {
+    "n": 4,
+    "text": "先不",
+    "final": false,
+    "silenceMs": 1
+   }
+  ],
+  [
+   7385,
+   {
+    "n": 4,
+    "text": "先不要",
+    "final": false,
+    "silenceMs": 207
+   }
+  ],
+  [
+   7387,
+   {
+    "n": 4,
+    "text": "先不要发",
+    "final": false,
+    "silenceMs": 210
+   }
+  ],
+  [
+   7391,
+   {
+    "n": 4,
+    "text": "先不要发送",
+    "final": false,
+    "silenceMs": 214
+   }
+  ],
+  [
+   7407,
+   {
+    "n": 4,
+    "text": "先不要发送",
+    "final": true,
+    "silenceMs": 230
+   }
+  ]
+ ]
+}

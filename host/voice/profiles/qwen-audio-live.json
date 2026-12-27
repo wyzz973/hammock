@@ -1,0 +1,55 @@
+{
+  "id": "qwen-audio-live",
+  "label": "千问 Live",
+  "vendor": "alibaba",
+  "provider": "dashscope",
+  "connector": "delegating-live",
+  "model": "qwen-audio-3.1-live",
+  "audio": { "inputRate": 16000, "outputRate": 24000 },
+  "capabilities": {
+    "fullDuplex": true,
+    "delegation": "native",
+    "truncate": false,
+    "serverAec": false,
+    "verbatim": false,
+    "vision": "none"
+  },
+  "dispatch": "handover",
+  "session": {
+    "voice": "zhixia",
+    "endpoint": "/api-ws/v1/live",
+    "dialect": "qwen",
+    "quirks": {
+      "foregroundModel": "qwen-audio-4.0-realtime-preview",
+      "appendMaxTokens": 500
+    },
+    "errors": { "AllocationQuota.FreeTierOnly": "no_money", "insufficient_quota": "busy", "ModelNotFound": "no_model" }
+  },
+  "tier": "untested",
+  "verified": null,
+  "place": 4,
+  "_evidence": {
+    "docs": "2026-12-21 查看：接入指南 https://help.aliyun.com/zh/model-studio/qwen-audio-live ；客户端事件 https://help.aliyun.com/zh/model-studio/qwen-audio-live-client-events ；服务端事件 https://help.aliyun.com/zh/model-studio/qwen-audio-live-server-events ；模型页（价格、限流）https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-live",
+    "account": "需要北京地域（华北2）的百炼密钥和业务空间：地址只认绑定业务空间的域名 wss://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api-ws/v1/live?model=qwen-audio-3.1-live。provider dashscope 的 baseUrl 要是这个业务空间域名（DASHSCOPE_WORKSPACE_ID 或 DASHSCOPE_BASE_URL）；连接器发现还是通用域名 dashscope.aliyuncs.com 时直接报 VOICE_CONFIG。大陆节点要实名认证；新加坡地域有单独的价格，但文档没给新加坡的地址",
+    "auth": "Authorization: Bearer <密钥>，只放在本机主机进程里",
+    "model": "URL 的 model 是 qwen-audio-3.1-live；session.update 里的 session.model 按文档示例用前台模型 qwen-audio-4.0-realtime-preview（双工对话必须用它）。两者为什么不同文档没解释",
+    "audio": "上行 16 kHz、下行 24 kHz，PCM16 单声道小端，base64；input_audio_format / output_audio_format 填 pcm。没有语言字段",
+    "capabilities.fullDuplex": "文档：turn_detection { type: 'duplex' }，回复时继续接收用户的话；发布稿说“双流交错”，用户音频和它的声音在一条时间轴上",
+    "capabilities.delegation": "Client 模式（delegation { type: 'client' }）：session.delegation.created 带 delegation_id、summary、context、supplements；回灌 session.thinking.append（不播报）、session.instruction.append（向用户追问）、session.commentary.append（要它播报的结果），字段都是 content",
+    "capabilities.truncate": "没有截断、取消它说话的客户端事件；也没有“被打断”的服务器事件。连接器从转写和声音的时间轴推断 interrupted（见 connectors/delegating-live.mjs 开头）",
+    "note": "有 session.thinking.append，但 delegation_id 必填且必须来自这条连接收到的委托；没有委托时 note() 写成一条普通消息（session.item.create），会不会打断它、引它开口，文档没写",
+    "functions": "前台能自己调函数：session.tools 声明（我们声明停和结束对话两个，交事情走委托），结果用 session.item.create 回 function_call_output。声明的样子照 OpenAI 的平铺写法，调用装在哪个事件里不确定，都是推断；服务器不收声明时连接器不带函数再配一次",
+    "capabilities.serverAec": "纯 WebSocket 没有服务器端回声消除；文档只说 WebRTC / AOQ 接法自带回声消除和降噪（那两种需要 SDK，没用）",
+    "capabilities.verbatim": "没有“一字不差地念”的通道：commentary 是“要让前台模型播报的结果”，由它自己组织措辞；say 的 verbatim 参数被忽略",
+    "capabilities.vision": "Qwen-Audio 系列只有音频，没有图像输入",
+    "dispatch": "先写 handover（只认 delegate）：没有真实密钥，测不了委托事件比应声晚多少。参考：同类的 MOSS-Live-1.1 实测应声约 1 秒、委托 3 到 6 秒",
+    "user_turn": "协议里没有“这一句转写完成”和“为这一句建了回应”的事件，也没有 item 编号；连接器按转写片段的停顿分句，按它的反应判 addressed（附和为 false；它在这一句之后开始实质的回应、或把这一句交出来为 true；2.5 秒内没反应为 false）。是推断，不是服务器的判定",
+    "turnId": "委托事件不带“引出它的那一句”的编号（context.messages 里的 item_id 是服务器自己的条目编号，转写片段上没有）；连接器按会话时间轴（offset_ms 对转写的 start_ms/end_ms）找，委托前 12 秒内正好一句实质的话时才填",
+    "price": "按会话时长计费：北京 0.003330 元/秒（约 12 元/小时），新加坡 0.005177 元/秒；建立连接后至少按 3 秒算；静音、空闲、发文字都计时。Client 模式不调后台模型，没有额外 token 费",
+    "limits": "WebSocket 最多同时 5 条连接；前台模型的系统指令加函数配置最多 65,536 token；文档说单次会话没有时长上限；没写空闲超时和保活",
+    "status": "官方页面没写是预览还是正式版；媒体报道称 Preview",
+    "errors": "和 qwen-ear.json 的一样：insufficient_quota 在它那儿只是限流。没有这个型号的，从事件里来时没有状态码，要认代号。错误码表 https://help.aliyun.com/zh/model-studio/error-code",
+    "pitfalls": "instructions 一旦给了就整个替换内置提示词（内置提示词里可能有怎样委托的写法）：语音前台写的说明要自己讲清什么时候委托。同一任务的补充复用同一个 delegation_id（supplements），连接器发成新的 delegate（id 为 原编号#序号，带 supplementOf）。会话按时长计费，空闲也要钱，用完要关",
+    "unconfirmed": "session.tools 的样子、函数调用装在哪个事件里、普通消息的 role；回灌文字的长度上限（文档没写，连接器按 500 token 截断，可用 quirks.appendMaxTokens 改）；commentary.append 的 error 对象有哪些字段；supplements 里的 summary 是增量还是累计；服务器发声音是否按实时节奏（决定打断时客户端缓冲里有多少作废的声音）；没有用真实密钥跑过"
+  }
+}

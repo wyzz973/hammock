@@ -1,0 +1,100 @@
+{
+ "name": "page",
+ "say": [
+  "翻到第三页。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 1060,
+ "lastMs": 1060,
+ "events": [
+  [
+   345,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   1536,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   1621,
+   "user_text",
+   {
+    "text": "翻到第三页。",
+    "final": true,
+    "turnId": "8"
+   }
+  ],
+  [
+   1915,
+   "user_turn",
+   {
+    "text": "翻到第三页。",
+    "addressed": true,
+    "turnId": "8"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   810,
+   {
+    "n": 0,
+    "text": "翻",
+    "final": false,
+    "silenceMs": 8
+   }
+  ],
+  [
+   812,
+   {
+    "n": 0,
+    "text": "翻到",
+    "final": false,
+    "silenceMs": 12
+   }
+  ],
+  [
+   1243,
+   {
+    "n": 0,
+    "text": "翻到第",
+    "final": false,
+    "silenceMs": 203
+   }
+  ],
+  [
+   1246,
+   {
+    "n": 0,
+    "text": "翻到第三",
+    "final": false,
+    "silenceMs": 205
+   }
+  ],
+  [
+   1251,
+   {
+    "n": 0,
+    "text": "翻到第三页",
+    "final": false,
+    "silenceMs": 210
+   }
+  ],
+  [
+   1270,
+   {
+    "n": 0,
+    "text": "翻到第三页",
+    "final": true,
+    "silenceMs": 230
+   }
+  ]
+ ]
+}

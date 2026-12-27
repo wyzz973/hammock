@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- 名字、标识、版本、最低系统不写在这里：打包时照 packaging/product.json 填（scripts/lib/info-plist.mjs）。
+         那里面启动器和驱动的标识故意不一样：驱动常在后台开着，用同一个，系统会以为“已经开了”，双击就没反应。 -->
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>zh-Hans</string>
+    <!-- 主机直接从包里起驱动，权限就都记在这个应用名下（见 AppCore/Product.swift）。 -->
+    <key>DriverInPlace</key>
+    <true/>
+    <!-- 不进程序坞，不抢菜单栏。 -->
+    <key>LSUIElement</key>
+    <true/>
+    <!-- 系统不许在后台悄悄把它收掉：它没了，主机也得跟着停。 -->
+    <key>NSSupportsAutomaticTermination</key>
+    <false/>
+    <key>NSSupportsSuddenTermination</key>
+    <false/>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <!-- 音频、外壳、主机都是它起的，系统把它们要的权限记在它头上，也从这里读用途说明。 -->
+    <key>NSMicrophoneUsageDescription</key>
+    <string>用于接收语音指令。使用云端服务时，音频会发送给所选服务商。</string>
+    <!-- 让“开着、却没有窗口”的应用重新开一个窗口，发的是 Apple Event；带强化运行时又没写这一句，系统不问就拒绝。 -->
+    <key>NSAppleEventsUsageDescription</key>
+    <string>用于为没有窗口的应用打开新窗口。</string>
+    <!-- 本机听写现在不用授权。留着这句防备系统改主意：没有它，系统会直接把进程杀掉。 -->
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>用于在本机将语音转换为文字，音频不会上传。</string>
+    <!-- 应用放在这几个文件夹里时，它起的进程读自己的文件，系统也可能问。说清楚不是要翻用户的东西。 -->
+    <key>NSDesktopFolderUsageDescription</key>
+    <string>Hammock 位于“桌面”，需要读取自身文件。移到“应用程序”后不再需要。</string>
+    <key>NSDocumentsFolderUsageDescription</key>
+    <string>Hammock 位于“文稿”，需要读取自身文件。移到“应用程序”后不再需要。</string>
+    <key>NSDownloadsFolderUsageDescription</key>
+    <string>Hammock 位于“下载”，需要读取自身文件。移到“应用程序”后不再需要。</string>
+    <!-- 模型走局域网里的反代时，系统可能问一次。 -->
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>用于连接局域网中的模型服务。</string>
+</dict>
+</plist>

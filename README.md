@@ -1,126 +1,164 @@
-# Skydive
+<div align="center">
 
-在 macOS 上做实时 computer use：你说话或打字，它在你眼前的桌面上操作应用，默认不占用你的真实鼠标，并且不绑定模型厂商。目标是达到并超过 OpenAI Skydive 这一类产品的体验。
+<img src="docs/ux/readme/icon.png" width="112" alt="Hammock 图标">
 
-![整体架构](docs/diagrams/architecture-overview.svg)
+# Hammock
 
-## 现在的状态
+**用语音操作 Mac**
 
-**目标架构还没有实现。** 上图和 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) 描述的是设计稿。
+说出要做的事，Hammock 读取屏幕内容，用鼠标和键盘完成操作。
 
-**现在能运行的**是一套拷贝自 DeepSeek Harness（下称 DSH）的回合制 computer use：
+[![CI](https://github.com/wyzz973/hammock/actions/workflows/ci.yml/badge.svg)](https://github.com/wyzz973/hammock/actions/workflows/ci.yml)
+[![macOS 26+](https://img.shields.io/badge/macOS-26%2B-17333C?logo=apple&logoColor=white)](#安装)
+[![Apple 芯片](https://img.shields.io/badge/Apple_Silicon-arm64-43AEEE)](#安装)
+[![MIT](https://img.shields.io/badge/license-MIT-35CDA9)](LICENSE)
 
-- 一个聊天窗口，你输入任务，模型写一段 TypeScript 程序去操作应用，执行完看结果再写下一段。
-- 默认在后台操作目标应用：读无障碍树、把点击和按键只发给目标窗口，不移动你的鼠标、不抢焦点。
-- 目标窗口上有虚拟光标和发光边框，示意它正在操作哪里。
-- 模型用 DeepSeek 的 `deepseek-flash`，走 OpenAI 兼容接口。
+**简体中文** | [English](README.en.md)
 
-从现状到目标要改什么，见架构文档第 9 节。
+[安装](#安装) | [使用指南](docs/guide/README.md) | [隐私](docs/guide/privacy.md) | [服务商](docs/guide/providers.md) | [架构](docs/ARCHITECTURE.md) | [参与开发](CONTRIBUTING.md)
 
-## 文档
+<img src="docs/ux/readme/demo.webp" width="840" alt="说“把留存最高的渠道标出来，再导出 PDF”：前半句说完时表格里的一行已被标黄，整句说完后鼠标点了“导出 PDF”">
 
-| 文档 | 内容 |
-|---|---|
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | 目标架构：四个部件、六条不变量、一个节拍怎么走、现有代码的去向 |
-| [reports/开源 Skydive 类项目架构调研.md](reports/开源%20Skydive%20类项目架构调研.md) | 开源同类项目是怎么做的，哪些零件可借、哪些路线已被证伪 |
-| [research_notes/](research_notes) | 上面那份报告的五份原始调研笔记 |
+<sub>界面示意动画，网页内容为虚构</sub>
 
-## 目录
+</div>
 
-| 路径 | 是什么 |
-|---|---|
-| `host/` | Node 写的本机服务：模型调用循环、执行模型写的程序、应用授权、本机 HTTP 接口 |
-| `ui/` | 聊天与设置界面，由 `host/` 提供 |
-| `dsh-native/cua-macos/` | Swift 写的原生 helper：读无障碍树、截图、输入派发。持有系统权限的就是它 |
-| `dsh-native/cua-animations/` | 虚拟光标和窗口边框的动画进程 |
-| `dsh-native/desktop-shell/` | 包住聊天界面的桌面窗口 |
-| `dsh-native/vision-ocr/` | 给不支持图像的模型用的本机文字识别小工具 |
-| `dsh-native/bin/` | 上面几样构建好的产物，运行时用的是这里的文件。不进版本库 |
-| `scripts/` | 构建、签名、启动脚本 |
-| `docs/` | 架构文档和图 |
+## 特性
 
-## 运行
+<table>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/ux/readme/draw.webp" alt="网页上的荧光笔、下划线、箭头和标签">
+<h3>在屏幕上标注</h3>
+提出问题，答案直接圈在、画在屏幕上，或以字幕显示。默认不播放声音。
+</td>
+<td width="50%" valign="top">
+<img src="docs/ux/readme/confirm.webp" alt="确认卡片：要发送这封邮件吗？">
+<h3>重要操作先确认</h3>
+发送、删除、付款等无法撤销的操作，只有点按或按键确认后才会执行，语音无效。
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/ux/readme/models.webp" alt="设置中的模型页：主模型、视觉模型、备用模型和已添加的服务商">
+<h3>自选模型</h3>
+使用自己的 API 密钥，连接 DeepSeek、OpenAI、Anthropic、Google、xAI 等服务商，或任何兼容 OpenAI 接口的地址。
+</td>
+<td width="50%" valign="top">
+<img src="docs/ux/readme/privacy.webp" alt="设置中的隐私页：每种数据发送给谁、什么时候发送">
+<h3>数据去向可查</h3>
+Hammock 没有自己的服务器。发送什么、发给谁、何时发送，在设置中逐项列出。
+</td>
+</tr>
+</table>
 
-需要 macOS 14 或更新、Xcode 命令行工具，以及较新的 Node（代码用到了 `node:module` 的 `stripTypeScriptTypes`，开发时用的是 v26）。新检出的仓库先完成下面“重新构建”一节。
+- **边说边执行**：一句话还没说完，前半句已经开始执行。
+- **随时停止**：说“停”，连按两次 Esc，或点按鼠标、按任意键。
+- **三种模型分开选择**：语音识别、多模态模型和全双工实时语音各自设置，语音识别也可以完全在本机进行。
+- **不需要应用适配**：读取整个屏幕，直接操作系统的鼠标和键盘。密码框和系统授权窗口除外。
+
+## 安装
+
+需要 Apple 芯片的 Mac、macOS 26 或更新版本，以及一个 AI 模型的 API 密钥。
+
+> [!NOTE]
+> 当前版本为 0.1.1，处于早期阶段，还没有发布安装包，请先从源码构建。
+
+### 从源码构建
+
+需要 Xcode 26 和 Node 24.5 或更新版本。Node 使用官网或 nvm 安装的版本，Homebrew 安装的无法打包进应用。没有其他依赖。
 
 ```bash
-./scripts/start-dsh.sh
+git clone https://github.com/wyzz973/hammock.git
+cd hammock
+scripts/build-all.sh            # 编译
+scripts/build-app.sh --trial    # 打包为 dist/Hammock.app
 ```
 
-这个脚本会启动本机服务（默认 `127.0.0.1:3947`）并打开桌面窗口。之后：
+将 `dist/Hammock.app` 拖到“应用程序”，打开后按提示完成设置。
 
-1. 在设置页填入 DeepSeek 的 API Key，或者启动前设置环境变量 `DEEPSEEK_API_KEY`。
-2. 按设置页的引导，给 helper 授予“辅助功能”和“屏幕录制”两项系统权限。
-3. 回到对话页输入任务。它第一次操作某个应用时会先问你是否允许。
+macOS 按签名证书记录授权。如需在重新编译后保留授权，先运行一次 `scripts/setup-signing.sh`，创建一张仅供本机使用的证书。
 
-设置保存在 `~/.config/skydive/`。
+<details>
+<summary><b>使用安装包</b>（发布后）</summary>
 
-| 环境变量 | 作用 | 默认值 |
+<br>
+
+1. 在 [Releases](https://github.com/wyzz973/hammock/releases) 下载 `Hammock-<版本>.dmg`，双击打开，将 Hammock 拖到“应用程序”。
+2. 从“应用程序”打开 Hammock。应用没有苹果的开发者证书，首次打开会被系统拦截：
+   1. 在系统弹出的窗口中点“完成”，**别点“移到废纸篓”**。
+   2. 打开“系统设置 › 隐私与安全性”，在最下面 Hammock 那一行点“仍要打开”。
+   3. 在确认窗口中再次选择打开，用触控 ID 或密码确认。
+
+更新时，先在菜单栏图标的菜单中选“退出 Hammock”，再将新版本拖到“应用程序”，选“替换”。
+
+</details>
+
+## 使用
+
+打开 Hammock 后，屏幕顶部显示胶囊，此时即可说话。
+
+| 目的 | 示例或操作 |
+|---|---|
+| 执行任务 | “打开备忘录，新建一条，写上周五交房租” |
+| 询问屏幕内容 | “这一页讲了什么”“怎么导出” |
+| 等待屏幕变化 | “他回信了告诉我” |
+| 输入文字指令 | <kbd>⌃</kbd> <kbd>⇧</kbd> <kbd>空格</kbd> |
+| 停止 | 说“停”，或连按两次 <kbd>Esc</kbd> |
+| 静音 | 点胶囊上的麦克风 |
+| 设置、隐藏、退出 | 点胶囊上的“⋯”，或点菜单栏图标 |
+
+> [!IMPORTANT]
+> 麦克风开启时，听到的每句话都会请求模型，由服务商计费，旁人说的话也包括在内。不使用时请静音。详见[费用](docs/guide/README.md#费用)。
+
+首次设置、费用、常见问题、更新和卸载，见[使用指南](docs/guide/README.md)。
+
+## 工作原理
+
+![启动器、主机、外壳、音频进程和驱动之间的关系](docs/diagrams/processes.svg)
+
+启动器带起主机，主机连接模型，并管理外壳、音频进程和驱动。模型决定点击什么，具体位置由本机识别屏幕后确定；每次操作前再核对一次落点。
+
+| 目录 | 内容 | 语言 |
 |---|---|---|
-| `DEEPSEEK_API_KEY` | 模型接口的密钥 | 无 |
-| `DEEPSEEK_BASE_URL` | 模型接口地址 | `https://api.deepseek.com/v1` |
-| `SKYDIVE_PORT` | 本机服务端口 | `3947` |
-| `SKYDIVE_NODE` | Node 可执行文件的路径 | 脚本里写死的路径，找不到时用 `PATH` 里的 `node` |
-| `SKYDIVE_REPO_ROOT` | 桌面窗口用来找到本仓库的路径 | 桌面壳源码里写死的路径 |
+| [`app/`](app/README.md) | 启动器、首次设置和设置窗口 | Swift |
+| [`shell/`](shell/README.md) | 胶囊、字幕、确认卡和屏幕标注 | Swift |
+| [`audio/`](audio/README.md) | 收音和本机语音识别 | Swift |
+| [`driver/`](driver/README.md) | 截取屏幕、操作鼠标和键盘 | Swift |
+| [`host/`](host/README.md) | 语音、模型、执行循环和确认规则，没有第三方依赖 | JavaScript |
+| [`bench/`](bench/README.md) | 模拟桌面、点击精度和语音识别的测量 | JavaScript |
 
-**换一台机器前要注意：** `scripts/start-dsh.sh` 和 `dsh-native/desktop-shell/main.swift` 里有写死的本机绝对路径，需要改掉或用上表的环境变量覆盖。
+设计细节见[架构文档](docs/ARCHITECTURE.md)。
 
-## 重新构建
+## 当前状态
 
-`dsh-native/bin/` 是构建产物，不进版本库。新检出的仓库要先按下面的步骤全部构建一遍，之后只有改了原生代码才需要重新构建。
+| 项目 | 结果 | 测试条件 |
+|---|---|---|
+| 任务完成率 | 49 / 55 | 从未见过的任务，首次运行；真实模型，模拟桌面 |
+| 点击命中率 | 153 / 158 | 14 个真实网站的截图 |
+| 语音识别字准确率 | 98.8% | 32 句合成普通话，MOSS |
 
-**原生 helper**
+以上结果尚未在日常使用的真实桌面上大规模验证，多数服务商只按官方文档接入，还没有用真实密钥测试。使用前请阅读[已知限制](docs/guide/limitations.md)，完整数据见[实测记录](docs/dev/measurements.md)。
 
-```bash
-swift build -c release --package-path dsh-native/cua-macos --build-path dsh-native/.build-macos
-```
+界面目前只有简体中文。
 
-```bash
-./scripts/stage-dsh-app.sh
-```
+## 参与开发
 
-```bash
-./scripts/sign-dsh-app.sh
-```
+欢迎提交问题和改进。用真实密钥测试一个[未实测的服务商](docs/guide/providers.md)并反馈结果，是目前最有用的贡献。
 
-第一次签名前先运行一次 `./scripts/setup-signing.sh`，它会在 `~/.skydive-keys/` 生成一张本机专用的签名证书。helper 始终用这张证书签名，这样重新构建后通常不需要重新授予系统权限。
+- [参与开发](CONTRIBUTING.md)：环境、测试和提交规则
+- [安全问题](SECURITY.md)：请私下报告，不要公开提交
+- [更新日志](CHANGELOG.md)
 
-**动画进程**
+## 致谢
 
-```bash
-swift build -c release --package-path dsh-native/cua-animations --build-path dsh-native/.build-animations
-```
+Hammock 的想法来自 OpenAI 的 Skydive，只参考了公开资料，与 OpenAI 没有关系。部分代码改编自以下开源项目：
 
-目前没有把产物放到位的脚本，需要手动做两件事：
+- [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 和 [Cua](https://github.com/trycua/cua)：macOS 驱动
+- [MiniSkydive](https://github.com/MiG-NJU/MiniSkydive)：屏幕采集、键鼠节奏、屏幕标注和逐行执行
 
-- 把 `dsh-native/.build-animations/release/dsh-cua-animator` 复制到 `dsh-native/bin/animator/`。
-- 把 `window-border/Border.metal` 里的 `#include "BorderColor.h"` 替换成 `BorderColor.h` 的内容，存为 `dsh-native/bin/animator/WindowBorder.metal`。
+具体文件和许可证见[第三方声明](THIRD_PARTY_NOTICES.md)。
 
-**桌面窗口**
+## 许可证
 
-```bash
-./scripts/build-desktop-shell.sh
-```
-
-**文字识别小工具**
-
-```bash
-xcrun swiftc -O dsh-native/vision-ocr/main.swift -o dsh-native/bin/skydive-vision-ocr
-```
-
-## 已知问题
-
-- **本机接口没有鉴权。** 本机服务没有校验请求来源，而它能操控电脑。只在自己的机器上开发使用，不要暴露端口。
-- **执行模型写的程序没有真正隔离。** 现在用的是 `node:vm`，它不是安全边界，而屏幕上的内容可能诱导模型。
-- **没有高危动作确认。** 发送、删除、支付之前不会停下来问你。
-- **没有急停快捷键。** 只能点界面上的停止按钮。
-- **界面和提示词里还是 DeepSeek Harness 的名字。**
-- **测试还没有在本仓库的目录布局下验证过。** `dsh-native/cua-macos/tests/` 里有从 DSH 带过来的单元测试和需要系统权限的端到端测试。
-
-## 来源与许可
-
-- `host/` 和 `ui/` 按 DSH 的行为移植而来，`dsh-native/` 下的原生代码拷贝自 DSH。DSH 的主仓库是 [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)，以 MIT 许可发布，许可声明在 `dsh-native/LICENSE.deepseek-harness`。
-- DSH 的原生 helper 改写自 [trycua/cua](https://github.com/trycua/cua) 的 Cua Driver（MIT），许可声明在 `dsh-native/cua-macos/LICENSE.cua-driver`，改写了哪些文件记录在 `dsh-native/cua-macos/upstream.json`。
-- 应用图标改自 Lucide 的图标（ISC），声明在 `dsh-native/cua-macos/LICENSE.computer-use-icon`。
-
-**本仓库自己还没有 `LICENSE` 文件。** 自有部分以什么许可发布尚未决定。
+[MIT](LICENSE)。来自其他项目的部分遵循各自的许可证。

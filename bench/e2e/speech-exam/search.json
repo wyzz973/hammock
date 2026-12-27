@@ -1,0 +1,181 @@
+{
+ "name": "search",
+ "say": [
+  "在搜索框里输入研发二部。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 2320,
+ "lastMs": 2320,
+ "events": [
+  [
+   352,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2041,
+   "user_text",
+   {
+    "text": "在",
+    "final": false,
+    "turnId": "8"
+   }
+  ],
+  [
+   2582,
+   "user_text",
+   {
+    "text": "在搜索框里",
+    "final": false,
+    "turnId": "8"
+   }
+  ],
+  [
+   2810,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   2924,
+   "user_text",
+   {
+    "text": "在搜索框里输入“研发二部”。",
+    "final": true,
+    "turnId": "8"
+   }
+  ],
+  [
+   3237,
+   "user_turn",
+   {
+    "text": "在搜索框里输入“研发二部”。",
+    "addressed": true,
+    "turnId": "8"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   802,
+   {
+    "n": 0,
+    "text": "在",
+    "final": false,
+    "silenceMs": 19
+   }
+  ],
+  [
+   804,
+   {
+    "n": 0,
+    "text": "在搜",
+    "final": false,
+    "silenceMs": 0
+   }
+  ],
+  [
+   809,
+   {
+    "n": 0,
+    "text": "在搜索",
+    "final": false,
+    "silenceMs": 5
+   }
+  ],
+  [
+   1755,
+   {
+    "n": 0,
+    "text": "在搜索矿",
+    "final": false,
+    "silenceMs": 36
+   }
+  ],
+  [
+   1759,
+   {
+    "n": 0,
+    "text": "在搜索矿里",
+    "final": false,
+    "silenceMs": 39
+   }
+  ],
+  [
+   1761,
+   {
+    "n": 0,
+    "text": "在搜索矿里输",
+    "final": false,
+    "silenceMs": 42
+   }
+  ],
+  [
+   1765,
+   {
+    "n": 0,
+    "text": "在搜索矿里输入",
+    "final": false,
+    "silenceMs": 45
+   }
+  ],
+  [
+   2533,
+   {
+    "n": 0,
+    "text": "在搜索矿里输入研",
+    "final": false,
+    "silenceMs": 210
+   }
+  ],
+  [
+   2539,
+   {
+    "n": 0,
+    "text": "在搜索矿里输入研发",
+    "final": false,
+    "silenceMs": 215
+   }
+  ],
+  [
+   2543,
+   {
+    "n": 0,
+    "text": "在搜索矿里输入研发二",
+    "final": false,
+    "silenceMs": 218
+   }
+  ],
+  [
+   2543,
+   {
+    "n": 0,
+    "text": "在搜索矿里输入研发二部",
+    "final": false,
+    "silenceMs": 221
+   }
+  ],
+  [
+   2549,
+   {
+    "n": 0,
+    "text": "在搜索矿里输入研发二部。",
+    "final": false,
+    "silenceMs": 226
+   }
+  ],
+  [
+   2568,
+   {
+    "n": 0,
+    "text": "在搜索矿里输入研发二部。",
+    "final": true,
+    "silenceMs": 245
+   }
+  ]
+ ]
+}

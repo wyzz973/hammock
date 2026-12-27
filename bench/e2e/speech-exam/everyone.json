@@ -1,0 +1,253 @@
+{
+ "name": "everyone",
+ "say": [
+  "只看已通过的，全部勾上，然后导出。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 3560,
+ "lastMs": 3560,
+ "events": [
+  [
+   347,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2014,
+   "user_text",
+   {
+    "text": "支",
+    "final": false,
+    "turnId": "4"
+   }
+  ],
+  [
+   2540,
+   "user_text",
+   {
+    "text": "支看",
+    "final": false,
+    "turnId": "4"
+   }
+  ],
+  [
+   3061,
+   "user_text",
+   {
+    "text": "支看已通过的",
+    "final": false,
+    "turnId": "4"
+   }
+  ],
+  [
+   3636,
+   "user_text",
+   {
+    "text": "支看已通过的，全部",
+    "final": false,
+    "turnId": "4"
+   }
+  ],
+  [
+   4021,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   4100,
+   "user_text",
+   {
+    "text": "支看已通过的，全部勾上",
+    "final": false,
+    "turnId": "4"
+   }
+  ],
+  [
+   4292,
+   "user_text",
+   {
+    "text": "支看已通过的，全部勾上，然后导出。",
+    "final": true,
+    "turnId": "4"
+   }
+  ],
+  [
+   4736,
+   "user_turn",
+   {
+    "text": "支看已通过的，全部勾上，然后导出。",
+    "addressed": true,
+    "turnId": "4"
+   }
+  ],
+  [
+   5957,
+   "delegate",
+   {
+    "request": "在当前页面上筛选出状态为已通过的记录，全部勾选，然后点击导出。",
+    "mode": "act",
+    "turnId": "4"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   798,
+   {
+    "n": 0,
+    "text": "只",
+    "final": false,
+    "silenceMs": 19
+   }
+  ],
+  [
+   801,
+   {
+    "n": 0,
+    "text": "只看",
+    "final": false,
+    "silenceMs": 22
+   }
+  ],
+  [
+   1327,
+   {
+    "n": 0,
+    "text": "只看已",
+    "final": false,
+    "silenceMs": 208
+   }
+  ],
+  [
+   1329,
+   {
+    "n": 0,
+    "text": "只看已通",
+    "final": false,
+    "silenceMs": 210
+   }
+  ],
+  [
+   1332,
+   {
+    "n": 0,
+    "text": "只看已通过",
+    "final": false,
+    "silenceMs": 214
+   }
+  ],
+  [
+   1335,
+   {
+    "n": 0,
+    "text": "只看已通过的",
+    "final": false,
+    "silenceMs": 216
+   }
+  ],
+  [
+   1353,
+   {
+    "n": 0,
+    "text": "只看已通过的",
+    "final": true,
+    "silenceMs": 234
+   }
+  ],
+  [
+   2198,
+   {
+    "n": 1,
+    "text": "全",
+    "final": false,
+    "silenceMs": 18
+   }
+  ],
+  [
+   2198,
+   {
+    "n": 1,
+    "text": "全部",
+    "final": false,
+    "silenceMs": 20
+   }
+  ],
+  [
+   2532,
+   {
+    "n": 1,
+    "text": "全部工",
+    "final": false,
+    "silenceMs": 207
+   }
+  ],
+  [
+   2537,
+   {
+    "n": 1,
+    "text": "全部工赏",
+    "final": false,
+    "silenceMs": 212
+   }
+  ],
+  [
+   2557,
+   {
+    "n": 1,
+    "text": "全部工赏",
+    "final": true,
+    "silenceMs": 231
+   }
+  ],
+  [
+   3396,
+   {
+    "n": 2,
+    "text": "然",
+    "final": false,
+    "silenceMs": 18
+   }
+  ],
+  [
+   3398,
+   {
+    "n": 2,
+    "text": "然后",
+    "final": false,
+    "silenceMs": 20
+   }
+  ],
+  [
+   3747,
+   {
+    "n": 2,
+    "text": "然后导",
+    "final": false,
+    "silenceMs": 208
+   }
+  ],
+  [
+   3750,
+   {
+    "n": 2,
+    "text": "然后导出",
+    "final": false,
+    "silenceMs": 211
+   }
+  ],
+  [
+   3767,
+   {
+    "n": 2,
+    "text": "然后导出",
+    "final": true,
+    "silenceMs": 228
+   }
+  ]
+ ]
+}

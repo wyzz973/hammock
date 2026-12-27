@@ -1,0 +1,44 @@
+{
+  "id": "gpt-realtime-2.1",
+  "label": "GPT Realtime 2.1",
+  "vendor": "openai",
+  "provider": "openai",
+  "connector": "openai-realtime",
+  "model": "gpt-realtime-2.1",
+  "audio": { "inputRate": 24000, "outputRate": 24000 },
+  "capabilities": {
+    "fullDuplex": false,
+    "delegation": "tool",
+    "truncate": true,
+    "serverAec": false,
+    "textOnly": true
+  },
+  "session": {
+    "voice": "marin",
+    "language": "zh",
+    "maxMinutes": 60,
+    "quirks": {
+      "reasoningEffort": "low"
+    }
+  },
+  "tier": "untested",
+  "verified": null,
+  "_evidence": {
+    "capabilities.textOnly": "session.output_modalities 写成 ['text'] 就只回文字（response.output_text.delta / done），不生成声音，也就不收声音的钱。照文档写的，没用真实密钥试过",
+    "docs": "2026-12-21 查看：WebSocket 接入 https://developers.openai.com/api/docs/guides/realtime-websocket ；对话、打断和截断、函数调用 https://developers.openai.com/api/docs/guides/realtime-conversations ；轮次检测 https://developers.openai.com/api/docs/guides/realtime-vad ；转写 https://developers.openai.com/api/docs/guides/realtime-transcription ；客户端事件 https://developers.openai.com/api/reference/resources/realtime/client-events ；服务器事件 https://developers.openai.com/api/reference/resources/realtime/server-events ；提示词（preamble）https://developers.openai.com/api/docs/guides/voice-prompting ；模型页 https://developers.openai.com/api/docs/models/gpt-realtime-2.1",
+    "endpoint": "wss://api.openai.com/v1/realtime?model=gpt-realtime-2.1，请求头 Authorization: Bearer；GA 接口不能再带 OpenAI-Beta: realtime=v1（2026-05-12 已下线）。反代不支持实时接口（探测过，404），所以用官方直连的 openai",
+    "session": "GA 形态：session.type 'realtime'，audio.input / audio.output 嵌套，output_modalities 只能单选（['audio'] 也会带文字转写）；voice 在第一次出声之后不能再改",
+    "audio": "PCM 只支持 24 kHz（文档：Always 24000）",
+    "transcription": "audio.input.transcription.model 用 gpt-transcribe（languages 写成 ['zh','en']，不能和 language 同时给）。文档说 gpt-live-transcribe 会关掉语音活动检测、gpt-transcribe 用于已提交的音频；在语音对语音的会话里哪个能和 semantic_vad 一起用文档没写清——第一次真机试时看 session.updated 里 turn_detection 有没有被清掉。whisper-1 / gpt-4o-transcribe 2027-02-26 下线",
+    "turnDetection": "semantic_vad（eagerness auto = medium），create_response、interrupt_response 都开着：用户开口服务器自动取消回应（response.done 的 status 为 cancelled，reason 为 turn_detected）",
+    "truncate": "WebSocket 下要客户端发 conversation.item.truncate（item_id、content_index 0、audio_end_ms 为用户实际听到的毫秒数）；audio_end_ms 超过已有音频会报错",
+    "functions": "函数结果用 conversation.item.create 的 function_call_output 回，之后发 response.create 才会继续说。GA 模型支持异步函数调用：调用挂着时对话照常进行（问结果会说“还在等”），不用改代码（https://developers.openai.com/blog/realtime-api ）。preamble：调用前先说一句“我来看看”（gpt-realtime-2 起缺省就有）。所以连接器在它已经应过一声时，受理只写结果不再请求回应，免得同一件事说两遍",
+    "reasoning": "reasoning.effort：minimal / low（缺省）/ medium / high / xhigh；文档建议从 low 开始。档位越高越慢（Artificial Analysis：minimal 首个音频约 0.97 秒，high 约 1.21 秒）",
+    "price": "每百万 token：音频输入 32、缓存 0.40、输出 64 美元；文字输入 4、缓存 0.40、输出 24；图像输入 5。用户音频每 100 毫秒 1 个 token，它的音频每 50 毫秒 1 个；每次回应都带上全部上下文，越往后越贵；转写另算（gpt-transcribe 约 0.0045 美元/分钟）",
+    "limits": "单次会话最长 60 分钟（到时服务器发 error 后断开；以前的报错码是 session_expired，现在的码文档没写）；上下文 128k，单次输出最多 32k；限额按账户档位（Build 档 400 RPM / 20 万 TPM，免费档不能用）",
+    "pitfalls": "WebSocket 没有回声消除，要靠本机；有回应在生成时再发 response.create 会报错（非官方来源：code conversation_already_has_active_response），连接器会排队；用户的转写和回应是异步的，谁先到都可能；文档里 phase（commentary / final_answer）字段在服务器事件的结构里没有",
+    "capabilities.vision": "模型本身能收图片（input_image），这个连接器没有实现发画面，所以不写（缺省 none）",
+    "capabilities.verbatim": "没有照念的通道，不写",
+    "unconfirmed": "没有用真实密钥跑过；semantic_vad 和 gpt-transcribe 搭配是否被接受、会话到 60 分钟时的确切报错码，都要真机确认"
+  }
+}

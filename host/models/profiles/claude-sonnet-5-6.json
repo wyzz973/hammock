@@ -1,0 +1,28 @@
+{
+  "id": "claude-sonnet-5-6",
+  "label": "Claude Sonnet 5.6",
+  "vendor": "anthropic",
+  "provider": "anthropic",
+  "connector": "anthropic-messages",
+  "model": "claude-sonnet-5-6",
+  "capabilities": {
+    "vision": true,
+    "thinking": "always",
+    "coordSpace": "view-px"
+  },
+  "tuning": {
+    "thinking": "low",
+    "thinkTokens": 2000
+  },
+  "tier": "untested",
+  "_evidence": {
+    "connector": "没有实测：手头没有密钥，照官方文档写的",
+    "capabilities.vision": "文档（platform.claude.com，2026-12-25 读取）：收图",
+    "capabilities.coordSpace": "文档（platform.claude.com，2026-12-25 读取）build-with-claude/vision-coordinates：要给绝对像素，千分比做不好；4.7 以后的型号长边到 2576、4784 个视觉 token 才缩图，1600×1000 是 2088 个，不会被缩",
+    "capabilities.thinking": "文档（platform.claude.com，2026-12-25 读取）：发 disabled 是 400，只能用 effort 调低",
+    "tuning.thinking": "最低的一档。缺省是 medium",
+    "tuning.thinkTokens": "max_tokens 含思考，单独问一个位置平常只给 60",
+    "tier": "没有用真密钥跑过。快慢也没量过，等多久先放宽（profiles.mjs 的 PATIENT）"
+  },
+  "_measured": "没有量过"
+}

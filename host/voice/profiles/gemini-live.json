@@ -1,0 +1,49 @@
+{
+  "id": "gemini-live",
+  "label": "Gemini Live",
+  "vendor": "google",
+  "provider": "gemini",
+  "connector": "gemini-live",
+  "model": "gemini-live-1",
+  "audio": { "inputRate": 16000, "outputRate": 24000 },
+  "capabilities": {
+    "fullDuplex": false,
+    "delegation": "tool",
+    "truncate": false,
+    "serverAec": false,
+    "verbatim": false,
+    "vision": "none"
+  },
+  "dispatch": "handover",
+  "session": {
+    "language": "zh-Hans",
+    "endpoint": "/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent",
+    "quirks": {
+      "sayScheduling": "WHEN_IDLE"
+    }
+  },
+  "tier": "untested",
+  "verified": null,
+  "place": 2,
+  "_evidence": {
+    "docs": "2026-12-21 查看（ai.google.dev 已跳到 aistudio.google.com/docs）：WebSocket 参考 https://aistudio.google.com/api-reference/live ；函数声明与 FunctionResponse（behavior、willContinue、scheduling）https://aistudio.google.com/api-reference/generate-content ；裸 WebSocket 入门 https://aistudio.google.com/docs/live-api/get-started-websocket ；工具 https://aistudio.google.com/docs/live-api/tools ；会话管理 https://aistudio.google.com/docs/live-api/session-management ；能力 https://aistudio.google.com/docs/live-api/capabilities ；模型页 https://aistudio.google.com/docs/models/gemini-live-1",
+    "endpoint": "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=<密钥>（入门文档的写法：密钥放查询参数 key；要改用请求头，在 session 里写 headers 和 query，文档没写经典接口收不收 x-goog-api-key 这个头）",
+    "model": "gemini-live-1：Stable（GA），2026-12-16 发布，回合制（语音活动检测加打断），文档推荐的生产模型；setup.model 写 models/gemini-live-1",
+    "audio": "上行 PCM16 16 kHz（audio/pcm;rate=16000，写明别的采样率服务器会重采样），下行 24 kHz；建议 20 到 40 毫秒一包",
+    "language": "speechConfig.languageCode 用 BCP-47；中文只列了 zh-Hans、zh-Hant（连接器把 zh、zh-CN 换成 zh-Hans）。不设时预置音色按 en-US 的口音。音色不设用服务器缺省（Zephyr），2000 多个预置音色里哪些适合中文文档没说",
+    "capabilities.fullDuplex": "gemini-live-1 是回合制：服务器的语音活动检测判轮次，用户开口会打断它（START_OF_ACTIVITY_INTERRUPTS → serverContent.interrupted），它不会边听边附和。真全双工的是 gemini-live-duplex-1，只能走新的 Live Interactions 接口，这里没有实现",
+    "capabilities.delegation": "函数调用：三个函数声明成 NON_BLOCKING（gemini-live-1 缺省就是），它可以边等边说；FunctionResponse 用 scheduling（SILENT / WHEN_IDLE / INTERRUPT）控制要不要出声，willContinue 让同一个调用回多次（生成器）",
+    "capabilities.truncate": "经典接口没有截断：服务器只把已经发给客户端的内容记进历史，不知道放到哪儿了",
+    "note": "有开着的 delegate 调用时用 SILENT 的函数回复；没有时退到 clientContent（turnComplete false，文档推荐的追加背景的写法），它在说话时先攒着、这一轮结束再发（clientContent 会打断正在生成的话）",
+    "capabilities.serverAec": "WebSocket 没有回声消除（文档建议用系统的回声消除或耳机）",
+    "capabilities.verbatim": "没有一字不差地念的通道；say 的 verbatim 参数被忽略",
+    "capabilities.vision": "模型本身能收视频帧（realtimeInput.video），但这个连接器没有实现发画面",
+    "dispatch": "先写 handover：没有真实密钥。回合制里函数调用和回应在同一轮，委托不该像全双工那几家那样晚很多，没测过",
+    "user_turn": "没有“转写完成”的事件，但有轮次：模型这一轮（modelTurn）回应了用户那一句才算 addressed true（出声、出字或调函数都算）；这一轮什么都没出（turnComplete 时没有输出）或转写停了 1.5 秒后又 2.5 秒没回应算 false（gemini-live-1 的 proactive audio 一直开着，它可以不理跟它无关的话）。voiceActivity 事件（发的话）用来判开口和说完",
+    "turnId": "回合制：toolCall 属于模型这一轮，这一轮回应的是之前用户那一句，所以 delegate 的 turnId 就填那一句",
+    "price": "按 token：输入文字 0.75、音频 3.00、图像视频 1.00 美元/百万 token；输出文字 4.50、音频 12.00；音频约 25 token/秒（约每分钟输入 0.005、输出 0.018 美元）；隐式缓存打 95 折外的 5%；每一轮都按全部上下文计费，会话越长越贵",
+    "limits": "不开上下文压缩时纯音频会话 15 分钟就被结束（连接器总是开滑动窗口）；一条连接约 60 分钟，约 57 分钟时发 goAway；续接句柄在没有连接时 1 小时内有效；120 秒没有客户端消息以 1008 关闭（ping/pong 不算，连接器 45 秒没发东西就发 100 毫秒静音）；并发：免费 5、Tier 1 100、Tier 2 250、Tier 3 1000；免费档每天 20 次请求",
+    "pitfalls": "续接之后旧连接上还开着的 delegate 调用不再回（文档没说续接后还在不在），后续的 say / note 走 clientContent，它看到的是“用户说的话”。transparent 续接在 gemini-live-1 上会被拒。thinking 开到 LOW 以上时 scheduling 失效，所以不开（缺省 minimal）。免费档的数据会被用来改进产品",
+    "unconfirmed": "voiceActivity 是不是缺省就发；interimInputTranscription 是增量还是整段（连接器按“替换上一段临时文字”处理）；带 willContinue 的开着的调用会不会让 sessionResumptionUpdate 一直 resumable false（那样 goAway 时没有句柄，只能报 limit 让上层重连）；没有用真实密钥跑过"
+  }
+}

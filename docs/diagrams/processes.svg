@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 652" width="1120" height="652" role="img" aria-labelledby="title desc" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif'>
+  <title id="title">四个程序，和带起它们的启动器</title>
+  <desc id="desc">启动器起主机；主机起外壳、音频进程、驱动，并连到你添加的模型、语音服务商。要看要改设置时，启动器另起一个设置命令。</desc>
+  <style>.bg{fill:#FFFFFF}.edge{fill:none;stroke:#D0D7DE}.mark{fill:#0F6E56}.h{fill:#1F2328;font-size:18px;font-weight:600}.sub{fill:#57606A;font-size:13px}.t{fill:#1F2328}.s{fill:#57606A}.grid{stroke:#E6E9ED}.shade{fill:#F6F8FA}.axis{stroke:#8C959F}.dot{fill:#1F2328}.group{fill:#FBFCFD;stroke:#8C959F}.ln{fill:none;stroke:#6E7781}.lg{fill:none;stroke:#0F6E56}.ah{fill:#6E7781}.ag{fill:#0F6E56}.gray{fill:#F6F8FA;stroke:#8C959F}.grayT{fill:#1F2328}.grayS{fill:#57606A}.grayF{fill:#8C959F;stroke:#8C959F}.green{fill:#E1F5EE;stroke:#0F6E56}.greenT{fill:#085041}.greenS{fill:#0F6E56}.greenF{fill:#0F6E56;stroke:#0F6E56}.purple{fill:#EEEDFE;stroke:#534AB7}.purpleT{fill:#3C3489}.purpleS{fill:#534AB7}.purpleF{fill:#534AB7;stroke:#534AB7}.amber{fill:#FAEEDA;stroke:#854F0B}.amberT{fill:#633806}.amberS{fill:#854F0B}.amberF{fill:#854F0B;stroke:#854F0B}.red{fill:#FCEBEB;stroke:#A32D2D}.redT{fill:#791F1F}.redS{fill:#A32D2D}.redF{fill:#A32D2D;stroke:#A32D2D}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}@media (prefers-color-scheme:dark){.bg{fill:#0D1117}.edge{fill:none;stroke:#30363D}.mark{fill:#3FB68B}.h{fill:#E6EDF3;font-size:18px;font-weight:600}.sub{fill:#9DA7B1;font-size:13px}.t{fill:#E6EDF3}.s{fill:#9DA7B1}.grid{stroke:#21262D}.shade{fill:#161B22}.axis{stroke:#6E7681}.dot{fill:#E6EDF3}.group{fill:#10151C;stroke:#6E7681}.ln{fill:none;stroke:#8B949E}.lg{fill:none;stroke:#3FB68B}.ah{fill:#8B949E}.ag{fill:#3FB68B}.gray{fill:#161B22;stroke:#6E7681}.grayT{fill:#E6EDF3}.grayS{fill:#9DA7B1}.grayF{fill:#6E7681;stroke:#6E7681}.green{fill:#0C2B23;stroke:#3FB68B}.greenT{fill:#B6EBD9}.greenS{fill:#6FCFAE}.greenF{fill:#3FB68B;stroke:#3FB68B}.purple{fill:#211E44;stroke:#8F88E8}.purpleT{fill:#D6D3FA}.purpleS{fill:#AFA9EC}.purpleF{fill:#8F88E8;stroke:#8F88E8}.amber{fill:#33260C;stroke:#D29922}.amberT{fill:#F8DDA4}.amberS{fill:#E3B341}.amberF{fill:#D29922;stroke:#D29922}.red{fill:#341A1B;stroke:#E5534B}.redT{fill:#FAC9C6}.redS{fill:#F0958F}.redF{fill:#E5534B;stroke:#E5534B}}</style>
+  <defs><marker id="hn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 .6 7.4 4 0 7.4Z" class="ah"/></marker><marker id="hg" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 .6 7.4 4 0 7.4Z" class="ag"/></marker></defs>
+  <rect width="1120" height="652" rx="14" class="bg"/>
+  <rect x=".5" y=".5" width="1119" height="651" rx="13.5" class="edge"/>
+  <rect x="40" y="28" width="4" height="22" rx="2" class="mark"/>
+  <text x="54" y="45" class="h">四个程序，和带起它们的启动器</text>
+  <text x="54" y="68" class="sub">实线：谁起谁，也是它们说话的线。虚线：出这台电脑</text>
+  <rect id="b1" x="340" y="98" width="440" height="92" rx="8" class="gray"/>
+  <text x="560" y="129.6" class="grayT" font-size="15" font-weight="600" text-anchor="middle" data-box="b1">启动器</text>
+  <text x="560" y="148.6" class="grayS" font-size="12.5" text-anchor="middle" data-box="b1">菜单栏图标，引导和设置两扇窗；看着主机，掉了重起</text>
+  <text x="560" y="167.6" class="grayS m" font-size="11.5" text-anchor="middle" data-box="b1">app/ · Swift</text>
+  <rect id="b2" x="868" y="98" width="200" height="92" rx="8" class="gray"/>
+  <text x="968" y="129.6" class="grayT" font-size="15" font-weight="600" text-anchor="middle" data-box="b2">设置命令</text>
+  <text x="968" y="148.6" class="grayS" font-size="12.5" text-anchor="middle" data-box="b2">看设置、改设置、测试连接</text>
+  <text x="968" y="167.6" class="grayS m" font-size="11.5" text-anchor="middle" data-box="b2">app/host/settings.mjs</text>
+  <path d="M784 144L864 144" class="ln" stroke-width="1.5" marker-end="url(#hn)" marker-start="url(#hn)"/>
+  <rect id="b3" x="340" y="268" width="440" height="112" rx="8" class="purple"/>
+  <text x="560" y="300.1" class="purpleT" font-size="15" font-weight="600" text-anchor="middle" data-box="b3">主机</text>
+  <text x="560" y="319.1" class="purpleS" font-size="12.5" text-anchor="middle" data-box="b3">把话拼好，看屏幕、问模型、定落点、过闸门</text>
+  <text x="560" y="338.1" class="purpleS" font-size="12.5" text-anchor="middle" data-box="b3">变化快的都在这里；别的几个尽量少动</text>
+  <text x="560" y="357.1" class="purpleS m" font-size="11.5" text-anchor="middle" data-box="b3">host/ · Node，没有依赖</text>
+  <path d="M560 194L560 264" class="ln" stroke-width="1.5" marker-end="url(#hn)" marker-start="url(#hn)"/>
+  <text x="572" y="234" class="s" font-size="12.5">标准输入输出，一行一个 JSON</text>
+  <rect id="b4" x="868" y="278" width="200" height="92" rx="8" class="amber" stroke-dasharray="5 4"/>
+  <text x="968" y="319.1" class="amberT" font-size="15" font-weight="600" text-anchor="middle" data-box="b4">模型、语音服务商</text>
+  <text x="968" y="338.1" class="amberS" font-size="12.5" text-anchor="middle" data-box="b4">你添加的那几个</text>
+  <path d="M784 324L864 324" class="ln" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#hn)" marker-start="url(#hn)"/>
+  <rect id="b5" x="52" y="478" width="312" height="112" rx="8" class="green"/>
+  <text x="208" y="510.1" class="greenT" font-size="15" font-weight="600" text-anchor="middle" data-box="b5">外壳</text>
+  <text x="208" y="529.1" class="greenS" font-size="12.5" text-anchor="middle" data-box="b5">胶囊、字幕、屏幕上的画、鼠标上的光</text>
+  <text x="208" y="548.1" class="greenS" font-size="12.5" text-anchor="middle" data-box="b5">确认卡：只认人点的、按的</text>
+  <text x="208" y="567.1" class="greenS m" font-size="11.5" text-anchor="middle" data-box="b5">shell/ · hammock-shell · Swift</text>
+  <rect id="b6" x="404" y="478" width="312" height="112" rx="8" class="green"/>
+  <text x="560" y="510.1" class="greenT" font-size="15" font-weight="600" text-anchor="middle" data-box="b6">音频进程</text>
+  <text x="560" y="529.1" class="greenS" font-size="12.5" text-anchor="middle" data-box="b6">收音，本机识别，放声音</text>
+  <text x="560" y="548.1" class="greenS" font-size="12.5" text-anchor="middle" data-box="b6">用麦克风权限的是它</text>
+  <text x="560" y="567.1" class="greenS m" font-size="11.5" text-anchor="middle" data-box="b6">audio/ · hammock-audio · Swift</text>
+  <rect id="b7" x="756" y="478" width="312" height="112" rx="8" class="green"/>
+  <text x="912" y="510.1" class="greenT" font-size="15" font-weight="600" text-anchor="middle" data-box="b7">驱动</text>
+  <text x="912" y="529.1" class="greenS" font-size="12.5" text-anchor="middle" data-box="b7">看整块屏、读控件、动鼠标键盘、认两次 Esc</text>
+  <text x="912" y="548.1" class="greenS" font-size="12.5" text-anchor="middle" data-box="b7">用录屏、控制电脑两样权限的是它</text>
+  <text x="912" y="567.1" class="greenS m" font-size="11.5" text-anchor="middle" data-box="b7">driver/ · hammock-driver · Swift</text>
+  <path d="M420 384L420 422Q420 430 412 430L216 430Q208 430 208 438L208 474" class="ln" stroke-width="1.5" marker-end="url(#hn)" marker-start="url(#hn)"/>
+  <path d="M560 384L560 474" class="ln" stroke-width="1.5" marker-end="url(#hn)" marker-start="url(#hn)"/>
+  <path d="M700 384L700 422Q700 430 708 430L904 430Q912 430 912 438L912 474" class="ln" stroke-width="1.5" marker-end="url(#hn)" marker-start="url(#hn)"/>
+  <text x="196" y="456" class="s" font-size="12.5" text-anchor="end">标准输入输出</text>
+  <text x="572" y="456" class="s" font-size="12.5">标准输入输出</text>
+  <text x="924" y="456" class="s" font-size="12.5">本机套接字</text>
+  <text x="54" y="624" class="s" font-size="13">从应用包里起时，麦克风、录屏、控制电脑三样权限都记在 Hammock 这一个名下。</text>
+</svg>

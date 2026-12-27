@@ -1,0 +1,26 @@
+{
+  "id": "xai-ear",
+  "label": "xAI 语音识别（不出声）",
+  "vendor": "xai",
+  "provider": "xai-voice",
+  "connector": "cloud-ear",
+  "model": "grok-voice-transcribe-2.0",
+  "audio": { "inputRate": 16000, "outputRate": 24000 },
+  "capabilities": { "fullDuplex": false, "delegation": "tool", "truncate": false, "serverAec": false, "speaks": false, "vision": "none" },
+  "session": {
+    "name": "xAI",
+    "upload": {
+      "endpoint": "stt",
+      "form": { "model": "$model", "language": "$language", "keyterm": "$terms", "file": "$audio" },
+      "terms": { "max": 20, "chars": 50 }
+    }
+  },
+  "tier": "untested",
+  "verified": null,
+  "_evidence": {
+    "docs": "https://docs.grok.com/developers/model-capabilities/audio/speech-to-text",
+    "perHour": { "unit": "$", "upload": 0.1 },
+    "endpoint": "文档的地址已经换成 api.grok.com，目录里 xai 的那个 api.x.ai 收不收这个接口没核实，所以另立了 xai-voice。声音要排在最后一格",
+    "unconfirmed": "没用真密钥试过：快不快、准不准"
+  }
+}

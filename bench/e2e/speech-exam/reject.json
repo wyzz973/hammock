@@ -1,0 +1,217 @@
+{
+ "name": "reject",
+ "say": [
+  "把周雨桐和胡军勾上，点批量驳回。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 3380,
+ "lastMs": 3380,
+ "events": [
+  [
+   347,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2019,
+   "user_text",
+   {
+    "text": "把周",
+    "final": false,
+    "turnId": "9"
+   }
+  ],
+  [
+   2505,
+   "user_text",
+   {
+    "text": "把周雨彤和",
+    "final": false,
+    "turnId": "9"
+   }
+  ],
+  [
+   3588,
+   "user_text",
+   {
+    "text": "把周雨彤和胡军",
+    "final": false,
+    "turnId": "9"
+   }
+  ],
+  [
+   3865,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   4052,
+   "user_text",
+   {
+    "text": "把周雨彤和胡军勾上，点批量驳回。",
+    "final": true,
+    "turnId": "9"
+   }
+  ],
+  [
+   4313,
+   "user_turn",
+   {
+    "text": "把周雨彤和胡军勾上，点批量驳回。",
+    "addressed": true,
+    "turnId": "9"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   798,
+   {
+    "n": 0,
+    "text": "把",
+    "final": false,
+    "silenceMs": 18
+   }
+  ],
+  [
+   801,
+   {
+    "n": 0,
+    "text": "把周",
+    "final": false,
+    "silenceMs": 21
+   }
+  ],
+  [
+   1748,
+   {
+    "n": 0,
+    "text": "把周宇",
+    "final": false,
+    "silenceMs": 7
+   }
+  ],
+  [
+   1750,
+   {
+    "n": 0,
+    "text": "把周宇同",
+    "final": false,
+    "silenceMs": 10
+   }
+  ],
+  [
+   1755,
+   {
+    "n": 0,
+    "text": "把周宇同和",
+    "final": false,
+    "silenceMs": 14
+   }
+  ],
+  [
+   1759,
+   {
+    "n": 0,
+    "text": "把周宇同和胡",
+    "final": false,
+    "silenceMs": 19
+   }
+  ],
+  [
+   1763,
+   {
+    "n": 0,
+    "text": "把周宇同和胡军",
+    "final": false,
+    "silenceMs": 2
+   }
+  ],
+  [
+   2190,
+   {
+    "n": 0,
+    "text": "把周宇同和胡军勾",
+    "final": false,
+    "silenceMs": 207
+   }
+  ],
+  [
+   2198,
+   {
+    "n": 0,
+    "text": "把周宇同和胡军勾上",
+    "final": false,
+    "silenceMs": 215
+   }
+  ],
+  [
+   2217,
+   {
+    "n": 0,
+    "text": "把周宇同和胡军勾上",
+    "final": true,
+    "silenceMs": 234
+   }
+  ],
+  [
+   3059,
+   {
+    "n": 1,
+    "text": "电",
+    "final": false,
+    "silenceMs": 17
+   }
+  ],
+  [
+   3064,
+   {
+    "n": 1,
+    "text": "点批",
+    "final": false,
+    "silenceMs": 4
+   }
+  ],
+  [
+   3587,
+   {
+    "n": 1,
+    "text": "电批量",
+    "final": false,
+    "silenceMs": 205
+   }
+  ],
+  [
+   3592,
+   {
+    "n": 1,
+    "text": "电批量驳",
+    "final": false,
+    "silenceMs": 210
+   }
+  ],
+  [
+   3594,
+   {
+    "n": 1,
+    "text": "电批量驳回",
+    "final": false,
+    "silenceMs": 212
+   }
+  ],
+  [
+   3608,
+   {
+    "n": 1,
+    "text": "点批量驳回",
+    "final": true,
+    "silenceMs": 227
+   }
+  ]
+ ]
+}

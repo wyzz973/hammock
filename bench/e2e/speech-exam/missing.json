@@ -1,0 +1,163 @@
+{
+ "name": "missing",
+ "say": [
+  "把张三的金额改成一百。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 2000,
+ "lastMs": 2000,
+ "events": [
+  [
+   352,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   1992,
+   "user_text",
+   {
+    "text": "把张",
+    "final": false,
+    "turnId": "10"
+   }
+  ],
+  [
+   2458,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   2500,
+   "user_text",
+   {
+    "text": "把张三",
+    "final": false,
+    "turnId": "10"
+   }
+  ],
+  [
+   2799,
+   "user_text",
+   {
+    "text": "把张三的金额改成一百。",
+    "final": true,
+    "turnId": "10"
+   }
+  ],
+  [
+   3058,
+   "user_turn",
+   {
+    "text": "把张三的金额改成一百。",
+    "addressed": true,
+    "turnId": "10"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   800,
+   {
+    "n": 0,
+    "text": "把",
+    "final": false,
+    "silenceMs": 20
+   }
+  ],
+  [
+   804,
+   {
+    "n": 0,
+    "text": "把张",
+    "final": false,
+    "silenceMs": 2
+   }
+  ],
+  [
+   808,
+   {
+    "n": 0,
+    "text": "把张三",
+    "final": false,
+    "silenceMs": 5
+   }
+  ],
+  [
+   1750,
+   {
+    "n": 0,
+    "text": "把张三的",
+    "final": false,
+    "silenceMs": 9
+   }
+  ],
+  [
+   1755,
+   {
+    "n": 0,
+    "text": "把张三的金",
+    "final": false,
+    "silenceMs": 12
+   }
+  ],
+  [
+   1755,
+   {
+    "n": 0,
+    "text": "把张三的金额",
+    "final": false,
+    "silenceMs": 14
+   }
+  ],
+  [
+   1759,
+   {
+    "n": 0,
+    "text": "把张三的金额改",
+    "final": false,
+    "silenceMs": 16
+   }
+  ],
+  [
+   2190,
+   {
+    "n": 0,
+    "text": "把张三的金额改成",
+    "final": false,
+    "silenceMs": 211
+   }
+  ],
+  [
+   2195,
+   {
+    "n": 0,
+    "text": "把张三的金额改成 1",
+    "final": false,
+    "silenceMs": 216
+   }
+  ],
+  [
+   2195,
+   {
+    "n": 0,
+    "text": "把张三的金额改成 10",
+    "final": false,
+    "silenceMs": 216
+   }
+  ],
+  [
+   2216,
+   {
+    "n": 0,
+    "text": "把张三的金额改成 100",
+    "final": true,
+    "silenceMs": 237
+   }
+  ]
+ ]
+}

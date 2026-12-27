@@ -1,12 +1,18 @@
 # macOS
 .DS_Store
 
-# Swift 构建目录和构建产物，可由源码重新生成（见 README 的“重新构建”）
+# Swift 构建目录和构建产物，可由源码重新生成（见 README 的“构建”）
+driver/.build/
+driver/bin/
+shell/.build/
+audio/.build/
+dist/
+
+# 旧版留在开发机上的构建产物和本机截图。仓库里没有东西指着它们，也别提交进来
 dsh-native/.build-macos/
 dsh-native/.build-animations/
+dsh-native/cua-macos/.build/
 dsh-native/bin/
-
-# 运行时截图，内容是本机屏幕，不进仓库
 dsh-native/screenshots/
 
 # 其余位置的 PNG 默认不提交，文档配图除外

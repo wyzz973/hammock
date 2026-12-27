@@ -1,0 +1,585 @@
+{
+ "name": "slow",
+ "say": [
+  "嗯，那个，先把状态筛选切到待审批，然后呢，把赵桂英，还有郭明，都勾上，再点一下批量通过。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 9940,
+ "events": [
+  [
+   833,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   3326,
+   "user_text",
+   {
+    "text": "这个",
+    "final": false,
+    "turnId": "9"
+   }
+  ],
+  [
+   3854,
+   "user_text",
+   {
+    "text": "这个，先把",
+    "final": false,
+    "turnId": "9"
+   }
+  ],
+  [
+   4388,
+   "user_text",
+   {
+    "text": "这个，先把状态筛选",
+    "final": false,
+    "turnId": "9"
+   }
+  ],
+  [
+   5437,
+   "user_text",
+   {
+    "text": "这个，先把状态筛选切到待",
+    "final": false,
+    "turnId": "9"
+   }
+  ],
+  [
+   5950,
+   "user_text",
+   {
+    "text": "这个，先把状态筛选切到待审批，",
+    "final": false,
+    "turnId": "9"
+   }
+  ],
+  [
+   6447,
+   "user_text",
+   {
+    "text": "这个，先把状态筛选切到待审批，然后呢",
+    "final": false,
+    "turnId": "9"
+   }
+  ],
+  [
+   6980,
+   "user_text",
+   {
+    "text": "这个，先把状态筛选切到待审批，然后呢，",
+    "final": false,
+    "turnId": "9"
+   }
+  ],
+  [
+   7494,
+   "user_text",
+   {
+    "text": "这个，先把状态筛选切到待审批，然后呢，把赵",
+    "final": false,
+    "turnId": "9"
+   }
+  ],
+  [
+   8025,
+   "user_text",
+   {
+    "text": "这个，先把状态筛选切到待审批，然后呢，把赵桂",
+    "final": false,
+    "turnId": "9"
+   }
+  ],
+  [
+   8539,
+   "user_text",
+   {
+    "text": "这个，先把状态筛选切到待审批，然后呢，把赵桂英还有",
+    "final": false,
+    "turnId": "9"
+   }
+  ],
+  [
+   9083,
+   "user_text",
+   {
+    "text": "这个，先把状态筛选切到待审批，然后呢，把赵桂英还有郭",
+    "final": false,
+    "turnId": "9"
+   }
+  ],
+  [
+   9819,
+   "user_text",
+   {
+    "text": "这个，先把状态筛选切到待审批，然后呢，把赵桂英还有郭明都勾",
+    "final": false,
+    "turnId": "9"
+   }
+  ],
+  [
+   10240,
+   "user_text",
+   {
+    "text": "这个，先把状态筛选切到待审批，然后呢，把赵桂英还有郭明都勾上",
+    "final": false,
+    "turnId": "9"
+   }
+  ],
+  [
+   10424,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   10626,
+   "user_text",
+   {
+    "text": "这个，先把状态筛选切到待审批，然后呢，把赵桂英还有郭明都勾上，再点一下批量通过。",
+    "final": true,
+    "turnId": "9"
+   }
+  ],
+  [
+   10884,
+   "user_turn",
+   {
+    "text": "这个，先把状态筛选切到待审批，然后呢，把赵桂英还有郭明都勾上，再点一下批量通过。",
+    "addressed": true,
+    "turnId": "9"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   416,
+   {
+    "n": 0,
+    "text": "嗯",
+    "final": false,
+    "silenceMs": 215
+   }
+  ],
+  [
+   433,
+   {
+    "n": 0,
+    "text": "嗯",
+    "final": true,
+    "silenceMs": 232
+   }
+  ],
+  [
+   1058,
+   {
+    "n": 1,
+    "text": "那",
+    "final": false,
+    "silenceMs": 207
+   }
+  ],
+  [
+   1061,
+   {
+    "n": 1,
+    "text": "那个",
+    "final": false,
+    "silenceMs": 210
+   }
+  ],
+  [
+   1067,
+   {
+    "n": 1,
+    "text": "那个。",
+    "final": false,
+    "silenceMs": 216
+   }
+  ],
+  [
+   1080,
+   {
+    "n": 1,
+    "text": "那个。",
+    "final": true,
+    "silenceMs": 228
+   }
+  ],
+  [
+   1918,
+   {
+    "n": 2,
+    "text": "先",
+    "final": false,
+    "silenceMs": 17
+   }
+  ],
+  [
+   1920,
+   {
+    "n": 2,
+    "text": "先把",
+    "final": false,
+    "silenceMs": 20
+   }
+  ],
+  [
+   2870,
+   {
+    "n": 2,
+    "text": "先把状",
+    "final": false,
+    "silenceMs": 8
+   }
+  ],
+  [
+   2874,
+   {
+    "n": 2,
+    "text": "先把状态",
+    "final": false,
+    "silenceMs": 11
+   }
+  ],
+  [
+   2881,
+   {
+    "n": 2,
+    "text": "先把状态筛",
+    "final": false,
+    "silenceMs": 17
+   }
+  ],
+  [
+   2883,
+   {
+    "n": 2,
+    "text": "先把状态筛选",
+    "final": false,
+    "silenceMs": 2
+   }
+  ],
+  [
+   3837,
+   {
+    "n": 2,
+    "text": "先把状态筛选切",
+    "final": false,
+    "silenceMs": 73
+   }
+  ],
+  [
+   3837,
+   {
+    "n": 2,
+    "text": "先把状态筛选切到",
+    "final": false,
+    "silenceMs": 73
+   }
+  ],
+  [
+   3840,
+   {
+    "n": 2,
+    "text": "先把状态筛选切道带",
+    "final": false,
+    "silenceMs": 75
+   }
+  ],
+  [
+   3848,
+   {
+    "n": 2,
+    "text": "先把状态筛选切道带审",
+    "final": false,
+    "silenceMs": 81
+   }
+  ],
+  [
+   3969,
+   {
+    "n": 2,
+    "text": "先把状态筛选切道带审批",
+    "final": false,
+    "silenceMs": 204
+   }
+  ],
+  [
+   3976,
+   {
+    "n": 2,
+    "text": "先把状态筛选切道带审批。",
+    "final": false,
+    "silenceMs": 212
+   }
+  ],
+  [
+   3990,
+   {
+    "n": 2,
+    "text": "先把状态筛选切道带审批。",
+    "final": true,
+    "silenceMs": 226
+   }
+  ],
+  [
+   4860,
+   {
+    "n": 3,
+    "text": "然",
+    "final": false,
+    "silenceMs": 217
+   }
+  ],
+  [
+   4863,
+   {
+    "n": 3,
+    "text": "然后",
+    "final": false,
+    "silenceMs": 220
+   }
+  ],
+  [
+   4869,
+   {
+    "n": 3,
+    "text": "然后呢",
+    "final": false,
+    "silenceMs": 226
+   }
+  ],
+  [
+   4883,
+   {
+    "n": 3,
+    "text": "然后呢",
+    "final": true,
+    "silenceMs": 239
+   }
+  ],
+  [
+   5752,
+   {
+    "n": 4,
+    "text": "把",
+    "final": false,
+    "silenceMs": 10
+   }
+  ],
+  [
+   5756,
+   {
+    "n": 4,
+    "text": "把赵",
+    "final": false,
+    "silenceMs": 14
+   }
+  ],
+  [
+   6036,
+   {
+    "n": 4,
+    "text": "把赵桂",
+    "final": false,
+    "silenceMs": 215
+   }
+  ],
+  [
+   6037,
+   {
+    "n": 4,
+    "text": "把赵桂英",
+    "final": false,
+    "silenceMs": 215
+   }
+  ],
+  [
+   6055,
+   {
+    "n": 4,
+    "text": "把赵桂英",
+    "final": true,
+    "silenceMs": 235
+   }
+  ],
+  [
+   6923,
+   {
+    "n": 5,
+    "text": "还",
+    "final": false,
+    "silenceMs": 19
+   }
+  ],
+  [
+   6927,
+   {
+    "n": 5,
+    "text": "还有",
+    "final": false,
+    "silenceMs": 2
+   }
+  ],
+  [
+   6930,
+   {
+    "n": 5,
+    "text": "还有郭",
+    "final": false,
+    "silenceMs": 6
+   }
+  ],
+  [
+   7193,
+   {
+    "n": 5,
+    "text": "还有郭明",
+    "final": false,
+    "silenceMs": 211
+   }
+  ],
+  [
+   7215,
+   {
+    "n": 5,
+    "text": "还有郭明",
+    "final": true,
+    "silenceMs": 231
+   }
+  ],
+  [
+   8061,
+   {
+    "n": 6,
+    "text": "兜",
+    "final": false,
+    "silenceMs": 118
+   }
+  ],
+  [
+   8071,
+   {
+    "n": 6,
+    "text": "兜沟",
+    "final": false,
+    "silenceMs": 121
+   }
+  ],
+  [
+   8176,
+   {
+    "n": 6,
+    "text": "兜沟上",
+    "final": false,
+    "silenceMs": 225
+   }
+  ],
+  [
+   8206,
+   {
+    "n": 6,
+    "text": "兜沟上",
+    "final": true,
+    "silenceMs": 250
+   }
+  ],
+  [
+   9008,
+   {
+    "n": 7,
+    "text": "再",
+    "final": false,
+    "silenceMs": 3
+   }
+  ],
+  [
+   9014,
+   {
+    "n": 7,
+    "text": "再点",
+    "final": false,
+    "silenceMs": 10
+   }
+  ],
+  [
+   9950,
+   {
+    "n": 7,
+    "text": "再点一",
+    "final": false,
+    "silenceMs": 7
+   }
+  ],
+  [
+   9954,
+   {
+    "n": 7,
+    "text": "再点一下",
+    "final": false,
+    "silenceMs": 10
+   }
+  ],
+  [
+   9958,
+   {
+    "n": 7,
+    "text": "再点一下批",
+    "final": false,
+    "silenceMs": 15
+   }
+  ],
+  [
+   9961,
+   {
+    "n": 7,
+    "text": "再点一下批量",
+    "final": false,
+    "silenceMs": 17
+   }
+  ],
+  [
+   9965,
+   {
+    "n": 7,
+    "text": "再点一下批量通",
+    "final": false,
+    "silenceMs": 21
+   }
+  ],
+  [
+   10172,
+   {
+    "n": 7,
+    "text": "再点一下批量通过",
+    "final": false,
+    "silenceMs": 228
+   }
+  ],
+  [
+   10181,
+   {
+    "n": 7,
+    "text": "再点一下批量通过。",
+    "final": false,
+    "silenceMs": 233
+   }
+  ],
+  [
+   10200,
+   {
+    "n": 7,
+    "text": "再点一下批量通过。",
+    "final": true,
+    "silenceMs": 252
+   }
+  ]
+ ]
+}

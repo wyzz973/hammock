@@ -1,0 +1,342 @@
+{
+ "name": "hold",
+ "say": [
+  "勾选赵桂英和郭明，点批量通过，等等，先别点通过。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 5360,
+ "events": [
+  [
+   351,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2020,
+   "user_text",
+   {
+    "text": "勾选",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   2557,
+   "user_text",
+   {
+    "text": "勾选赵桂",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   3053,
+   "user_text",
+   {
+    "text": "勾选赵桂英和",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   3569,
+   "user_text",
+   {
+    "text": "勾选赵桂英和郭",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   4103,
+   "user_text",
+   {
+    "text": "勾选赵桂英和郭明",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   4613,
+   "user_text",
+   {
+    "text": "勾选赵桂英和郭明，点",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   5665,
+   "user_text",
+   {
+    "text": "勾选赵桂英和郭明，点批量通过，等等",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   5831,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   5923,
+   "user_text",
+   {
+    "text": "勾选赵桂英和郭明，点批量通过，等等，先别点通过。",
+    "final": true,
+    "turnId": "2"
+   }
+  ],
+  [
+   6362,
+   "user_turn",
+   {
+    "text": "勾选赵桂英和郭明，点批量通过，等等，先别点通过。",
+    "addressed": false,
+    "turnId": "2"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   798,
+   {
+    "n": 0,
+    "text": "勾",
+    "final": false,
+    "silenceMs": 18
+   }
+  ],
+  [
+   803,
+   {
+    "n": 0,
+    "text": "勾选",
+    "final": false,
+    "silenceMs": 2
+   }
+  ],
+  [
+   1749,
+   {
+    "n": 0,
+    "text": "勾选赵",
+    "final": false,
+    "silenceMs": 11
+   }
+  ],
+  [
+   1751,
+   {
+    "n": 0,
+    "text": "勾选赵贵",
+    "final": false,
+    "silenceMs": 14
+   }
+  ],
+  [
+   1754,
+   {
+    "n": 0,
+    "text": "勾选赵贵英",
+    "final": false,
+    "silenceMs": 17
+   }
+  ],
+  [
+   1759,
+   {
+    "n": 0,
+    "text": "勾选赵贵英和",
+    "final": false,
+    "silenceMs": 0
+   }
+  ],
+  [
+   2045,
+   {
+    "n": 0,
+    "text": "勾选赵贵英和郭",
+    "final": false,
+    "silenceMs": 206
+   }
+  ],
+  [
+   2048,
+   {
+    "n": 0,
+    "text": "勾选赵贵英和郭明",
+    "final": false,
+    "silenceMs": 209
+   }
+  ],
+  [
+   2054,
+   {
+    "n": 0,
+    "text": "勾选赵桂英和郭明。",
+    "final": false,
+    "silenceMs": 216
+   }
+  ],
+  [
+   2070,
+   {
+    "n": 0,
+    "text": "勾选赵贵英和郭明。",
+    "final": true,
+    "silenceMs": 232
+   }
+  ],
+  [
+   2922,
+   {
+    "n": 1,
+    "text": "点",
+    "final": false,
+    "silenceMs": 1
+   }
+  ],
+  [
+   2922,
+   {
+    "n": 1,
+    "text": "点批",
+    "final": false,
+    "silenceMs": 1
+   }
+  ],
+  [
+   3447,
+   {
+    "n": 1,
+    "text": "点批量",
+    "final": false,
+    "silenceMs": 210
+   }
+  ],
+  [
+   3452,
+   {
+    "n": 1,
+    "text": "点批量通",
+    "final": false,
+    "silenceMs": 214
+   }
+  ],
+  [
+   3455,
+   {
+    "n": 1,
+    "text": "点批量通过",
+    "final": false,
+    "silenceMs": 217
+   }
+  ],
+  [
+   3471,
+   {
+    "n": 1,
+    "text": "点批量通过",
+    "final": true,
+    "silenceMs": 233
+   }
+  ],
+  [
+   4165,
+   {
+    "n": 2,
+    "text": "等",
+    "final": false,
+    "silenceMs": 221
+   }
+  ],
+  [
+   4166,
+   {
+    "n": 2,
+    "text": "等等",
+    "final": false,
+    "silenceMs": 228
+   }
+  ],
+  [
+   4166,
+   {
+    "n": 2,
+    "text": "等等。",
+    "final": false,
+    "silenceMs": 228
+   }
+  ],
+  [
+   4175,
+   {
+    "n": 2,
+    "text": "等等。",
+    "final": true,
+    "silenceMs": 237
+   }
+  ],
+  [
+   5041,
+   {
+    "n": 3,
+    "text": "先",
+    "final": false,
+    "silenceMs": 3
+   }
+  ],
+  [
+   5046,
+   {
+    "n": 3,
+    "text": "先别",
+    "final": false,
+    "silenceMs": 8
+   }
+  ],
+  [
+   5551,
+   {
+    "n": 3,
+    "text": "先别点",
+    "final": false,
+    "silenceMs": 212
+   }
+  ],
+  [
+   5553,
+   {
+    "n": 3,
+    "text": "先别点通",
+    "final": false,
+    "silenceMs": 216
+   }
+  ],
+  [
+   5555,
+   {
+    "n": 3,
+    "text": "先别点通过",
+    "final": false,
+    "silenceMs": 218
+   }
+  ],
+  [
+   5572,
+   {
+    "n": 3,
+    "text": "先别点通过",
+    "final": true,
+    "silenceMs": 233
+   }
+  ]
+ ]
+}

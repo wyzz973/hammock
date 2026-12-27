@@ -1,0 +1,99 @@
+{
+ "name": "next",
+ "say": [
+  "点下一页。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 880,
+ "events": [
+  [
+   346,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   1344,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   1505,
+   "user_text",
+   {
+    "text": "点下一页。",
+    "final": true,
+    "turnId": "3"
+   }
+  ],
+  [
+   1763,
+   "user_turn",
+   {
+    "text": "点下一页。",
+    "addressed": true,
+    "turnId": "3"
+   }
+  ],
+  [
+   2646,
+   "delegate",
+   {
+    "request": "点击下一页。",
+    "mode": "act",
+    "turnId": "3"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   800,
+   {
+    "n": 0,
+    "text": "点",
+    "final": false,
+    "silenceMs": 22
+   }
+  ],
+  [
+   805,
+   {
+    "n": 0,
+    "text": "点下",
+    "final": false,
+    "silenceMs": 4
+   }
+  ],
+  [
+   1072,
+   {
+    "n": 0,
+    "text": "点下一",
+    "final": false,
+    "silenceMs": 209
+   }
+  ],
+  [
+   1074,
+   {
+    "n": 0,
+    "text": "点下一也",
+    "final": false,
+    "silenceMs": 210
+   }
+  ],
+  [
+   1092,
+   {
+    "n": 0,
+    "text": "点下一也",
+    "final": true,
+    "silenceMs": 229
+   }
+  ]
+ ]
+}

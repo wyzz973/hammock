@@ -1,0 +1,243 @@
+{
+ "name": "chat",
+ "say": [
+  "今天外面好像要下雨了，晚上吃什么呢？"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 3580,
+ "events": [
+  [
+   374,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2648,
+   "user_text",
+   {
+    "text": "今天",
+    "final": false,
+    "turnId": "8"
+   }
+  ],
+  [
+   3190,
+   "user_text",
+   {
+    "text": "今天外面",
+    "final": false,
+    "turnId": "8"
+   }
+  ],
+  [
+   3700,
+   "user_text",
+   {
+    "text": "今天外面好像要",
+    "final": false,
+    "turnId": "8"
+   }
+  ],
+  [
+   4047,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   4213,
+   "user_text",
+   {
+    "text": "今天外面好像要下雨",
+    "final": false,
+    "turnId": "8"
+   }
+  ],
+  [
+   4323,
+   "user_text",
+   {
+    "text": "今天外面好像要下雨了，晚上吃什么呢？",
+    "final": true,
+    "turnId": "8"
+   }
+  ],
+  [
+   4568,
+   "user_turn",
+   {
+    "text": "今天外面好像要下雨了，晚上吃什么呢？",
+    "addressed": true,
+    "turnId": "8"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   807,
+   {
+    "n": 0,
+    "text": "今",
+    "final": false,
+    "silenceMs": 4
+   }
+  ],
+  [
+   808,
+   {
+    "n": 0,
+    "text": "今天",
+    "final": false,
+    "silenceMs": 5
+   }
+  ],
+  [
+   1753,
+   {
+    "n": 0,
+    "text": "今天外",
+    "final": false,
+    "silenceMs": 8
+   }
+  ],
+  [
+   1759,
+   {
+    "n": 0,
+    "text": "今天外面",
+    "final": false,
+    "silenceMs": 15
+   }
+  ],
+  [
+   1759,
+   {
+    "n": 0,
+    "text": "今天外面好",
+    "final": false,
+    "silenceMs": 16
+   }
+  ],
+  [
+   1765,
+   {
+    "n": 0,
+    "text": "今天外面好像",
+    "final": false,
+    "silenceMs": 21
+   }
+  ],
+  [
+   2348,
+   {
+    "n": 0,
+    "text": "今天外面好像要",
+    "final": false,
+    "silenceMs": 205
+   }
+  ],
+  [
+   2352,
+   {
+    "n": 0,
+    "text": "今天外面好像要下",
+    "final": false,
+    "silenceMs": 208
+   }
+  ],
+  [
+   2354,
+   {
+    "n": 0,
+    "text": "今天外面好像要下雨",
+    "final": false,
+    "silenceMs": 210
+   }
+  ],
+  [
+   2356,
+   {
+    "n": 0,
+    "text": "今天外面好像要下雨了",
+    "final": false,
+    "silenceMs": 213
+   }
+  ],
+  [
+   2378,
+   {
+    "n": 0,
+    "text": "今天外面好像要下雨了",
+    "final": true,
+    "silenceMs": 234
+   }
+  ],
+  [
+   3230,
+   {
+    "n": 1,
+    "text": "晚",
+    "final": false,
+    "silenceMs": 9
+   }
+  ],
+  [
+   3230,
+   {
+    "n": 1,
+    "text": "晚上",
+    "final": false,
+    "silenceMs": 9
+   }
+  ],
+  [
+   3771,
+   {
+    "n": 1,
+    "text": "晚上吃",
+    "final": false,
+    "silenceMs": 208
+   }
+  ],
+  [
+   3773,
+   {
+    "n": 1,
+    "text": "晚上吃什",
+    "final": false,
+    "silenceMs": 211
+   }
+  ],
+  [
+   3778,
+   {
+    "n": 1,
+    "text": "晚上吃什么",
+    "final": false,
+    "silenceMs": 215
+   }
+  ],
+  [
+   3779,
+   {
+    "n": 1,
+    "text": "晚上吃什么呢",
+    "final": false,
+    "silenceMs": 217
+   }
+  ],
+  [
+   3798,
+   {
+    "n": 1,
+    "text": "晚上吃什么呢",
+    "final": true,
+    "silenceMs": 235
+   }
+  ]
+ ]
+}

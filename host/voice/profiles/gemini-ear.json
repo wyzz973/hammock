@@ -1,0 +1,32 @@
+{
+  "id": "gemini-ear",
+  "label": "Google 语音识别（不出声）",
+  "vendor": "gemini",
+  "provider": "gemini",
+  "connector": "cloud-ear",
+  "model": "gemini-transcribe-1",
+  "audio": { "inputRate": 16000, "outputRate": 24000 },
+  "capabilities": { "fullDuplex": false, "delegation": "tool", "truncate": false, "serverAec": false, "speaks": false, "vision": "none" },
+  "session": {
+    "name": "Google",
+    "upload": {
+      "endpoint": "interactions",
+      "headers": { "x-goog-api-key": "$key" },
+      "json": { "model": "$model", "store": false, "input": [{ "type": "audio", "data": "$audio", "mime_type": "audio/wav" }], "generation_config": { "transcription_config": { "language_codes": ["$language"], "custom_vocabulary": "$terms" } } },
+      "languages": { "zh": "cmn-Hans-CN", "en": "en-US" },
+      "terms": { "max": 20 },
+      "text": "steps.0.content.0.text"
+    }
+  },
+  "tier": "untested",
+  "verified": null,
+  "_evidence": {
+    "docs": "https://aistudio.google.com/docs/transcribe 、 https://ai.google.dev/gemini-api/docs/api-errors",
+    "perHour": { "unit": "$", "upload": 0.19 },
+    "pricing": "有免费档",
+    "limits": "免费档一分钟 30 次、一天 300 次，内容会被拿去改进产品",
+    "store": "不写就替他存着，付费的存 55 天、免费的存 1 天：https://aistudio.google.com/docs/interactions-overview",
+    "json": "绝不能开 smart 模式：它会照着话去改字，说“把上一句删掉”就真删了",
+    "unconfirmed": "没用真密钥试过：快不快、准不准"
+  }
+}

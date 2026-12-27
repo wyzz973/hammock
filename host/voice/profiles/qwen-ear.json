@@ -1,0 +1,36 @@
+{
+  "id": "qwen-ear",
+  "label": "阿里云百炼语音识别（不出声）",
+  "vendor": "dashscope",
+  "provider": "dashscope",
+  "connector": "cloud-ear",
+  "model": "qwen-audio-3.1-asr-flash",
+  "audio": { "inputRate": 16000, "outputRate": 24000 },
+  "capabilities": { "fullDuplex": false, "delegation": "tool", "truncate": false, "serverAec": false, "speaks": false, "vision": "none" },
+  "session": {
+    "name": "阿里云百炼",
+    "upload": {
+      "endpoint": "/api/v1/services/aigc/multimodal-generation/generation",
+      "json": {
+        "model": "$model",
+        "input": { "messages": [{ "role": "user", "content": [{ "type": "input_audio", "input_audio": { "data": "data:audio/wav;base64,$audio" } }] }] },
+        "parameters": { "format": "wav", "sample_rate": "16000", "language_hints": ["$language"], "vocabulary": "$terms" }
+      },
+      "terms": { "as": "weights", "weight": 4, "max": 20, "wideChars": 15, "words": 7 },
+      "text": "output.text",
+      "maxSeconds": 300
+    },
+    "errors": { "AllocationQuota.FreeTierOnly": "no_money", "insufficient_quota": "busy" }
+  },
+  "tier": "untested",
+  "verified": null,
+  "_evidence": {
+    "docs": "https://help.aliyun.com/zh/model-studio/qwen-audio-asr-http-api 、 https://help.aliyun.com/zh/model-studio/improve-asr-accuracy 、 https://help.aliyun.com/zh/model-studio/error-code",
+    "address": "文档只写了绑定业务空间的域名；旧的 dashscope.aliyuncs.com 走这个型号行不行没写",
+    "terms": "一个词配一个权重，1 到 5，建议从 4 开始；带汉字的最多 15 个字，全是英文的最多 7 段",
+    "errors": "insufficient_quota 在它那儿只是限流，在 OpenAI 是没钱，所以要写明",
+    "perHour": { "unit": "¥", "upload": 0.06 },
+    "pricing": "拿文档里一个 6 秒的例子推的",
+    "unconfirmed": "没用真密钥试过：快不快、准不准"
+  }
+}

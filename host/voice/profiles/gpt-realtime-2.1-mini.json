@@ -1,0 +1,34 @@
+{
+  "id": "gpt-realtime-2.1-mini",
+  "label": "GPT Realtime 2.1 mini",
+  "vendor": "openai",
+  "provider": "openai",
+  "connector": "openai-realtime",
+  "model": "gpt-realtime-2.1-mini",
+  "audio": { "inputRate": 24000, "outputRate": 24000 },
+  "capabilities": {
+    "fullDuplex": false,
+    "delegation": "tool",
+    "truncate": true,
+    "serverAec": false,
+    "textOnly": true
+  },
+  "session": {
+    "voice": "marin",
+    "language": "zh",
+    "maxMinutes": 60
+  },
+  "tier": "untested",
+  "verified": null,
+  "_evidence": {
+    "capabilities.textOnly": "session.output_modalities 写成 ['text'] 就只回文字（response.output_text.delta / done），不生成声音，也就不收声音的钱。照文档写的，没用真实密钥试过",
+    "docs": "2026-12-21 查看：与 gpt-realtime-2.1 同一套接口文档（https://developers.openai.com/api/docs/guides/realtime-websocket 、https://developers.openai.com/api/docs/guides/realtime-conversations 、https://developers.openai.com/api/reference/resources/realtime/client-events ）；模型页 https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini",
+    "endpoint": "wss://api.openai.com/v1/realtime?model=gpt-realtime-2.1-mini，Authorization: Bearer；不用反代（反代不支持实时接口）",
+    "session": "和 gpt-realtime-2.1 一样（GA 形态、24 kHz PCM、semantic_vad、gpt-transcribe 转写）",
+    "reasoning": "模型页只写了“支持推理 token”，没写能不能设 reasoning.effort（参考文档只拿 gpt-realtime-2.1 举例），所以不写这个字段，用服务器缺省。Artificial Analysis：minimal 档首个音频约 0.85 秒，high 档 4.28 秒（太慢）",
+    "price": "每百万 token：音频输入 10、缓存 0.30、输出 20 美元；文字输入 0.60、缓存 0.06、输出 2.40；图像输入 0.80",
+    "limits": "单次会话最长 60 分钟；上下文 128k，单次输出最多 32k",
+    "pitfalls": "官方说 mini 便宜很多，但指令遵循和函数调用更弱；其余同 gpt-realtime-2.1（本机回声消除、response.create 排队、转写和回应异步）",
+    "unconfirmed": "没有用真实密钥跑过"
+  }
+}

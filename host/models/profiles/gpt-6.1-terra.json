@@ -1,0 +1,34 @@
+{
+  "id": "gpt-6.1-terra",
+  "label": "GPT-6.1 Terra",
+  "vendor": "openai",
+  "provider": "proxy-openai",
+  "connector": "openai-responses",
+  "model": "gpt-6.1-terra",
+  "capabilities": {
+    "vision": true,
+    "thinking": "switchable",
+    "coordSpace": "view-px"
+  },
+  "tuning": {
+    "thinking": "off",
+    "extraBody": { "service_tier": "fast" },
+    "flowHedgeMs": 2500,
+    "precise": true
+  },
+  "alternatives": [{ "provider": "openai", "tier": "untested", "tuning": { "extraBody": null, "flowHedgeMs": null } }],
+  "tier": "runs",
+  "_evidence": {
+    "connector": "实测：反代的 /responses 与 /chat/completions 都能用（chat 的 id 是 resp_，反代内部转成 Responses）；选 Responses 是因为 OpenAI 文档写明 gpt-6.1-terra 只在 Responses 上支持工具调用，直连也能用",
+    "capabilities.vision": "实测：840×1056 截图，5/5 次给出正确的第一个动作（click #5），无提示单位时直接答出按钮中心像素 260,294",
+    "capabilities.thinking": "实测：reasoning.effort=none 被接受（chat 的 reasoning_effort=none 也接受），reasoning_tokens=0",
+    "capabilities.coordSpace": "实测：不说单位时回答 260,294（截图像素中心，精确）；没有元素列表时给出 [259,294]，落在按钮内",
+    "tuning.thinking": "off = effort none，见 capabilities.thinking",
+    "tuning.extraBody": "文档（developers.openai.com fast-mode）：service_tier=fast 走快档，GPT-6.1 Terra 支持，按两倍算；实测 2026-12-24：反代原样转发（使用记录按两倍记，虽然回来的 service_tier 写着 default），5000 token、大多命中缓存、带一张图，各 5 次轮着发，第一个字中位数 2.4s → 1.5s",
+    "tuning.flowHedgeMs": "实测 2026-12-24：接管整台电脑时 40 次请求，第一个字中位数 1.6s、九成 3.5s、最慢 5.9s，超过 2.5s 的 5 次。2.5s 还没开口就再发一份",
+    "tuning.precise": "实测 2026-12-23：在地图截图上找路 12 次全对（deepseek-flash 8 次全错），见 dialects/screen.mjs 的 encodeRoute",
+    "alternatives": "官方直连没有实测。不带快档：那一档按两倍价算，不替别人多花钱；不带快档第一个字中位数 2.4s，2.5s 就再发一份等于一半的请求付两次钱，所以也不重发",
+    "tier": "能跑通，未在测量台上调优"
+  },
+  "_measured": "2026-12-21，观察包是离屏渲染的样例应用窗口（真实桌面锁屏，未能真实采集）"
+}

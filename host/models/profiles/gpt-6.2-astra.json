@@ -1,0 +1,34 @@
+{
+  "id": "gpt-6.2-astra",
+  "label": "GPT-6.2 Astra",
+  "vendor": "openai",
+  "provider": "proxy-openai",
+  "connector": "openai-responses",
+  "model": "gpt-6.2-astra",
+  "capabilities": {
+    "vision": true,
+    "thinking": "always",
+    "coordSpace": "view-px"
+  },
+  "tuning": {
+    "thinking": "low",
+    "extraBody": { "service_tier": "ultrafast" },
+    "flowHedgeMs": 5000,
+    "precise": true
+  },
+  "alternatives": [{ "provider": "openai", "tier": "untested", "tuning": { "extraBody": null, "flowHedgeMs": null, "thinkTokens": 2000 } }],
+  "tier": "runs",
+  "_evidence": {
+    "connector": "实测 2026-12-25：反代的 /responses 收这个模型，逐块写回来",
+    "capabilities.vision": "文档（developers.openai.com models/gpt-6.2-astra）：收图；没有单独量过",
+    "capabilities.thinking": "文档：reasoning.effort=none 会被拒绝，最低 low",
+    "capabilities.coordSpace": "没有单独量过，照同一系列的 gpt-6.3-astra 填（它不说单位时答的是截图像素，按钮正中间）",
+    "tuning.thinking": "用户定的 low，也是它允许的最低一档",
+    "tuning.extraBody": "用户定的 ultrafast。文档（developers.openai.com pricing）：GPT-6.2 Astra 支持 service_tier=ultrafast，2027-02-28 之前按三倍算，之后六倍；gpt-6.3-astra 不支持。实测 2026-12-25 经反代，写 120 个数，各 1 次：fast 第一个字 1.5s、每秒 76 token；ultrafast 3.4s、48 token，和不写这一档差不多，看着没有生效（反代没放行，还是账号没资格，没查清）",
+    "tuning.flowHedgeMs": "没有量过真的请求。它贵，所以比 terra 的 2.5s 多等一会儿再发第二份",
+    "tuning.precise": "没有单独量过，照同一系列的 gpt-6.3-astra（840×1056 截图 5/5 答在按钮正中间）和 gpt-6.1-terra 填",
+    "alternatives": "官方直连没有实测。不带 ultrafast（三倍价）、不重发，理由同 gpt-6.1-terra。关不掉思考的，官方把思考也算进输出上限，单独问一个位置平常只给 60，另外给它留",
+    "tier": "未调优"
+  },
+  "_measured": "2026-12-25，只发过一句小请求；动手的准头和快慢没有量"
+}

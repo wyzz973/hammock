@@ -1,0 +1,226 @@
+{
+ "name": "archive",
+ "say": [
+  "元旦放假和差旅报销那两封都归档。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 3220,
+ "lastMs": 3220,
+ "events": [
+  [
+   357,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2138,
+   "user_text",
+   {
+    "text": "元旦",
+    "final": false,
+    "turnId": "12"
+   }
+  ],
+  [
+   2651,
+   "user_text",
+   {
+    "text": "元旦放假",
+    "final": false,
+    "turnId": "12"
+   }
+  ],
+  [
+   3212,
+   "user_text",
+   {
+    "text": "元旦放假和差",
+    "final": false,
+    "turnId": "12"
+   }
+  ],
+  [
+   3701,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   3704,
+   "user_text",
+   {
+    "text": "元旦放假和差旅报销那",
+    "final": false,
+    "turnId": "12"
+   }
+  ],
+  [
+   3806,
+   "user_text",
+   {
+    "text": "元旦放假和差旅报销那两封都归档。",
+    "final": true,
+    "turnId": "12"
+   }
+  ],
+  [
+   4277,
+   "user_turn",
+   {
+    "text": "元旦放假和差旅报销那两封都归档。",
+    "addressed": true,
+    "turnId": "12"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   801,
+   {
+    "n": 0,
+    "text": "元",
+    "final": false,
+    "silenceMs": 0
+   }
+  ],
+  [
+   805,
+   {
+    "n": 0,
+    "text": "元旦",
+    "final": false,
+    "silenceMs": 4
+   }
+  ],
+  [
+   1749,
+   {
+    "n": 0,
+    "text": "元旦放",
+    "final": false,
+    "silenceMs": 8
+   }
+  ],
+  [
+   1752,
+   {
+    "n": 0,
+    "text": "元旦放假",
+    "final": false,
+    "silenceMs": 10
+   }
+  ],
+  [
+   1756,
+   {
+    "n": 0,
+    "text": "元旦放假和",
+    "final": false,
+    "silenceMs": 14
+   }
+  ],
+  [
+   1759,
+   {
+    "n": 0,
+    "text": "元旦放假和差",
+    "final": false,
+    "silenceMs": 17
+   }
+  ],
+  [
+   1764,
+   {
+    "n": 0,
+    "text": "元旦放假和差旅",
+    "final": false,
+    "silenceMs": 22
+   }
+  ],
+  [
+   2712,
+   {
+    "n": 0,
+    "text": "元旦放假和差旅报",
+    "final": false,
+    "silenceMs": 8
+   }
+  ],
+  [
+   2713,
+   {
+    "n": 0,
+    "text": "元旦放假和差旅报销",
+    "final": false,
+    "silenceMs": 11
+   }
+  ],
+  [
+   2717,
+   {
+    "n": 0,
+    "text": "元旦放假和差旅报销那",
+    "final": false,
+    "silenceMs": 16
+   }
+  ],
+  [
+   2722,
+   {
+    "n": 0,
+    "text": "元旦放假和差旅报销那两",
+    "final": false,
+    "silenceMs": 21
+   }
+  ],
+  [
+   3414,
+   {
+    "n": 0,
+    "text": "元旦放假和差旅报销那两封",
+    "final": false,
+    "silenceMs": 212
+   }
+  ],
+  [
+   3416,
+   {
+    "n": 0,
+    "text": "元旦放假和差旅报销那两封都",
+    "final": false,
+    "silenceMs": 215
+   }
+  ],
+  [
+   3419,
+   {
+    "n": 0,
+    "text": "元旦放假和差旅报销那两封都归",
+    "final": false,
+    "silenceMs": 218
+   }
+  ],
+  [
+   3425,
+   {
+    "n": 0,
+    "text": "元旦放假和差旅报销那两封都归档",
+    "final": false,
+    "silenceMs": 221
+   }
+  ],
+  [
+   3450,
+   {
+    "n": 0,
+    "text": "元旦放假和差旅报销那两封都归档",
+    "final": true,
+    "silenceMs": 249
+   }
+  ]
+ ]
+}

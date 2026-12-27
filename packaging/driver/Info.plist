@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- 名字、标识、版本、最低系统不写在这里：包成应用时照 packaging/product.json 填（scripts/lib/info-plist.mjs）。 -->
+    <key>CFBundleExecutable</key>
+    <string>hammock-driver</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>LSUIElement</key>
+    <true/>
+    <!-- 让“开着、却没有窗口”的应用重新开一个窗口，发的是 Apple Event；带强化运行时又没写这一句，系统不问就拒绝。 -->
+    <key>NSAppleEventsUsageDescription</key>
+    <string>用于为没有窗口的应用打开新窗口。</string>
+</dict>
+</plist>

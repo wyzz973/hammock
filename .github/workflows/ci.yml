@@ -1,0 +1,52 @@
+# 只跑不需要桌面的：不开窗口、不动鼠标键盘、不碰麦克风，也不用任何密钥。
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  node:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      # 和应用里带的是同一版
+      - id: lock
+        run: echo "version=$(sed -n 's/^version=//p' packaging/node.lock)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ steps.lock.outputs.version }}
+      - run: scripts/test.sh repo tools host bench
+      # 假桌面开在没有窗口的浏览器里。找不到浏览器时那一组自己跳过，看着像过了，所以先确认找得到
+      - run: npx --yes playwright@1.60.0 install chromium --only-shell
+      - run: node --input-type=module -e "(await import('./bench/screen/browser.mjs')).findBrowser()"
+      - run: scripts/test.sh browser
+
+  native:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - id: lock
+        run: echo "version=$(sed -n 's/^version=//p' packaging/node.lock)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ steps.lock.outputs.version }}
+      # 四样都编得出来，一条告警都没有，记进程序的最低系统和 SDK 版本也都对
+      - run: scripts/build-all.sh --out "$RUNNER_TEMP/native"
+        env:
+          HAMMOCK_WARNINGS_AS_ERRORS: 1
+      - run: scripts/test.sh app audio shell-core
+      # 驱动有几条卡着时限，虚拟机慢，一条一条跑。离不开桌面的那几条，没有桌面会自己跳过
+      - run: scripts/test.sh driver
+        env:
+          SWT_EXPERIMENTAL_MAXIMUM_PARALLELIZATION_WIDTH: 1

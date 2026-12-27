@@ -1,0 +1,199 @@
+{
+ "name": "order",
+ "say": [
+  "先导出，再把筛选切到已通过。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 3000,
+ "lastMs": 3000,
+ "events": [
+  [
+   433,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2075,
+   "user_text",
+   {
+    "text": "先导",
+    "final": false,
+    "turnId": "6"
+   }
+  ],
+  [
+   2609,
+   "user_text",
+   {
+    "text": "先导出",
+    "final": false,
+    "turnId": "6"
+   }
+  ],
+  [
+   3138,
+   "user_text",
+   {
+    "text": "先导出，再",
+    "final": false,
+    "turnId": "6"
+   }
+  ],
+  [
+   3468,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   3647,
+   "user_text",
+   {
+    "text": "先导出，再把筛选切到已通过。",
+    "final": true,
+    "turnId": "6"
+   }
+  ],
+  [
+   3913,
+   "user_turn",
+   {
+    "text": "先导出，再把筛选切到已通过。",
+    "addressed": true,
+    "turnId": "6"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   796,
+   {
+    "n": 0,
+    "text": "先",
+    "final": false,
+    "silenceMs": 57
+   }
+  ],
+  [
+   799,
+   {
+    "n": 0,
+    "text": "先导",
+    "final": false,
+    "silenceMs": 60
+   }
+  ],
+  [
+   948,
+   {
+    "n": 0,
+    "text": "先导出",
+    "final": false,
+    "silenceMs": 208
+   }
+  ],
+  [
+   967,
+   {
+    "n": 0,
+    "text": "先导出",
+    "final": true,
+    "silenceMs": 228
+   }
+  ],
+  [
+   1848,
+   {
+    "n": 1,
+    "text": "再",
+    "final": false,
+    "silenceMs": 3
+   }
+  ],
+  [
+   1848,
+   {
+    "n": 1,
+    "text": "再把",
+    "final": false,
+    "silenceMs": 3
+   }
+  ],
+  [
+   2789,
+   {
+    "n": 1,
+    "text": "再把筛",
+    "final": false,
+    "silenceMs": 7
+   }
+  ],
+  [
+   2791,
+   {
+    "n": 1,
+    "text": "再把筛选",
+    "final": false,
+    "silenceMs": 9
+   }
+  ],
+  [
+   2796,
+   {
+    "n": 1,
+    "text": "再把筛选切",
+    "final": false,
+    "silenceMs": 14
+   }
+  ],
+  [
+   2800,
+   {
+    "n": 1,
+    "text": "再把筛选切到",
+    "final": false,
+    "silenceMs": 17
+   }
+  ],
+  [
+   3209,
+   {
+    "n": 1,
+    "text": "再把筛选切到已",
+    "final": false,
+    "silenceMs": 210
+   }
+  ],
+  [
+   3211,
+   {
+    "n": 1,
+    "text": "再把筛选切到已通",
+    "final": false,
+    "silenceMs": 212
+   }
+  ],
+  [
+   3215,
+   {
+    "n": 1,
+    "text": "再把筛选切到已通过",
+    "final": false,
+    "silenceMs": 216
+   }
+  ],
+  [
+   3232,
+   {
+    "n": 1,
+    "text": "再把筛选切到已通过",
+    "final": true,
+    "silenceMs": 234
+   }
+  ]
+ ]
+}

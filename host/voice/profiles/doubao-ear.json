@@ -1,0 +1,42 @@
+{
+  "id": "doubao-ear",
+  "label": "豆包语音识别（不出声）",
+  "vendor": "doubao",
+  "provider": "doubao",
+  "connector": "cloud-ear",
+  "model": "seed-asr-realtime-2.0",
+  "audio": { "inputRate": 16000, "outputRate": 24000 },
+  "capabilities": { "fullDuplex": false, "delegation": "tool", "truncate": false, "serverAec": false, "speaks": false, "vision": "none" },
+  "session": {
+    "name": "豆包语音",
+    "live": {
+      "via": "commit",
+      "dialect": "doubao",
+      "endpoint": "/api/v3/speech-to-text/realtime",
+      "headers": { "X-Api-Key": "$key" },
+      "leastMs": 300,
+      "setup": {
+        "type": "transcription",
+        "audio": { "input": {
+          "format": { "type": "pcm", "rate": "$rate" },
+          "transcription": { "model": "$model", "keywords": "$terms" },
+          "turn_detection": null
+        } }
+      },
+      "terms": { "max": 20 }
+    },
+    "errors": { "authorization_error": "no_access" }
+  },
+  "tier": "untested",
+  "verified": null,
+  "place": 3,
+  "_evidence": {
+    "docs": "2026-12-26 看的：https://docs.volcengine.com/docs/doubao-voice/real-time-speech-recognition?lang=zh",
+    "key": "在“豆包语音”自己的控制台开通和建：https://console.volcengine.com/speech/new/setting/apikeys ，是不是和火山方舟通用，文档没说",
+    "commit": "一段不满 300 毫秒，提交了不收，声音留着；约 50 到 60 秒不提交它自己提交",
+    "terms": "热词只能开场给，所以配置留到第一次送声音之前才发",
+    "errors": "authorization_error 是服务没开通：https://docs.volcengine.com/docs/zh/doubao-voice/error-query-new.md",
+    "perHour": { "unit": "¥", "live": 1 },
+    "unconfirmed": "没用真密钥试过；delay 有低中高三档，缺省是高，哪一档又快又准要量；文档建议照说话的速度送，补发开头那一口气收不收要试，不收就在 live 里写 pace、在 timing 里写 leadMs"
+  }
+}

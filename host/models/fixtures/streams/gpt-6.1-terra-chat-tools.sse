@@ -1,0 +1,20 @@
+data: {"id":"resp_096c30f418c8aca5016b2803ee4c1c87d1b5eae43e76a87a1b","object":"chat.completion.chunk","created":1797784558,"model":"gpt-6.1-terra","choices":[{"index":0,"delta":{"role":"assistant"},"finish_reason":null}],"service_tier":"auto"}
+
+data: {"id":"resp_096c30f418c8aca5016b2803ee4c1c87d1b5eae43e76a87a1b","object":"chat.completion.chunk","created":1797784558,"model":"gpt-6.1-terra","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"id":"call_2d00f322dc8942f38eb2edb9bec9da39","type":"function","function":{"name":"click","arguments":""}}]},"finish_reason":null}],"service_tier":"auto"}
+
+data: {"id":"resp_096c30f418c8aca5016b2803ee4c1c87d1b5eae43e76a87a1b","object":"chat.completion.chunk","created":1797784558,"model":"gpt-6.1-terra","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"{\""}}]},"finish_reason":null}],"service_tier":"auto"}
+
+data: {"id":"resp_096c30f418c8aca5016b2803ee4c1c87d1b5eae43e76a87a1b","object":"chat.completion.chunk","created":1797784558,"model":"gpt-6.1-terra","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"element"}}]},"finish_reason":null}],"service_tier":"auto"}
+
+data: {"id":"resp_096c30f418c8aca5016b2803ee4c1c87d1b5eae43e76a87a1b","object":"chat.completion.chunk","created":1797784558,"model":"gpt-6.1-terra","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"\":\""}}]},"finish_reason":null}],"service_tier":"auto"}
+
+data: {"id":"resp_096c30f418c8aca5016b2803ee4c1c87d1b5eae43e76a87a1b","object":"chat.completion.chunk","created":1797784558,"model":"gpt-6.1-terra","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"5"}}]},"finish_reason":null}],"service_tier":"auto"}
+
+data: {"id":"resp_096c30f418c8aca5016b2803ee4c1c87d1b5eae43e76a87a1b","object":"chat.completion.chunk","created":1797784558,"model":"gpt-6.1-terra","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"\"}"}}]},"finish_reason":null}],"service_tier":"auto"}
+
+data: {"id":"resp_096c30f418c8aca5016b2803ee4c1c87d1b5eae43e76a87a1b","object":"chat.completion.chunk","created":1797784558,"model":"gpt-6.1-terra","choices":[{"index":0,"delta":{"content":""},"finish_reason":"tool_calls"}],"service_tier":"default"}
+
+data: {"id":"resp_096c30f418c8aca5016b2803ee4c1c87d1b5eae43e76a87a1b","object":"chat.completion.chunk","created":1797784558,"model":"gpt-6.1-terra","choices":[],"usage":{"prompt_tokens":2677,"completion_tokens":17,"total_tokens":2694},"service_tier":"default"}
+
+data: [DONE]
+

@@ -1,0 +1,48 @@
+{
+  "id": "moss-ear",
+  "label": "MOSS 语音识别（不出声）",
+  "vendor": "moss",
+  "provider": "moss",
+  "connector": "cloud-ear",
+  "model": "moss-live-1.1",
+  "audio": {
+    "inputRate": 16000,
+    "outputRate": 24000
+  },
+  "capabilities": {
+    "fullDuplex": false,
+    "delegation": "tool",
+    "truncate": false,
+    "serverAec": false,
+    "speaks": false,
+    "vision": "none"
+  },
+  "session": {
+    "name": "MOSS",
+    "live": { "via": "moss", "holdsMoney": true },
+    "upload": {
+      "endpoint": "v1/audio/transcriptions",
+      "model": "moss-transcribe-diarize-pro",
+      "headers": { "Authorization": "Bearer $key", "Accept": "text/event-stream" },
+      "form": { "model": "$model", "stream": "true", "response_format": "verbose_json", "keyterms": "$terms", "file": "$audio" },
+      "terms": { "as": "json" },
+      "hintShort": true
+    },
+    "errors": { "402": "no_money", "VOICE_AUTH": "bad_key", "*": "offline" }
+  },
+  "tier": "runs",
+  "verified": "2026-12-25",
+  "place": 1,
+  "_evidence": {
+    "tested": "2026-12-25 用真的音频进程（WAV 当麦克风）、真的本机听写和真的 MOSS 跑过 62 条合成的普通话，其中 48 条又只走整段转写跑了一遍：数字见 host/voice/README.md 的“MOSS 听写”，用 bench/ear/run.mjs 能重跑。真的麦克风、真人说话没有试过",
+    "docs": "https://platform.moss.cn/docs/reference/moss-live 和 /docs/reference/transcriptions（2026-12-25 看的）。model 是实时那条路的，整段转写另有一个",
+    "upload": "整句送过去，约 2.1 秒之后拿到字。比实时的慢 1.7 秒，但生僻的名字、夹在中间的英文听得更准，所以留作备用。边说边把说完的几段先送出去试过（2026-12-25，22 句）：最后一段还是要等 2.1 秒，整句对的从 73% 掉到 32%",
+    "endpoint": "不以 / 开头：MOSS_API_ORIGIN 带着路径的时候，要接在它后面",
+    "form": "各格的次序就是发出去的次序，connectors/moss-ear/bytes.test.mjs 锁着",
+    "errors": "402 是没钱，401 和 403 都是密钥不对，别的一概算连不上：下一句照试",
+    "perHour": { "unit": "¥", "live": 15, "standby": 3, "upload": 2 },
+    "pricing": "实时的每次建连先预占 ¥0.75，余额不够握手直接 402；一个账号最多同时 3 条连接",
+    "undocumented": "文档没写、实测有的：persona.aliases 里的名字会在定稿时用来改同音字；后面安静不到半秒它不定稿，一口气补给它的安静也算；声音可以比真实时间快十几倍地送",
+    "language": "两个接口都没有指定识别语言的参数，偶尔会把普通话写成别的语言（自然声音的 54 句里有 1 句写成了泰文）：和本机听写对不上，会改用整段转写再听一遍"
+  }
+}

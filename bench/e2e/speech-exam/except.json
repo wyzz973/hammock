@@ -1,0 +1,307 @@
+{
+ "name": "except",
+ "say": [
+  "待审批的，除了唐霞和冯洋，其他全部勾上。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 4240,
+ "lastMs": 4240,
+ "events": [
+  [
+   343,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2022,
+   "user_text",
+   {
+    "text": "待",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   2553,
+   "user_text",
+   {
+    "text": "待审批的",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   3055,
+   "user_text",
+   {
+    "text": "待审批的，除了",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   3569,
+   "user_text",
+   {
+    "text": "待审批的，除了唐",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   4084,
+   "user_text",
+   {
+    "text": "待审批的，除了唐霞和",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   4609,
+   "user_text",
+   {
+    "text": "待审批的，除了唐霞和冯",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   4694,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   4785,
+   "user_text",
+   {
+    "text": "待审批的，除了唐霞和冯阳，其他全部勾上。",
+    "final": true,
+    "turnId": "2"
+   }
+  ],
+  [
+   5071,
+   "user_turn",
+   {
+    "text": "待审批的，除了唐霞和冯阳，其他全部勾上。",
+    "addressed": true,
+    "turnId": "2"
+   }
+  ],
+  [
+   6069,
+   "delegate",
+   {
+    "request": "在待审批的名单中，除了唐霞和冯阳，把其他所有人全部勾上。",
+    "mode": "act",
+    "turnId": "2"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   860,
+   {
+    "n": 0,
+    "text": "待",
+    "final": false,
+    "silenceMs": 98
+   }
+  ],
+  [
+   860,
+   {
+    "n": 0,
+    "text": "待审",
+    "final": false,
+    "silenceMs": 100
+   }
+  ],
+  [
+   966,
+   {
+    "n": 0,
+    "text": "待审批",
+    "final": false,
+    "silenceMs": 207
+   }
+  ],
+  [
+   968,
+   {
+    "n": 0,
+    "text": "待审批的",
+    "final": false,
+    "silenceMs": 210
+   }
+  ],
+  [
+   1061,
+   {
+    "n": 0,
+    "text": "待审批的",
+    "final": true,
+    "silenceMs": 302
+   }
+  ],
+  [
+   1839,
+   {
+    "n": 1,
+    "text": "除",
+    "final": false,
+    "silenceMs": 17
+   }
+  ],
+  [
+   1843,
+   {
+    "n": 1,
+    "text": "除了",
+    "final": false,
+    "silenceMs": 4
+   }
+  ],
+  [
+   2789,
+   {
+    "n": 1,
+    "text": "除了唐",
+    "final": false,
+    "silenceMs": 169
+   }
+  ],
+  [
+   2793,
+   {
+    "n": 1,
+    "text": "除了唐霞",
+    "final": false,
+    "silenceMs": 172
+   }
+  ],
+  [
+   2795,
+   {
+    "n": 1,
+    "text": "除了唐霞和",
+    "final": false,
+    "silenceMs": 175
+   }
+  ],
+  [
+   2802,
+   {
+    "n": 1,
+    "text": "除了唐霞和冯",
+    "final": false,
+    "silenceMs": 179
+   }
+  ],
+  [
+   2805,
+   {
+    "n": 1,
+    "text": "除了唐霞和冯阳",
+    "final": false,
+    "silenceMs": 183
+   }
+  ],
+  [
+   2836,
+   {
+    "n": 1,
+    "text": "除了唐霞和冯阳。",
+    "final": false,
+    "silenceMs": 214
+   }
+  ],
+  [
+   2852,
+   {
+    "n": 1,
+    "text": "除了唐霞和冯阳。",
+    "final": true,
+    "silenceMs": 229
+   }
+  ],
+  [
+   3705,
+   {
+    "n": 2,
+    "text": "其",
+    "final": false,
+    "silenceMs": 6
+   }
+  ],
+  [
+   3706,
+   {
+    "n": 2,
+    "text": "其他",
+    "final": false,
+    "silenceMs": 7
+   }
+  ],
+  [
+   4438,
+   {
+    "n": 2,
+    "text": "其他全",
+    "final": false,
+    "silenceMs": 211
+   }
+  ],
+  [
+   4438,
+   {
+    "n": 2,
+    "text": "其他全部",
+    "final": false,
+    "silenceMs": 213
+   }
+  ],
+  [
+   4441,
+   {
+    "n": 2,
+    "text": "其他全部勾",
+    "final": false,
+    "silenceMs": 217
+   }
+  ],
+  [
+   4442,
+   {
+    "n": 2,
+    "text": "其他全部勾上",
+    "final": false,
+    "silenceMs": 221
+   }
+  ],
+  [
+   4448,
+   {
+    "n": 2,
+    "text": "其他全部勾上。",
+    "final": false,
+    "silenceMs": 227
+   }
+  ],
+  [
+   4462,
+   {
+    "n": 2,
+    "text": "其他全部勾上。",
+    "final": true,
+    "silenceMs": 240
+   }
+  ]
+ ]
+}

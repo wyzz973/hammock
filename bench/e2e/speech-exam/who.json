@@ -1,0 +1,163 @@
+{
+ "name": "who",
+ "say": [
+  "谁来问过周会改期的事？"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 2100,
+ "lastMs": 2100,
+ "events": [
+  [
+   420,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2110,
+   "user_text",
+   {
+    "text": "谁来",
+    "final": false,
+    "turnId": "15"
+   }
+  ],
+  [
+   2580,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   2617,
+   "user_text",
+   {
+    "text": "谁来问过周",
+    "final": false,
+    "turnId": "15"
+   }
+  ],
+  [
+   2700,
+   "user_text",
+   {
+    "text": "谁来问过周会改期的事？",
+    "final": true,
+    "turnId": "15"
+   }
+  ],
+  [
+   2997,
+   "user_turn",
+   {
+    "text": "谁来问过周会改期的事？",
+    "addressed": true,
+    "turnId": "15"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   799,
+   {
+    "n": 0,
+    "text": "谁",
+    "final": false,
+    "silenceMs": 17
+   }
+  ],
+  [
+   800,
+   {
+    "n": 0,
+    "text": "谁来",
+    "final": false,
+    "silenceMs": 1
+   }
+  ],
+  [
+   1752,
+   {
+    "n": 0,
+    "text": "谁来问",
+    "final": false,
+    "silenceMs": 8
+   }
+  ],
+  [
+   1758,
+   {
+    "n": 0,
+    "text": "谁来问过",
+    "final": false,
+    "silenceMs": 13
+   }
+  ],
+  [
+   1758,
+   {
+    "n": 0,
+    "text": "谁来问过周",
+    "final": false,
+    "silenceMs": 14
+   }
+  ],
+  [
+   1762,
+   {
+    "n": 0,
+    "text": "谁来问过周会",
+    "final": false,
+    "silenceMs": 3
+   }
+  ],
+  [
+   1768,
+   {
+    "n": 0,
+    "text": "谁来问过周会改",
+    "final": false,
+    "silenceMs": 9
+   }
+  ],
+  [
+   2288,
+   {
+    "n": 0,
+    "text": "谁来问过周会改期",
+    "final": false,
+    "silenceMs": 209
+   }
+  ],
+  [
+   2292,
+   {
+    "n": 0,
+    "text": "谁来问过周会改期的",
+    "final": false,
+    "silenceMs": 213
+   }
+  ],
+  [
+   2294,
+   {
+    "n": 0,
+    "text": "谁来问过周会改期的事",
+    "final": false,
+    "silenceMs": 215
+   }
+  ],
+  [
+   2315,
+   {
+    "n": 0,
+    "text": "谁来问过周惠改期的事",
+    "final": true,
+    "silenceMs": 236
+   }
+  ]
+ ]
+}

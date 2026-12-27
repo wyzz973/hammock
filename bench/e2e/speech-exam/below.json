@@ -1,0 +1,361 @@
+{
+ "name": "below",
+ "say": [
+  "勾上郭明，把他的金额改成两千一，再勾上他下面那个人。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 5460,
+ "lastMs": 5460,
+ "events": [
+  [
+   349,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2537,
+   "user_text",
+   {
+    "text": "勾上郭",
+    "final": false,
+    "turnId": "3"
+   }
+  ],
+  [
+   3038,
+   "user_text",
+   {
+    "text": "勾上郭明，",
+    "final": false,
+    "turnId": "3"
+   }
+  ],
+  [
+   3555,
+   "user_text",
+   {
+    "text": "勾上郭明，把",
+    "final": false,
+    "turnId": "3"
+   }
+  ],
+  [
+   4096,
+   "user_text",
+   {
+    "text": "勾上郭明，把他的",
+    "final": false,
+    "turnId": "3"
+   }
+  ],
+  [
+   4610,
+   "user_text",
+   {
+    "text": "勾上郭明，把他的金额改成",
+    "final": false,
+    "turnId": "3"
+   }
+  ],
+  [
+   5142,
+   "user_text",
+   {
+    "text": "勾上郭明，把他的金额改成两千一",
+    "final": false,
+    "turnId": "3"
+   }
+  ],
+  [
+   5651,
+   "user_text",
+   {
+    "text": "勾上郭明，把他的金额改成两千一，再",
+    "final": false,
+    "turnId": "3"
+   }
+  ],
+  [
+   5935,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   6106,
+   "user_text",
+   {
+    "text": "勾上郭明，把他的金额改成两千一，再勾上他下面那个人。",
+    "final": true,
+    "turnId": "3"
+   }
+  ],
+  [
+   6393,
+   "user_turn",
+   {
+    "text": "勾上郭明，把他的金额改成两千一，再勾上他下面那个人。",
+    "addressed": true,
+    "turnId": "3"
+   }
+  ],
+  [
+   7566,
+   "delegate",
+   {
+    "request": "在待审批名单中勾上郭明，把郭明的金额改成两千一，再勾上郭明下面的那个人。",
+    "mode": "act",
+    "turnId": "3"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   800,
+   {
+    "n": 0,
+    "text": "勾",
+    "final": false,
+    "silenceMs": 18
+   }
+  ],
+  [
+   804,
+   {
+    "n": 0,
+    "text": "勾上",
+    "final": false,
+    "silenceMs": 4
+   }
+  ],
+  [
+   1110,
+   {
+    "n": 0,
+    "text": "勾上郭",
+    "final": false,
+    "silenceMs": 209
+   }
+  ],
+  [
+   1113,
+   {
+    "n": 0,
+    "text": "勾上郭明",
+    "final": false,
+    "silenceMs": 212
+   }
+  ],
+  [
+   1132,
+   {
+    "n": 0,
+    "text": "勾上郭明",
+    "final": true,
+    "silenceMs": 231
+   }
+  ],
+  [
+   2002,
+   {
+    "n": 1,
+    "text": "把",
+    "final": false,
+    "silenceMs": 16
+   }
+  ],
+  [
+   2007,
+   {
+    "n": 1,
+    "text": "把他",
+    "final": false,
+    "silenceMs": 2
+   }
+  ],
+  [
+   2009,
+   {
+    "n": 1,
+    "text": "把他的",
+    "final": false,
+    "silenceMs": 4
+   }
+  ],
+  [
+   2952,
+   {
+    "n": 1,
+    "text": "把他的金",
+    "final": false,
+    "silenceMs": 8
+   }
+  ],
+  [
+   2956,
+   {
+    "n": 1,
+    "text": "把他的金额",
+    "final": false,
+    "silenceMs": 11
+   }
+  ],
+  [
+   2963,
+   {
+    "n": 1,
+    "text": "把他的金额改",
+    "final": false,
+    "silenceMs": 17
+   }
+  ],
+  [
+   2963,
+   {
+    "n": 1,
+    "text": "把他的金额改成",
+    "final": false,
+    "silenceMs": 19
+   }
+  ],
+  [
+   3494,
+   {
+    "n": 1,
+    "text": "把他的金额改成 2",
+    "final": false,
+    "silenceMs": 213
+   }
+  ],
+  [
+   3504,
+   {
+    "n": 1,
+    "text": "把他的金额改成 21",
+    "final": false,
+    "silenceMs": 220
+   }
+  ],
+  [
+   3504,
+   {
+    "n": 1,
+    "text": "把他的金额改成 210",
+    "final": false,
+    "silenceMs": 220
+   }
+  ],
+  [
+   3504,
+   {
+    "n": 1,
+    "text": "把他的金额改成 2100",
+    "final": false,
+    "silenceMs": 224
+   }
+  ],
+  [
+   3522,
+   {
+    "n": 1,
+    "text": "把他的金额改成 2100",
+    "final": true,
+    "silenceMs": 242
+   }
+  ],
+  [
+   4397,
+   {
+    "n": 2,
+    "text": "在",
+    "final": false,
+    "silenceMs": 15
+   }
+  ],
+  [
+   4401,
+   {
+    "n": 2,
+    "text": "在宫",
+    "final": false,
+    "silenceMs": 19
+   }
+  ],
+  [
+   5352,
+   {
+    "n": 2,
+    "text": "在宫上",
+    "final": false,
+    "silenceMs": 8
+   }
+  ],
+  [
+   5354,
+   {
+    "n": 2,
+    "text": "在宫上他",
+    "final": false,
+    "silenceMs": 11
+   }
+  ],
+  [
+   5358,
+   {
+    "n": 2,
+    "text": "在宫上他下",
+    "final": false,
+    "silenceMs": 14
+   }
+  ],
+  [
+   5360,
+   {
+    "n": 2,
+    "text": "在宫上他下面",
+    "final": false,
+    "silenceMs": 0
+   }
+  ],
+  [
+   5363,
+   {
+    "n": 2,
+    "text": "在宫上他下面那",
+    "final": false,
+    "silenceMs": 3
+   }
+  ],
+  [
+   5669,
+   {
+    "n": 2,
+    "text": "在宫上他下面那个",
+    "final": false,
+    "silenceMs": 206
+   }
+  ],
+  [
+   5672,
+   {
+    "n": 2,
+    "text": "在宫上他下面那个人",
+    "final": false,
+    "silenceMs": 209
+   }
+  ],
+  [
+   5690,
+   {
+    "n": 2,
+    "text": "在宫上他下面那个人",
+    "final": true,
+    "silenceMs": 227
+   }
+  ]
+ ]
+}

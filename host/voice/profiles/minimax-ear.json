@@ -1,0 +1,26 @@
+{
+  "id": "minimax-ear",
+  "label": "MiniMax 语音识别（不出声）",
+  "vendor": "minimax",
+  "provider": "minimax",
+  "connector": "cloud-ear",
+  "model": "asr-1.0",
+  "audio": { "inputRate": 16000, "outputRate": 24000 },
+  "capabilities": { "fullDuplex": false, "delegation": "tool", "truncate": false, "serverAec": false, "speaks": false, "vision": "none" },
+  "session": {
+    "name": "MiniMax",
+    "upload": {
+      "endpoint": "speech_to_text",
+      "headers": { "Authorization": "Bearer $key", "language": "$language" },
+      "form": { "model": "$model", "response_format": "json", "file": "$audio" }
+    }
+  },
+  "tier": "untested",
+  "verified": null,
+  "_evidence": {
+    "docs": "https://platform.minimax.cn/docs/api-reference/speech-to-text 、 https://platform.minimaxi.com/docs/api-reference/errorcode",
+    "perHour": { "unit": "¥", "upload": 2.5 },
+    "headers": "语言放在请求头里，不在表单里。没有热词",
+    "unconfirmed": "没用真密钥试过：快不快、准不准"
+  }
+}

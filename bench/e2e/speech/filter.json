@@ -1,0 +1,171 @@
+{
+ "name": "filter",
+ "say": [
+  "把状态筛选切到待审批。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 2380,
+ "events": [
+  [
+   323,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2516,
+   "user_text",
+   {
+    "text": "把状态",
+    "final": false,
+    "turnId": "4"
+   }
+  ],
+  [
+   2848,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   2943,
+   "user_text",
+   {
+    "text": "把状态筛选切到待审批。",
+    "final": true,
+    "turnId": "4"
+   }
+  ],
+  [
+   3309,
+   "user_turn",
+   {
+    "text": "把状态筛选切到待审批。",
+    "addressed": true,
+    "turnId": "4"
+   }
+  ],
+  [
+   4425,
+   "delegate",
+   {
+    "request": "把状态筛选切换到待审批。",
+    "mode": "act",
+    "turnId": "4"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   805,
+   {
+    "n": 0,
+    "text": "把",
+    "final": false,
+    "silenceMs": 3
+   }
+  ],
+  [
+   808,
+   {
+    "n": 0,
+    "text": "把状",
+    "final": false,
+    "silenceMs": 7
+   }
+  ],
+  [
+   811,
+   {
+    "n": 0,
+    "text": "把状态",
+    "final": false,
+    "silenceMs": 10
+   }
+  ],
+  [
+   1759,
+   {
+    "n": 0,
+    "text": "把状态筛",
+    "final": false,
+    "silenceMs": 14
+   }
+  ],
+  [
+   1759,
+   {
+    "n": 0,
+    "text": "把状态筛选",
+    "final": false,
+    "silenceMs": 15
+   }
+  ],
+  [
+   1765,
+   {
+    "n": 0,
+    "text": "把状态筛选切",
+    "final": false,
+    "silenceMs": 0
+   }
+  ],
+  [
+   2579,
+   {
+    "n": 0,
+    "text": "把状态筛选切到",
+    "final": false,
+    "silenceMs": 211
+   }
+  ],
+  [
+   2583,
+   {
+    "n": 0,
+    "text": "把状态筛选切道带",
+    "final": false,
+    "silenceMs": 215
+   }
+  ],
+  [
+   2588,
+   {
+    "n": 0,
+    "text": "把状态筛选切道带审",
+    "final": false,
+    "silenceMs": 220
+   }
+  ],
+  [
+   2593,
+   {
+    "n": 0,
+    "text": "把状态筛选切道带审批",
+    "final": false,
+    "silenceMs": 225
+   }
+  ],
+  [
+   2598,
+   {
+    "n": 0,
+    "text": "把状态筛选切道带审批。",
+    "final": false,
+    "silenceMs": 230
+   }
+  ],
+  [
+   2617,
+   {
+    "n": 0,
+    "text": "把状态筛选切到带审批。",
+    "final": true,
+    "silenceMs": 248
+   }
+  ]
+ ]
+}

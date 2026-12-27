@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 442" width="1120" height="442" role="img" aria-labelledby="title desc" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif'>
+  <title id="title">一圈怎么走</title>
+  <desc id="desc">你说一段；看一眼整块屏；问模型；写完一行做一行；画面停下就再看。本机认得出的话不问模型。</desc>
+  <style>.bg{fill:#FFFFFF}.edge{fill:none;stroke:#D0D7DE}.mark{fill:#0F6E56}.h{fill:#1F2328;font-size:18px;font-weight:600}.sub{fill:#57606A;font-size:13px}.t{fill:#1F2328}.s{fill:#57606A}.grid{stroke:#E6E9ED}.shade{fill:#F6F8FA}.axis{stroke:#8C959F}.dot{fill:#1F2328}.group{fill:#FBFCFD;stroke:#8C959F}.ln{fill:none;stroke:#6E7781}.lg{fill:none;stroke:#0F6E56}.ah{fill:#6E7781}.ag{fill:#0F6E56}.gray{fill:#F6F8FA;stroke:#8C959F}.grayT{fill:#1F2328}.grayS{fill:#57606A}.grayF{fill:#8C959F;stroke:#8C959F}.green{fill:#E1F5EE;stroke:#0F6E56}.greenT{fill:#085041}.greenS{fill:#0F6E56}.greenF{fill:#0F6E56;stroke:#0F6E56}.purple{fill:#EEEDFE;stroke:#534AB7}.purpleT{fill:#3C3489}.purpleS{fill:#534AB7}.purpleF{fill:#534AB7;stroke:#534AB7}.amber{fill:#FAEEDA;stroke:#854F0B}.amberT{fill:#633806}.amberS{fill:#854F0B}.amberF{fill:#854F0B;stroke:#854F0B}.red{fill:#FCEBEB;stroke:#A32D2D}.redT{fill:#791F1F}.redS{fill:#A32D2D}.redF{fill:#A32D2D;stroke:#A32D2D}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}@media (prefers-color-scheme:dark){.bg{fill:#0D1117}.edge{fill:none;stroke:#30363D}.mark{fill:#3FB68B}.h{fill:#E6EDF3;font-size:18px;font-weight:600}.sub{fill:#9DA7B1;font-size:13px}.t{fill:#E6EDF3}.s{fill:#9DA7B1}.grid{stroke:#21262D}.shade{fill:#161B22}.axis{stroke:#6E7681}.dot{fill:#E6EDF3}.group{fill:#10151C;stroke:#6E7681}.ln{fill:none;stroke:#8B949E}.lg{fill:none;stroke:#3FB68B}.ah{fill:#8B949E}.ag{fill:#3FB68B}.gray{fill:#161B22;stroke:#6E7681}.grayT{fill:#E6EDF3}.grayS{fill:#9DA7B1}.grayF{fill:#6E7681;stroke:#6E7681}.green{fill:#0C2B23;stroke:#3FB68B}.greenT{fill:#B6EBD9}.greenS{fill:#6FCFAE}.greenF{fill:#3FB68B;stroke:#3FB68B}.purple{fill:#211E44;stroke:#8F88E8}.purpleT{fill:#D6D3FA}.purpleS{fill:#AFA9EC}.purpleF{fill:#8F88E8;stroke:#8F88E8}.amber{fill:#33260C;stroke:#D29922}.amberT{fill:#F8DDA4}.amberS{fill:#E3B341}.amberF{fill:#D29922;stroke:#D29922}.red{fill:#341A1B;stroke:#E5534B}.redT{fill:#FAC9C6}.redS{fill:#F0958F}.redF{fill:#E5534B;stroke:#E5534B}}</style>
+  <defs><marker id="hn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 .6 7.4 4 0 7.4Z" class="ah"/></marker><marker id="hg" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 .6 7.4 4 0 7.4Z" class="ag"/></marker></defs>
+  <rect width="1120" height="442" rx="14" class="bg"/>
+  <rect x=".5" y=".5" width="1119" height="441" rx="13.5" class="edge"/>
+  <rect x="40" y="28" width="4" height="22" rx="2" class="mark"/>
+  <text x="54" y="45" class="h">一圈怎么走</text>
+  <text x="54" y="68" class="sub">看一眼、问一次、做几步，再看一眼，直到做完</text>
+  <rect id="b1" x="54" y="150" width="186" height="96" rx="8" class="gray"/>
+  <text x="147" y="183.6" class="grayT" font-size="15" font-weight="600" text-anchor="middle" data-box="b1">你说一段</text>
+  <text x="147" y="202.6" class="grayS" font-size="12.5" text-anchor="middle" data-box="b1">停一下就算一段</text>
+  <text x="147" y="221.6" class="grayS" font-size="12.5" text-anchor="middle" data-box="b1">说到哪儿算，听本机的</text>
+  <rect id="b2" x="318" y="150" width="186" height="96" rx="8" class="green"/>
+  <text x="411" y="183.6" class="greenT" font-size="15" font-weight="600" text-anchor="middle" data-box="b2">看一眼</text>
+  <text x="411" y="202.6" class="greenS" font-size="12.5" text-anchor="middle" data-box="b2">整块屏的画面</text>
+  <text x="411" y="221.6" class="greenS" font-size="12.5" text-anchor="middle" data-box="b2">最前面窗口里的控件</text>
+  <rect id="b3" x="582" y="150" width="186" height="96" rx="8" class="purple"/>
+  <text x="675" y="183.6" class="purpleT" font-size="15" font-weight="600" text-anchor="middle" data-box="b3">问模型</text>
+  <text x="675" y="202.6" class="purpleS" font-size="12.5" text-anchor="middle" data-box="b3">只写指令，一行一条</text>
+  <text x="675" y="221.6" class="purpleS" font-size="12.5" text-anchor="middle" data-box="b3">难的换看得更准的那个</text>
+  <rect id="b4" x="846" y="150" width="220" height="96" rx="8" class="green"/>
+  <text x="956" y="183.6" class="greenT" font-size="15" font-weight="600" text-anchor="middle" data-box="b4">写完一行做一行</text>
+  <text x="956" y="202.6" class="greenS" font-size="12.5" text-anchor="middle" data-box="b4">真的鼠标和键盘</text>
+  <text x="956" y="221.6" class="greenS" font-size="12.5" text-anchor="middle" data-box="b4">在屏幕上画、写字幕</text>
+  <path d="M244 198L314 198" class="ln" stroke-width="1.5" marker-end="url(#hn)"/>
+  <path d="M508 198L578 198" class="ln" stroke-width="1.5" marker-end="url(#hn)"/>
+  <path d="M772 198L842 198" class="ln" stroke-width="1.5" marker-end="url(#hn)"/>
+  <path d="M147 146L147 116Q147 108 155 108L384 108" class="lg" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <path d="M728 108L948 108Q956 108 956 116L956 146" class="lg" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#hg)"/>
+  <text x="556" y="112.5" class="greenS" font-size="12.5" text-anchor="middle">本机认得出的（往下滚、点保存、音量三十）：不问模型</text>
+  <path d="M956 250L956 288Q956 296 948 296L806 296" class="ln" stroke-width="1.5"/>
+  <path d="M560 296L419 296Q411 296 411 288L411 250" class="ln" stroke-width="1.5" marker-end="url(#hn)"/>
+  <text x="683" y="300.5" class="s" font-size="12.5" text-anchor="middle">画面停下就再看，它说做完了才算完</text>
+  <line x1="54" y1="332" x2="1066" y2="332" class="grid"/>
+  <text x="54" y="366" class="t" font-size="15" font-weight="600">你还在说</text>
+  <text x="54" y="390" class="s" font-size="13">撤得回来的先做起来；又说了一段，</text>
+  <text x="54" y="410" class="s" font-size="13">就带着新的话重新问</text>
+  <text x="404" y="366" class="t" font-size="15" font-weight="600">收不回来的</text>
+  <text x="404" y="390" class="s" font-size="13">发送、删除、付款：等你说完，</text>
+  <text x="404" y="410" class="s" font-size="13">先弹一张卡，你点了才做</text>
+  <text x="754" y="366" class="t" font-size="15" font-weight="600">随时停手</text>
+  <text x="754" y="390" class="s" font-size="13">说“停”、连按两次 Esc，</text>
+  <text x="754" y="410" class="s" font-size="13">或者自己点一下、按一下键</text>
+</svg>

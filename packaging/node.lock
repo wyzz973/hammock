@@ -1,0 +1,5 @@
+# 应用里带的 Node。换版本时三行一起改，校验值取自 https://nodejs.org/dist/v<版本>/SHASUMS256.txt。
+# 换完要跑全部主机测试，重点看拼音（host/core/pinyin.mjs 的表是对着 Node 自带的 ICU 生成的）和连接这两组。
+version=26.15.1
+file=node-v26.15.1-darwin-arm64.tar.xz
+sha256=6c0bb15defe2f5ce840456c1fbb47a9e53a5783ae6a6da0014b73bb81f0d2d20

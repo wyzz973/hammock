@@ -1,0 +1,280 @@
+{
+ "位置": {
+  "没写": {
+   "REPO_ROOT": "〈仓库〉",
+   "HELPER_EXECUTABLE": "〈仓库〉/driver/bin/Hammock Driver.app/Contents/MacOS/hammock-driver",
+   "CONFIG_PATH": "〈家〉/.config/hammock/config.json"
+  },
+  "都写了": {
+   "REPO_ROOT": "〈仓库〉",
+   "HELPER_EXECUTABLE": "/tmp/fake-helper",
+   "CONFIG_PATH": "/tmp/fake-config/config.json"
+  }
+ },
+ "定死的值": {
+  "DEFAULT_CAREFUL_PROFILE": "gpt-6.1-terra",
+  "DEFAULT_EAR_PROFILE": "moss-ear",
+  "DEFAULT_NATIVE_CONFIG": {
+   "helperPath": "〈仓库〉/driver/bin/Hammock Driver.app/Contents/MacOS/hammock-driver",
+   "cwd": "〈仓库〉",
+   "timeoutMs": 30000,
+   "connectTimeoutMs": 15000,
+   "axTimeoutMs": 3000,
+   "maxRequestBytes": 1048576,
+   "maxResponseBytes": 33554432,
+   "graceMs": 3000,
+   "permissionPollIntervalMs": 1000
+  },
+  "DEFAULT_SCREEN_PROFILE": "deepseek-flash",
+  "DEFAULT_SETTINGS": {
+   "allowedApps": null,
+   "voiceProfile": null,
+   "voiceScreen": false,
+   "voiceScreenPauseApps": null,
+   "voiceJudgeProfile": null,
+   "voiceEarly": true,
+   "voiceEar": true,
+   "screenProfile": null,
+   "screenCarefulProfile": null,
+   "screenStandbyProfile": null,
+   "screenHiddenApps": null,
+   "screenSearchUrl": null,
+   "voiceLocale": "zh-CN"
+  },
+  "DEFAULT_VOICE_SCREEN_PAUSE_APPS": ["com.apple.keychainaccess","com.apple.Passwords","com.1password.1password","com.agilebits.onepassword7","com.bitwarden.desktop","org.keepassxc.keepassxc","com.lastpass.LastPass"],
+  "STRICT": {"voiceProfile":"on-device","screenCarefulProfile":"off","screenStandbyProfile":"off"},
+  "VOICE_EAR_END_MS": 200
+ },
+ "样例": {
+  "没有文件": {
+   "读出来": {},
+   "取成": {
+    "干净": {"voiceProfile":"moss-ear","screenProfile":"deepseek-flash","screenCareful":[null,"gpt-6.1-terra"],"screenHiddenApps":"缺省名单","screenKeepAwake":true,"screenSearchUrl":null,"voiceJudgeProfile":null,"voiceEarly":true,"voiceEar":{"locale":"zh-CN","endMs":200},"voiceScreen":[false,"缺省名单"]},
+    "全定死": {"voiceProfile":"on-device","screenProfile":"grok-4.7","screenCareful":[null,null],"screenHiddenApps":"缺省名单","screenKeepAwake":false,"screenSearchUrl":"https://env.example/?q=%s","voiceJudgeProfile":"deepseek-flash","voiceEarly":false,"voiceEar":{"locale":"ja-JP","endMs":200},"voiceScreen":[true,"缺省名单"]},
+    "都是空白": {"voiceProfile":"moss-ear","screenProfile":"deepseek-flash","screenCareful":[null,"gpt-6.1-terra"],"screenHiddenApps":"缺省名单","screenKeepAwake":true,"screenSearchUrl":null,"voiceJudgeProfile":null,"voiceEarly":true,"voiceEar":{"locale":"zh-CN","endMs":200},"voiceScreen":[false,"缺省名单"]}
+   }
+  },
+  "空的": {
+   "读出来": {},
+   "取成": {
+    "干净": {"voiceProfile":"moss-ear","screenProfile":"deepseek-flash","screenCareful":[null,"gpt-6.1-terra"],"screenHiddenApps":"缺省名单","screenKeepAwake":true,"screenSearchUrl":null,"voiceJudgeProfile":null,"voiceEarly":true,"voiceEar":{"locale":"zh-CN","endMs":200},"voiceScreen":[false,"缺省名单"]},
+    "全定死": {"voiceProfile":"on-device","screenProfile":"grok-4.7","screenCareful":[null,null],"screenHiddenApps":"缺省名单","screenKeepAwake":false,"screenSearchUrl":"https://env.example/?q=%s","voiceJudgeProfile":"deepseek-flash","voiceEarly":false,"voiceEar":{"locale":"ja-JP","endMs":200},"voiceScreen":[true,"缺省名单"]},
+    "都是空白": {"voiceProfile":"moss-ear","screenProfile":"deepseek-flash","screenCareful":[null,"gpt-6.1-terra"],"screenHiddenApps":"缺省名单","screenKeepAwake":true,"screenSearchUrl":null,"voiceJudgeProfile":null,"voiceEarly":true,"voiceEar":{"locale":"zh-CN","endMs":200},"voiceScreen":[false,"缺省名单"]}
+   }
+  },
+  "只有密钥": {
+   "读出来": {
+    "api_key": "sk-fake-not-a-real-key-0001"
+   },
+   "取成": {
+    "干净": {"voiceProfile":"moss-ear","screenProfile":"deepseek-flash","screenCareful":[null,"gpt-6.1-terra"],"screenHiddenApps":"缺省名单","screenKeepAwake":true,"screenSearchUrl":null,"voiceJudgeProfile":null,"voiceEarly":true,"voiceEar":{"locale":"zh-CN","endMs":200},"voiceScreen":[false,"缺省名单"]},
+    "全定死": {"voiceProfile":"on-device","screenProfile":"grok-4.7","screenCareful":[null,null],"screenHiddenApps":"缺省名单","screenKeepAwake":false,"screenSearchUrl":"https://env.example/?q=%s","voiceJudgeProfile":"deepseek-flash","voiceEarly":false,"voiceEar":{"locale":"ja-JP","endMs":200},"voiceScreen":[true,"缺省名单"]},
+    "都是空白": {"voiceProfile":"moss-ear","screenProfile":"deepseek-flash","screenCareful":[null,"gpt-6.1-terra"],"screenHiddenApps":"缺省名单","screenKeepAwake":true,"screenSearchUrl":null,"voiceJudgeProfile":null,"voiceEarly":true,"voiceEar":{"locale":"zh-CN","endMs":200},"voiceScreen":[false,"缺省名单"]}
+   }
+  },
+  "旧版存过的全部键": {
+   "读出来": {
+    "api_key": "sk-fake-not-a-real-key-0001",
+    "base_url": "https://api.deepseek.com/v1",
+    "model": "deepseek-flash",
+    "enabled": true,
+    "allowSystemInput": false,
+    "showPreview": false,
+    "showAnimations": true,
+    "autoApproveApps": false,
+    "firstUseDismissed": true,
+    "profile": "",
+    "voiceOperator": "planner",
+    "voicePlannerProfile": null,
+    "flowForText": false
+   },
+   "取成": {
+    "干净": {"voiceProfile":"moss-ear","screenProfile":"deepseek-flash","screenCareful":[null,"gpt-6.1-terra"],"screenHiddenApps":"缺省名单","screenKeepAwake":true,"screenSearchUrl":null,"voiceJudgeProfile":null,"voiceEarly":true,"voiceEar":{"locale":"zh-CN","endMs":200},"voiceScreen":[false,"缺省名单"]},
+    "全定死": {"voiceProfile":"on-device","screenProfile":"grok-4.7","screenCareful":[null,null],"screenHiddenApps":"缺省名单","screenKeepAwake":false,"screenSearchUrl":"https://env.example/?q=%s","voiceJudgeProfile":"deepseek-flash","voiceEarly":false,"voiceEar":{"locale":"ja-JP","endMs":200},"voiceScreen":[true,"缺省名单"]},
+    "都是空白": {"voiceProfile":"moss-ear","screenProfile":"deepseek-flash","screenCareful":[null,"gpt-6.1-terra"],"screenHiddenApps":"缺省名单","screenKeepAwake":true,"screenSearchUrl":null,"voiceJudgeProfile":null,"voiceEarly":true,"voiceEar":{"locale":"zh-CN","endMs":200},"voiceScreen":[false,"缺省名单"]}
+   }
+  },
+  "试用脚本写的": {
+   "读出来": {
+    "screenProfile": "deepseek-flash",
+    "enabled": true,
+    "allowSystemInput": false,
+    "autoApproveApps": false,
+    "firstUseDismissed": true
+   },
+   "取成": {
+    "干净": {"voiceProfile":"moss-ear","screenProfile":"deepseek-flash","screenCareful":[null,"gpt-6.1-terra"],"screenHiddenApps":"缺省名单","screenKeepAwake":true,"screenSearchUrl":null,"voiceJudgeProfile":null,"voiceEarly":true,"voiceEar":{"locale":"zh-CN","endMs":200},"voiceScreen":[false,"缺省名单"]},
+    "全定死": {"voiceProfile":"on-device","screenProfile":"grok-4.7","screenCareful":[null,null],"screenHiddenApps":"缺省名单","screenKeepAwake":false,"screenSearchUrl":"https://env.example/?q=%s","voiceJudgeProfile":"deepseek-flash","voiceEarly":false,"voiceEar":{"locale":"ja-JP","endMs":200},"voiceScreen":[true,"缺省名单"]},
+    "都是空白": {"voiceProfile":"moss-ear","screenProfile":"deepseek-flash","screenCareful":[null,"gpt-6.1-terra"],"screenHiddenApps":"缺省名单","screenKeepAwake":true,"screenSearchUrl":null,"voiceJudgeProfile":null,"voiceEarly":true,"voiceEar":{"locale":"zh-CN","endMs":200},"voiceScreen":[false,"缺省名单"]}
+   }
+  },
+  "测量台写的": {
+   "读出来": {
+    "allowedApps": [],
+    "api_key": "sk-fake-not-a-real-key-0001",
+    "base_url": "https://proxy.example/v1",
+    "model": "gpt-6.1-terra",
+    "profile": "gpt-6.1-terra",
+    "enabled": true,
+    "allowSystemInput": false,
+    "showPreview": true,
+    "showAnimations": false,
+    "autoApproveApps": false,
+    "firstUseDismissed": true
+   },
+   "取成": {
+    "干净": {"voiceProfile":"moss-ear","screenProfile":"deepseek-flash","screenCareful":[null,"gpt-6.1-terra"],"screenHiddenApps":"缺省名单","screenKeepAwake":true,"screenSearchUrl":null,"voiceJudgeProfile":null,"voiceEarly":true,"voiceEar":{"locale":"zh-CN","endMs":200},"voiceScreen":[false,"缺省名单"]},
+    "全定死": {"voiceProfile":"on-device","screenProfile":"grok-4.7","screenCareful":[null,null],"screenHiddenApps":"缺省名单","screenKeepAwake":false,"screenSearchUrl":"https://env.example/?q=%s","voiceJudgeProfile":"deepseek-flash","voiceEarly":false,"voiceEar":{"locale":"ja-JP","endMs":200},"voiceScreen":[true,"缺省名单"]},
+    "都是空白": {"voiceProfile":"moss-ear","screenProfile":"deepseek-flash","screenCareful":[null,"gpt-6.1-terra"],"screenHiddenApps":"缺省名单","screenKeepAwake":true,"screenSearchUrl":null,"voiceJudgeProfile":null,"voiceEarly":true,"voiceEar":{"locale":"zh-CN","endMs":200},"voiceScreen":[false,"缺省名单"]}
+   }
+  },
+  "带不认识的键": {
+   "读出来": {
+    "screenProfile": "gpt-6.2-astra",
+    "note": "自己记的一句",
+    "later": {"a":[1,2]},
+    "api_key": "sk-fake-not-a-real-key-0001"
+   },
+   "取成": {
+    "干净": {"voiceProfile":"moss-ear","screenProfile":"gpt-6.2-astra","screenCareful":[null,"gpt-6.1-terra"],"screenHiddenApps":"缺省名单","screenKeepAwake":true,"screenSearchUrl":null,"voiceJudgeProfile":null,"voiceEarly":true,"voiceEar":{"locale":"zh-CN","endMs":200},"voiceScreen":[false,"缺省名单"]},
+    "全定死": {"voiceProfile":"on-device","screenProfile":"grok-4.7","screenCareful":[null,null],"screenHiddenApps":"缺省名单","screenKeepAwake":false,"screenSearchUrl":"https://env.example/?q=%s","voiceJudgeProfile":"deepseek-flash","voiceEarly":false,"voiceEar":{"locale":"ja-JP","endMs":200},"voiceScreen":[true,"缺省名单"]},
+    "都是空白": {"voiceProfile":"moss-ear","screenProfile":"gpt-6.2-astra","screenCareful":[null,"gpt-6.1-terra"],"screenHiddenApps":"缺省名单","screenKeepAwake":true,"screenSearchUrl":null,"voiceJudgeProfile":null,"voiceEarly":true,"voiceEar":{"locale":"zh-CN","endMs":200},"voiceScreen":[false,"缺省名单"]}
+   }
+  },
+  "类型写错": {
+   "读出来": {
+    "allowedApps": "Mail",
+    "voiceProfile": 7,
+    "voiceScreen": "yes",
+    "voiceScreenPauseApps": {},
+    "voiceJudgeProfile": 1,
+    "voiceEarly": 0,
+    "voiceEar": "no",
+    "screenProfile": {},
+    "screenCarefulProfile": 3,
+    "screenStandbyProfile": true,
+    "screenHiddenApps": "com.example.vault",
+    "screenSearchUrl": 7,
+    "voiceLocale": 5,
+    "api_key": 12345,
+    "base_url": ["https://a.example/v1"],
+    "model": null,
+    "enabled": "false",
+    "showPreview": 0,
+    "screenKeepAwake": "false",
+    "voiceOperator": [],
+    "voicePlannerProfile": false,
+    "flowForText": 1
+   },
+   "取成": {
+    "干净": {"voiceProfile":"moss-ear","screenProfile":"deepseek-flash","screenCareful":[null,"gpt-6.1-terra"],"screenHiddenApps":"缺省名单","screenKeepAwake":true,"screenSearchUrl":null,"voiceJudgeProfile":null,"voiceEarly":true,"voiceEar":{"locale":"zh-CN","endMs":200},"voiceScreen":[false,"缺省名单"]},
+    "全定死": {"voiceProfile":"on-device","screenProfile":"grok-4.7","screenCareful":[null,null],"screenHiddenApps":"缺省名单","screenKeepAwake":false,"screenSearchUrl":"https://env.example/?q=%s","voiceJudgeProfile":"deepseek-flash","voiceEarly":false,"voiceEar":{"locale":"ja-JP","endMs":200},"voiceScreen":[true,"缺省名单"]},
+    "都是空白": {"voiceProfile":"moss-ear","screenProfile":"deepseek-flash","screenCareful":[null,"gpt-6.1-terra"],"screenHiddenApps":"缺省名单","screenKeepAwake":true,"screenSearchUrl":null,"voiceJudgeProfile":null,"voiceEarly":true,"voiceEar":{"locale":"zh-CN","endMs":200},"voiceScreen":[false,"缺省名单"]}
+   }
+  },
+  "旧字段": {
+   "读出来": {
+    "vision": true,
+    "api_key": "sk-fake-not-a-real-key-0001",
+    "model": "deepseek-flash"
+   },
+   "取成": {
+    "干净": {"voiceProfile":"moss-ear","screenProfile":"deepseek-flash","screenCareful":[null,"gpt-6.1-terra"],"screenHiddenApps":"缺省名单","screenKeepAwake":true,"screenSearchUrl":null,"voiceJudgeProfile":null,"voiceEarly":true,"voiceEar":{"locale":"zh-CN","endMs":200},"voiceScreen":[false,"缺省名单"]},
+    "全定死": {"voiceProfile":"on-device","screenProfile":"grok-4.7","screenCareful":[null,null],"screenHiddenApps":"缺省名单","screenKeepAwake":false,"screenSearchUrl":"https://env.example/?q=%s","voiceJudgeProfile":"deepseek-flash","voiceEarly":false,"voiceEar":{"locale":"ja-JP","endMs":200},"voiceScreen":[true,"缺省名单"]},
+    "都是空白": {"voiceProfile":"moss-ear","screenProfile":"deepseek-flash","screenCareful":[null,"gpt-6.1-terra"],"screenHiddenApps":"缺省名单","screenKeepAwake":true,"screenSearchUrl":null,"voiceJudgeProfile":null,"voiceEarly":true,"voiceEar":{"locale":"zh-CN","endMs":200},"voiceScreen":[false,"缺省名单"]}
+   }
+  },
+  "手写的几项": {
+   "读出来": {
+    "allowedApps": ["com.apple.TextEdit"],
+    "voiceProfile": "on-device",
+    "screenCarefulProfile": "off",
+    "screenHiddenApps": ["com.example.diary"," com.example.vault ",3,""],
+    "screenSearchUrl": "https://find.example/s?q=%s",
+    "voiceLocale": "en-US",
+    "screenKeepAwake": false
+   },
+   "取成": {
+    "干净": {"voiceProfile":"on-device","screenProfile":"deepseek-flash","screenCareful":[null,null],"screenHiddenApps":["com.example.diary","com.example.vault"],"screenKeepAwake":false,"screenSearchUrl":"https://find.example/s?q=%s","voiceJudgeProfile":null,"voiceEarly":true,"voiceEar":{"locale":"en-US","endMs":200},"voiceScreen":[false,"缺省名单"]},
+    "全定死": {"voiceProfile":"on-device","screenProfile":"grok-4.7","screenCareful":[null,null],"screenHiddenApps":["com.example.diary","com.example.vault"],"screenKeepAwake":false,"screenSearchUrl":"https://env.example/?q=%s","voiceJudgeProfile":"deepseek-flash","voiceEarly":false,"voiceEar":{"locale":"ja-JP","endMs":200},"voiceScreen":[true,"缺省名单"]},
+    "都是空白": {"voiceProfile":"on-device","screenProfile":"deepseek-flash","screenCareful":[null,null],"screenHiddenApps":["com.example.diary","com.example.vault"],"screenKeepAwake":false,"screenSearchUrl":"https://find.example/s?q=%s","voiceJudgeProfile":null,"voiceEarly":true,"voiceEar":{"locale":"en-US","endMs":200},"voiceScreen":[false,"缺省名单"]}
+   }
+  },
+  "换了动手的": {
+   "读出来": {
+    "voiceProfile": "moss-live",
+    "screenProfile": " gpt-6.2-astra ",
+    "base_url": "https://gateway.example/v1"
+   },
+   "取成": {
+    "干净": {"voiceProfile":"moss-live","screenProfile":"gpt-6.2-astra","screenCareful":[null,"gpt-6.1-terra"],"screenHiddenApps":"缺省名单","screenKeepAwake":true,"screenSearchUrl":null,"voiceJudgeProfile":null,"voiceEarly":true,"voiceEar":{"locale":"zh-CN","endMs":200},"voiceScreen":[false,"缺省名单"]},
+    "全定死": {"voiceProfile":"on-device","screenProfile":"grok-4.7","screenCareful":[null,null],"screenHiddenApps":"缺省名单","screenKeepAwake":false,"screenSearchUrl":"https://env.example/?q=%s","voiceJudgeProfile":"deepseek-flash","voiceEarly":false,"voiceEar":{"locale":"ja-JP","endMs":200},"voiceScreen":[true,"缺省名单"]},
+    "都是空白": {"voiceProfile":"moss-live","screenProfile":"gpt-6.2-astra","screenCareful":[null,"gpt-6.1-terra"],"screenHiddenApps":"缺省名单","screenKeepAwake":true,"screenSearchUrl":null,"voiceJudgeProfile":null,"voiceEarly":true,"voiceEar":{"locale":"zh-CN","endMs":200},"voiceScreen":[false,"缺省名单"]}
+   }
+  },
+  "旧版才有的几项": {
+   "读出来": {
+    "voiceScreen": true,
+    "voiceScreenPauseApps": [],
+    "voiceJudgeProfile": "deepseek-flash",
+    "voiceEarly": false,
+    "voiceEar": false,
+    "profile": "grok-4.7",
+    "voiceOperator": "live",
+    "voicePlannerProfile": "main",
+    "flowForText": true,
+    "autoApproveApps": true,
+    "allowSystemInput": true,
+    "enabled": false
+   },
+   "取成": {
+    "干净": {"voiceProfile":"moss-ear","screenProfile":"deepseek-flash","screenCareful":[null,"gpt-6.1-terra"],"screenHiddenApps":"缺省名单","screenKeepAwake":true,"screenSearchUrl":null,"voiceJudgeProfile":"deepseek-flash","voiceEarly":false,"voiceEar":null,"voiceScreen":[true,[]]},
+    "全定死": {"voiceProfile":"on-device","screenProfile":"grok-4.7","screenCareful":[null,null],"screenHiddenApps":"缺省名单","screenKeepAwake":false,"screenSearchUrl":"https://env.example/?q=%s","voiceJudgeProfile":"deepseek-flash","voiceEarly":false,"voiceEar":{"locale":"ja-JP","endMs":200},"voiceScreen":[true,[]]},
+    "都是空白": {"voiceProfile":"moss-ear","screenProfile":"deepseek-flash","screenCareful":[null,"gpt-6.1-terra"],"screenHiddenApps":"缺省名单","screenKeepAwake":true,"screenSearchUrl":null,"voiceJudgeProfile":"deepseek-flash","voiceEarly":false,"voiceEar":null,"voiceScreen":[true,[]]}
+   }
+  },
+  "空白和不用": {
+   "读出来": {
+    "voiceProfile": " off ",
+    "screenProfile": " ",
+    "screenCarefulProfile": "OFF",
+    "screenStandbyProfile": "none",
+    "screenHiddenApps": [],
+    "screenSearchUrl": "https://find.example/",
+    "voiceLocale": "",
+    "api_key": "",
+    "base_url": "",
+    "voicePlannerProfile": " "
+   },
+   "取成": {
+    "干净": {"voiceProfile":null,"screenProfile":"deepseek-flash","screenCareful":[null,null],"screenHiddenApps":[],"screenKeepAwake":true,"screenSearchUrl":null,"voiceJudgeProfile":null,"voiceEarly":true,"voiceEar":{"locale":"zh-CN","endMs":200},"voiceScreen":[false,"缺省名单"]},
+    "全定死": {"voiceProfile":"on-device","screenProfile":"grok-4.7","screenCareful":[null,null],"screenHiddenApps":[],"screenKeepAwake":false,"screenSearchUrl":"https://env.example/?q=%s","voiceJudgeProfile":"deepseek-flash","voiceEarly":false,"voiceEar":{"locale":"ja-JP","endMs":200},"voiceScreen":[true,"缺省名单"]},
+    "都是空白": {"voiceProfile":null,"screenProfile":"deepseek-flash","screenCareful":[null,null],"screenHiddenApps":[],"screenKeepAwake":true,"screenSearchUrl":null,"voiceJudgeProfile":null,"voiceEarly":true,"voiceEar":{"locale":"zh-CN","endMs":200},"voiceScreen":[false,"缺省名单"]}
+   }
+  },
+  "坏的：多一个逗号": {
+   "读出来": {},
+   "取成": {
+    "干净": {"voiceProfile":"moss-ear","screenProfile":"deepseek-flash","screenCareful":[null,"gpt-6.1-terra"],"screenHiddenApps":"缺省名单","screenKeepAwake":true,"screenSearchUrl":null,"voiceJudgeProfile":null,"voiceEarly":true,"voiceEar":{"locale":"zh-CN","endMs":200},"voiceScreen":[false,"缺省名单"]},
+    "全定死": {"voiceProfile":"on-device","screenProfile":"grok-4.7","screenCareful":[null,null],"screenHiddenApps":"缺省名单","screenKeepAwake":false,"screenSearchUrl":"https://env.example/?q=%s","voiceJudgeProfile":"deepseek-flash","voiceEarly":false,"voiceEar":{"locale":"ja-JP","endMs":200},"voiceScreen":[true,"缺省名单"]},
+    "都是空白": {"voiceProfile":"moss-ear","screenProfile":"deepseek-flash","screenCareful":[null,"gpt-6.1-terra"],"screenHiddenApps":"缺省名单","screenKeepAwake":true,"screenSearchUrl":null,"voiceJudgeProfile":null,"voiceEarly":true,"voiceEar":{"locale":"zh-CN","endMs":200},"voiceScreen":[false,"缺省名单"]}
+   }
+  },
+  "坏的：空文件": {
+   "读出来": {},
+   "取成": {
+    "干净": {"voiceProfile":"moss-ear","screenProfile":"deepseek-flash","screenCareful":[null,"gpt-6.1-terra"],"screenHiddenApps":"缺省名单","screenKeepAwake":true,"screenSearchUrl":null,"voiceJudgeProfile":null,"voiceEarly":true,"voiceEar":{"locale":"zh-CN","endMs":200},"voiceScreen":[false,"缺省名单"]},
+    "全定死": {"voiceProfile":"on-device","screenProfile":"grok-4.7","screenCareful":[null,null],"screenHiddenApps":"缺省名单","screenKeepAwake":false,"screenSearchUrl":"https://env.example/?q=%s","voiceJudgeProfile":"deepseek-flash","voiceEarly":false,"voiceEar":{"locale":"ja-JP","endMs":200},"voiceScreen":[true,"缺省名单"]},
+    "都是空白": {"voiceProfile":"moss-ear","screenProfile":"deepseek-flash","screenCareful":[null,"gpt-6.1-terra"],"screenHiddenApps":"缺省名单","screenKeepAwake":true,"screenSearchUrl":null,"voiceJudgeProfile":null,"voiceEarly":true,"voiceEar":{"locale":"zh-CN","endMs":200},"voiceScreen":[false,"缺省名单"]}
+   }
+  },
+  "坏的：写到一半": {
+   "读出来": {},
+   "取成": {
+    "干净": {"voiceProfile":"moss-ear","screenProfile":"deepseek-flash","screenCareful":[null,"gpt-6.1-terra"],"screenHiddenApps":"缺省名单","screenKeepAwake":true,"screenSearchUrl":null,"voiceJudgeProfile":null,"voiceEarly":true,"voiceEar":{"locale":"zh-CN","endMs":200},"voiceScreen":[false,"缺省名单"]},
+    "全定死": {"voiceProfile":"on-device","screenProfile":"grok-4.7","screenCareful":[null,null],"screenHiddenApps":"缺省名单","screenKeepAwake":false,"screenSearchUrl":"https://env.example/?q=%s","voiceJudgeProfile":"deepseek-flash","voiceEarly":false,"voiceEar":{"locale":"ja-JP","endMs":200},"voiceScreen":[true,"缺省名单"]},
+    "都是空白": {"voiceProfile":"moss-ear","screenProfile":"deepseek-flash","screenCareful":[null,"gpt-6.1-terra"],"screenHiddenApps":"缺省名单","screenKeepAwake":true,"screenSearchUrl":null,"voiceJudgeProfile":null,"voiceEarly":true,"voiceEar":{"locale":"zh-CN","endMs":200},"voiceScreen":[false,"缺省名单"]}
+   }
+  }
+ }
+}

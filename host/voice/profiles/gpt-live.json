@@ -1,0 +1,49 @@
+{
+  "id": "gpt-live",
+  "label": "GPT-Live",
+  "vendor": "openai",
+  "provider": "openai",
+  "connector": "delegating-live",
+  "model": "gpt-live-1.2",
+  "audio": { "inputRate": 24000, "outputRate": 24000 },
+  "capabilities": {
+    "fullDuplex": true,
+    "delegation": "native",
+    "truncate": false,
+    "serverAec": false,
+    "verbatim": false,
+    "vision": "none"
+  },
+  "dispatch": "handover",
+  "session": {
+    "voice": "marin",
+    "dialect": "gpt-live",
+    "quirks": {
+      "appendMaxTokens": 500
+    }
+  },
+  "tier": "untested",
+  "verified": null,
+  "place": 3,
+  "_evidence": {
+    "docs": "2026-12-21 查看：主连接参考 https://developers.openai.com/api/reference/resources/live/primary-websocket ；WebSocket 指南 https://developers.openai.com/api/docs/guides/voice-websockets ；委托 https://developers.openai.com/api/docs/guides/live-delegation ；会话管理 https://developers.openai.com/api/docs/guides/live-conversations ；价格 https://developers.openai.com/api/docs/pricing",
+    "endpoint": "wss://api.openai.com/v1/live/sessions（provider openai 的 baseUrl 接上 /live/sessions），不许带任何查询参数，模型名放在 session.start 里",
+    "auth": "只能用服务器端的项目密钥（Authorization: Bearer），文档没有给客户端用的临时密钥；密钥只在本机主机进程里",
+    "audio": "WebSocket 上下行共用一个格式，开始时定死：audio/pcm 24000（缺省）或 16000，也可以 G.711 8 kHz；这里用 24000。主连接上的 session.output_audio.delta 不带时间",
+    "voice": "缺省 marin，开始后不能改；约 48 个内置音色，文档没说哪些适合中文",
+    "capabilities.fullDuplex": "文档：边说边听，可能附和、可能打断用户，自己决定什么时候说；唯一的轮次控制是开始时定死的 speech_eagerness（low/medium/high，可用 quirks.speechEagerness 设）",
+    "capabilities.delegation": "client 委托（delegation { type: 'client' }）：session.delegation.created 只带 delegation.id、target 和 offset_ms，不带任务文字；连接器从委托之前用户的转写里拼出 request。回灌 session.commentary.append（要说出来的，它会转述）和 session.thinking.append（不出声）",
+    "capabilities.truncate": "文档：没有让客户端创建、取消或截断它说话的事件，也没有一句说完的事件；打断由模型自己决定（论坛报告有 1.5 到 2 秒的延迟）。连接器从转写时间轴推断 interrupted",
+    "note": "session.thinking.append：不出声，delegation_id 可以为 null（整个会话的背景）",
+    "capabilities.serverAec": "WebSocket 没有回声消除（WebRTC 才有浏览器那套音频处理）",
+    "capabilities.verbatim": "没有“一字不差地念”的通道：commentary 文档说它会转述（trained to paraphrase）；session.output_audio.fixture.play 能放一段现成的音频，但要我们自己合成，没用。say 的 verbatim 参数被忽略",
+    "capabilities.vision": "gpt-live-1.2 只能经 WebRTC 视频轨看画面，而且只转给 Responses 后台，client 委托收不到；WebSocket 没有",
+    "dispatch": "先写 handover（只认 delegate）：没有真实密钥，测不了委托事件比应声晚多少。参考：同类的 MOSS-Live-1.1 实测应声约 1 秒、委托 3 到 6 秒",
+    "user_turn": "协议里没有“这一句转写完成”的事件（文档：转写片段不划分完整的轮次），也没有“回应开始”的事件；连接器按转写片段的停顿分句，按它的反应判 addressed（附和为 false；它在这一句之后开始实质的回应、或把这一句交出来为 true；2.5 秒内没反应为 false）。是推断，不是服务器的判定",
+    "turnId": "委托事件只有 delegation.id 和 offset_ms；连接器按会话时间轴（offset_ms 对转写的 start_ms/end_ms）找引出它的那一句，委托前 12 秒内正好一句实质的话时才填",
+    "price": "gpt-live-1.2：0.05 美元/分钟（活跃，按秒计；静音、等后台都算活跃），带视频 0.07，待机 0.02（只有 WebRTC 有待机）；建会话先计 15 秒。client 委托没有后台模型费用",
+    "limits": "instructions 最多 16,384 token；每条 append 最多 500 token；上下文 128k，后台自动摘要；session.started 里有 expires_at，到时长上限时 session.closed 的 reason 为 expired，文档没给具体时长；断开的会话不能续上；gpt-live-1.2 的并发上限文档没给数字（gpt-live-1 是 Build 50 / Launch 300 / Grow 500）",
+    "pitfalls": "委托事件不带任务文字，request 靠转写拼，转写有错字、可能晚到（连接器等 400 毫秒收迟到的片段）。任何 commentary / thinking 都会取消所有还没说的自动应答。它说“我去查一下”不代表真的委托了，要以 delegation.created 为准。session.instructions.append 会打断它正在说的话，连接器不用它",
+    "unconfirmed": "WebSocket 上服务器是否按实时节奏发声音（决定打断时缓冲里有多少作废的声音）；500 token 是按哪个分词器算的（连接器往多里估：中文一个字算 1 个）；没有用真实密钥跑过"
+  }
+}

@@ -1,0 +1,4 @@
+data: {"candidates":[{"content":{"role":"model","parts":[{"text":"**Finding the button**\nI'll click Increment primary.","thought":true}]},"index":0}],"modelVersion":"gemini-helium","responseId":"aBc123"}
+
+data: {"candidates":[{"content":{"role":"model","parts":[{"text":"click 310,278"}]},"finishReason":"STOP","index":0}],"usageMetadata":{"promptTokenCount":1150,"candidatesTokenCount":48,"thoughtsTokenCount":212,"cachedContentTokenCount":1024,"totalTokenCount":1410},"modelVersion":"gemini-helium","responseId":"aBc123"}
+

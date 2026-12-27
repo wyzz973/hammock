@@ -1,0 +1,559 @@
+{
+ "name": "draft",
+ "say": [
+  "新建一封邮件给孙倩，主题写回访进度，正文写这周的记录我看完了，辛苦了，存成草稿就行。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 9140,
+ "lastMs": 9140,
+ "events": [
+  [
+   569,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2707,
+   "user_text",
+   {
+    "text": "新建一封",
+    "final": false,
+    "turnId": "11"
+   }
+  ],
+  [
+   3715,
+   "user_text",
+   {
+    "text": "新建一封邮件给孙",
+    "final": false,
+    "turnId": "11"
+   }
+  ],
+  [
+   4208,
+   "user_text",
+   {
+    "text": "新建一封邮件给孙茜，",
+    "final": false,
+    "turnId": "11"
+   }
+  ],
+  [
+   4744,
+   "user_text",
+   {
+    "text": "新建一封邮件给孙茜，主题",
+    "final": false,
+    "turnId": "11"
+   }
+  ],
+  [
+   5259,
+   "user_text",
+   {
+    "text": "新建一封邮件给孙茜，主题写回",
+    "final": false,
+    "turnId": "11"
+   }
+  ],
+  [
+   5786,
+   "user_text",
+   {
+    "text": "新建一封邮件给孙茜，主题写回访进度",
+    "final": false,
+    "turnId": "11"
+   }
+  ],
+  [
+   6308,
+   "user_text",
+   {
+    "text": "新建一封邮件给孙茜，主题写回访进度，正文",
+    "final": false,
+    "turnId": "11"
+   }
+  ],
+  [
+   6812,
+   "user_text",
+   {
+    "text": "新建一封邮件给孙茜，主题写回访进度，正文写这周",
+    "final": false,
+    "turnId": "11"
+   }
+  ],
+  [
+   7337,
+   "user_text",
+   {
+    "text": "新建一封邮件给孙茜，主题写回访进度，正文写这周的",
+    "final": false,
+    "turnId": "11"
+   }
+  ],
+  [
+   8390,
+   "user_text",
+   {
+    "text": "新建一封邮件给孙茜，主题写回访进度，正文写这周的记录我看",
+    "final": false,
+    "turnId": "11"
+   }
+  ],
+  [
+   8898,
+   "user_text",
+   {
+    "text": "新建一封邮件给孙茜，主题写回访进度，正文写这周的记录我看完了，",
+    "final": false,
+    "turnId": "11"
+   }
+  ],
+  [
+   9424,
+   "user_text",
+   {
+    "text": "新建一封邮件给孙茜，主题写回访进度，正文写这周的记录我看完了，辛苦了",
+    "final": false,
+    "turnId": "11"
+   }
+  ],
+  [
+   9621,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   9828,
+   "user_text",
+   {
+    "text": "新建一封邮件给孙茜，主题写回访进度，正文写这周的记录我看完了，辛苦了，存成草稿就行。",
+    "final": true,
+    "turnId": "11"
+   }
+  ],
+  [
+   10093,
+   "user_turn",
+   {
+    "text": "新建一封邮件给孙茜，主题写回访进度，正文写这周的记录我看完了，辛苦了，存成草稿就行。",
+    "addressed": true,
+    "turnId": "11"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   799,
+   {
+    "n": 0,
+    "text": "新",
+    "final": false,
+    "silenceMs": 22
+   }
+  ],
+  [
+   801,
+   {
+    "n": 0,
+    "text": "新建",
+    "final": false,
+    "silenceMs": 1
+   }
+  ],
+  [
+   1745,
+   {
+    "n": 0,
+    "text": "新建一",
+    "final": false,
+    "silenceMs": 8
+   }
+  ],
+  [
+   1746,
+   {
+    "n": 0,
+    "text": "新建一封",
+    "final": false,
+    "silenceMs": 10
+   }
+  ],
+  [
+   1750,
+   {
+    "n": 0,
+    "text": "新建一封邮",
+    "final": false,
+    "silenceMs": 13
+   }
+  ],
+  [
+   1754,
+   {
+    "n": 0,
+    "text": "新建一封邮件",
+    "final": false,
+    "silenceMs": 17
+   }
+  ],
+  [
+   1759,
+   {
+    "n": 0,
+    "text": "新建一封邮件给",
+    "final": false,
+    "silenceMs": 22
+   }
+  ],
+  [
+   2289,
+   {
+    "n": 0,
+    "text": "新建一封邮件给孙",
+    "final": false,
+    "silenceMs": 211
+   }
+  ],
+  [
+   2292,
+   {
+    "n": 0,
+    "text": "新建一封邮件给孙浅",
+    "final": false,
+    "silenceMs": 215
+   }
+  ],
+  [
+   2313,
+   {
+    "n": 0,
+    "text": "新建一封邮件给孙浅",
+    "final": true,
+    "silenceMs": 236
+   }
+  ],
+  [
+   3155,
+   {
+    "n": 1,
+    "text": "主",
+    "final": false,
+    "silenceMs": 15
+   }
+  ],
+  [
+   3162,
+   {
+    "n": 1,
+    "text": "主题",
+    "final": false,
+    "silenceMs": 2
+   }
+  ],
+  [
+   4065,
+   {
+    "n": 1,
+    "text": "主题写",
+    "final": false,
+    "silenceMs": 205
+   }
+  ],
+  [
+   4069,
+   {
+    "n": 1,
+    "text": "主题写回",
+    "final": false,
+    "silenceMs": 210
+   }
+  ],
+  [
+   4073,
+   {
+    "n": 1,
+    "text": "主题写回访",
+    "final": false,
+    "silenceMs": 214
+   }
+  ],
+  [
+   4080,
+   {
+    "n": 1,
+    "text": "主题写回访进",
+    "final": false,
+    "silenceMs": 220
+   }
+  ],
+  [
+   4084,
+   {
+    "n": 1,
+    "text": "主题写回访进度",
+    "final": false,
+    "silenceMs": 222
+   }
+  ],
+  [
+   4099,
+   {
+    "n": 1,
+    "text": "主题写回访进度",
+    "final": true,
+    "silenceMs": 240
+   }
+  ],
+  [
+   4934,
+   {
+    "n": 2,
+    "text": "正",
+    "final": false,
+    "silenceMs": 16
+   }
+  ],
+  [
+   4939,
+   {
+    "n": 2,
+    "text": "正文",
+    "final": false,
+    "silenceMs": 20
+   }
+  ],
+  [
+   5883,
+   {
+    "n": 2,
+    "text": "正文写",
+    "final": false,
+    "silenceMs": 8
+   }
+  ],
+  [
+   5886,
+   {
+    "n": 2,
+    "text": "正文写这",
+    "final": false,
+    "silenceMs": 10
+   }
+  ],
+  [
+   5889,
+   {
+    "n": 2,
+    "text": "正文写这周",
+    "final": false,
+    "silenceMs": 14
+   }
+  ],
+  [
+   5892,
+   {
+    "n": 2,
+    "text": "正文写这周的",
+    "final": false,
+    "silenceMs": 16
+   }
+  ],
+  [
+   5896,
+   {
+    "n": 2,
+    "text": "正文写这周的记",
+    "final": false,
+    "silenceMs": 20
+   }
+  ],
+  [
+   5898,
+   {
+    "n": 2,
+    "text": "正文写这周的记录",
+    "final": false,
+    "silenceMs": 1
+   }
+  ],
+  [
+   6667,
+   {
+    "n": 2,
+    "text": "正文写这周的记录我",
+    "final": false,
+    "silenceMs": 212
+   }
+  ],
+  [
+   6674,
+   {
+    "n": 2,
+    "text": "正文写这周的记录我看",
+    "final": false,
+    "silenceMs": 216
+   }
+  ],
+  [
+   6675,
+   {
+    "n": 2,
+    "text": "正文写这周的记录我看完",
+    "final": false,
+    "silenceMs": 219
+   }
+  ],
+  [
+   6677,
+   {
+    "n": 2,
+    "text": "正文写这周的记录我看完了",
+    "final": false,
+    "silenceMs": 222
+   }
+  ],
+  [
+   6681,
+   {
+    "n": 2,
+    "text": "正文写这周的记录我看完了。",
+    "final": false,
+    "silenceMs": 225
+   }
+  ],
+  [
+   6697,
+   {
+    "n": 2,
+    "text": "正文写这周的记录我看完了。",
+    "final": true,
+    "silenceMs": 241
+   }
+  ],
+  [
+   7537,
+   {
+    "n": 3,
+    "text": "辛",
+    "final": false,
+    "silenceMs": 177
+   }
+  ],
+  [
+   7540,
+   {
+    "n": 3,
+    "text": "辛苦",
+    "final": false,
+    "silenceMs": 180
+   }
+  ],
+  [
+   7565,
+   {
+    "n": 3,
+    "text": "辛苦了",
+    "final": false,
+    "silenceMs": 204
+   }
+  ],
+  [
+   7569,
+   {
+    "n": 3,
+    "text": "辛苦了。",
+    "final": false,
+    "silenceMs": 209
+   }
+  ],
+  [
+   7579,
+   {
+    "n": 3,
+    "text": "辛苦了。",
+    "final": true,
+    "silenceMs": 218
+   }
+  ],
+  [
+   8438,
+   {
+    "n": 4,
+    "text": "存",
+    "final": false,
+    "silenceMs": 19
+   }
+  ],
+  [
+   8442,
+   {
+    "n": 4,
+    "text": "存成",
+    "final": false,
+    "silenceMs": 2
+   }
+  ],
+  [
+   9345,
+   {
+    "n": 4,
+    "text": "存成草",
+    "final": false,
+    "silenceMs": 206
+   }
+  ],
+  [
+   9347,
+   {
+    "n": 4,
+    "text": "存成草稿",
+    "final": false,
+    "silenceMs": 208
+   }
+  ],
+  [
+   9351,
+   {
+    "n": 4,
+    "text": "存成草稿就",
+    "final": false,
+    "silenceMs": 211
+   }
+  ],
+  [
+   9354,
+   {
+    "n": 4,
+    "text": "存成草稿就行",
+    "final": false,
+    "silenceMs": 215
+   }
+  ],
+  [
+   9357,
+   {
+    "n": 4,
+    "text": "存成草稿就行。",
+    "final": false,
+    "silenceMs": 218
+   }
+  ],
+  [
+   9373,
+   {
+    "n": 4,
+    "text": "存成草稿就行。",
+    "final": true,
+    "silenceMs": 234
+   }
+  ]
+ ]
+}

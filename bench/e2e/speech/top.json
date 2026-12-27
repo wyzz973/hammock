@@ -1,0 +1,289 @@
+{
+ "name": "top",
+ "say": [
+  "把待审批里面金额最大的两个勾上，然后点导出。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 4500,
+ "lastMs": 4500,
+ "events": [
+  [
+   362,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2592,
+   "user_text",
+   {
+    "text": "把待",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   3073,
+   "user_text",
+   {
+    "text": "把待审批",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   3614,
+   "user_text",
+   {
+    "text": "把待审批里面金额",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   4671,
+   "user_text",
+   {
+    "text": "把待审批里面金额最大的两个",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   4990,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   5162,
+   "user_text",
+   {
+    "text": "把待审批里面金额最大的两个勾上，然后点导出。",
+    "final": true,
+    "turnId": "1"
+   }
+  ],
+  [
+   5550,
+   "user_turn",
+   {
+    "text": "把待审批里面金额最大的两个勾上，然后点导出。",
+    "addressed": true,
+    "turnId": "1"
+   }
+  ],
+  [
+   6805,
+   "delegate",
+   {
+    "request": "在待审批列表里勾选金额最大的两条记录，然后点击导出按钮。",
+    "mode": "act",
+    "turnId": "1"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   825,
+   {
+    "n": 0,
+    "text": "八",
+    "final": false,
+    "silenceMs": 24
+   }
+  ],
+  [
+   825,
+   {
+    "n": 0,
+    "text": "八代",
+    "final": false,
+    "silenceMs": 0
+   }
+  ],
+  [
+   1745,
+   {
+    "n": 0,
+    "text": "八代审",
+    "final": false,
+    "silenceMs": 8
+   }
+  ],
+  [
+   1747,
+   {
+    "n": 0,
+    "text": "八代审批",
+    "final": false,
+    "silenceMs": 10
+   }
+  ],
+  [
+   1754,
+   {
+    "n": 0,
+    "text": "八代审批里",
+    "final": false,
+    "silenceMs": 15
+   }
+  ],
+  [
+   1756,
+   {
+    "n": 0,
+    "text": "法代审批里面",
+    "final": false,
+    "silenceMs": 19
+   }
+  ],
+  [
+   1761,
+   {
+    "n": 0,
+    "text": "法代审批里面金",
+    "final": false,
+    "silenceMs": 0
+   }
+  ],
+  [
+   2706,
+   {
+    "n": 0,
+    "text": "法代审批里面金额",
+    "final": false,
+    "silenceMs": 8
+   }
+  ],
+  [
+   2710,
+   {
+    "n": 0,
+    "text": "法代审批里面金额最",
+    "final": false,
+    "silenceMs": 13
+   }
+  ],
+  [
+   2713,
+   {
+    "n": 0,
+    "text": "法代审批里面金额最大",
+    "final": false,
+    "silenceMs": 16
+   }
+  ],
+  [
+   2715,
+   {
+    "n": 0,
+    "text": "法代审批里面金额最大的",
+    "final": false,
+    "silenceMs": 18
+   }
+  ],
+  [
+   2719,
+   {
+    "n": 0,
+    "text": "法代审批里面金额最大的两",
+    "final": false,
+    "silenceMs": 21
+   }
+  ],
+  [
+   3247,
+   {
+    "n": 0,
+    "text": "法代审批里面金额最大的两个",
+    "final": false,
+    "silenceMs": 207
+   }
+  ],
+  [
+   3251,
+   {
+    "n": 0,
+    "text": "法代审批里面金额最大的两个沟",
+    "final": false,
+    "silenceMs": 211
+   }
+  ],
+  [
+   3256,
+   {
+    "n": 0,
+    "text": "法代审批里面金额最大的两个沟上",
+    "final": false,
+    "silenceMs": 216
+   }
+  ],
+  [
+   3280,
+   {
+    "n": 0,
+    "text": "法代审批里面金额最大的两个勾上",
+    "final": true,
+    "silenceMs": 240
+   }
+  ],
+  [
+   4114,
+   {
+    "n": 1,
+    "text": "然",
+    "final": false,
+    "silenceMs": 16
+   }
+  ],
+  [
+   4115,
+   {
+    "n": 1,
+    "text": "然后",
+    "final": false,
+    "silenceMs": 19
+   }
+  ],
+  [
+   4709,
+   {
+    "n": 1,
+    "text": "然后点",
+    "final": false,
+    "silenceMs": 211
+   }
+  ],
+  [
+   4712,
+   {
+    "n": 1,
+    "text": "然后点倒",
+    "final": false,
+    "silenceMs": 214
+   }
+  ],
+  [
+   4717,
+   {
+    "n": 1,
+    "text": "然后点倒出",
+    "final": false,
+    "silenceMs": 219
+   }
+  ],
+  [
+   4731,
+   {
+    "n": 1,
+    "text": "然后点倒出",
+    "final": true,
+    "silenceMs": 233
+   }
+  ]
+ ]
+}

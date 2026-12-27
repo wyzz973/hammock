@@ -1,0 +1,181 @@
+{
+ "name": "plus",
+ "say": [
+  "给许晓东的金额加一百。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 1980,
+ "lastMs": 1980,
+ "events": [
+  [
+   337,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2033,
+   "user_text",
+   {
+    "text": "给徐",
+    "final": false,
+    "turnId": "3"
+   }
+  ],
+  [
+   2414,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   2585,
+   "user_text",
+   {
+    "text": "给徐小东",
+    "final": false,
+    "turnId": "3"
+   }
+  ],
+  [
+   2758,
+   "user_text",
+   {
+    "text": "给徐小东的金额加一百。",
+    "final": true,
+    "turnId": "3"
+   }
+  ],
+  [
+   3014,
+   "user_turn",
+   {
+    "text": "给徐小东的金额加一百。",
+    "addressed": true,
+    "turnId": "3"
+   }
+  ],
+  [
+   4342,
+   "delegate",
+   {
+    "request": "在当前页面上找到徐小东的那笔记录，把它的金额加一百。",
+    "mode": "act",
+    "turnId": "3"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   810,
+   {
+    "n": 0,
+    "text": "给",
+    "final": false,
+    "silenceMs": 5
+   }
+  ],
+  [
+   810,
+   {
+    "n": 0,
+    "text": "给许",
+    "final": false,
+    "silenceMs": 5
+   }
+  ],
+  [
+   1748,
+   {
+    "n": 0,
+    "text": "给许晓",
+    "final": false,
+    "silenceMs": 29
+   }
+  ],
+  [
+   1751,
+   {
+    "n": 0,
+    "text": "给许晓东",
+    "final": false,
+    "silenceMs": 32
+   }
+  ],
+  [
+   1754,
+   {
+    "n": 0,
+    "text": "给许晓东的",
+    "final": false,
+    "silenceMs": 35
+   }
+  ],
+  [
+   1757,
+   {
+    "n": 0,
+    "text": "给许晓东的金",
+    "final": false,
+    "silenceMs": 38
+   }
+  ],
+  [
+   1760,
+   {
+    "n": 0,
+    "text": "给许晓东的金额",
+    "final": false,
+    "silenceMs": 40
+   }
+  ],
+  [
+   2169,
+   {
+    "n": 0,
+    "text": "给许晓东的金额加",
+    "final": false,
+    "silenceMs": 209
+   }
+  ],
+  [
+   2171,
+   {
+    "n": 0,
+    "text": "给许晓东的金额加1",
+    "final": false,
+    "silenceMs": 211
+   }
+  ],
+  [
+   2178,
+   {
+    "n": 0,
+    "text": "给许晓东的金额加10",
+    "final": false,
+    "silenceMs": 216
+   }
+  ],
+  [
+   2178,
+   {
+    "n": 0,
+    "text": "给许晓东的金额加100",
+    "final": false,
+    "silenceMs": 217
+   }
+  ],
+  [
+   2193,
+   {
+    "n": 0,
+    "text": "给许晓东的金额 +100",
+    "final": true,
+    "silenceMs": 234
+   }
+  ]
+ ]
+}

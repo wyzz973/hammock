@@ -1,0 +1,145 @@
+{
+ "name": "remove",
+ "say": [
+  "把行政部那封删掉。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 1620,
+ "lastMs": 1620,
+ "events": [
+  [
+   651,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   1997,
+   "user_text",
+   {
+    "text": "把行政",
+    "final": false,
+    "turnId": "14"
+   }
+  ],
+  [
+   2052,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   2143,
+   "user_text",
+   {
+    "text": "把行政部那封删掉。",
+    "final": true,
+    "turnId": "14"
+   }
+  ],
+  [
+   2406,
+   "user_turn",
+   {
+    "text": "把行政部那封删掉。",
+    "addressed": true,
+    "turnId": "14"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   798,
+   {
+    "n": 0,
+    "text": "把",
+    "final": false,
+    "silenceMs": 18
+   }
+  ],
+  [
+   801,
+   {
+    "n": 0,
+    "text": "把行",
+    "final": false,
+    "silenceMs": 2
+   }
+  ],
+  [
+   1747,
+   {
+    "n": 0,
+    "text": "把行政",
+    "final": false,
+    "silenceMs": 126
+   }
+  ],
+  [
+   1751,
+   {
+    "n": 0,
+    "text": "把行政部",
+    "final": false,
+    "silenceMs": 129
+   }
+  ],
+  [
+   1753,
+   {
+    "n": 0,
+    "text": "把行政部那",
+    "final": false,
+    "silenceMs": 131
+   }
+  ],
+  [
+   1756,
+   {
+    "n": 0,
+    "text": "把行政部那封",
+    "final": false,
+    "silenceMs": 134
+   }
+  ],
+  [
+   1761,
+   {
+    "n": 0,
+    "text": "把行政部那封删",
+    "final": false,
+    "silenceMs": 139
+   }
+  ],
+  [
+   1767,
+   {
+    "n": 0,
+    "text": "把行政部那封删掉",
+    "final": false,
+    "silenceMs": 145
+   }
+  ],
+  [
+   1836,
+   {
+    "n": 0,
+    "text": "把行政部那封删掉。",
+    "final": false,
+    "silenceMs": 213
+   }
+  ],
+  [
+   1853,
+   {
+    "n": 0,
+    "text": "把行政部那封删掉。",
+    "final": true,
+    "silenceMs": 230
+   }
+  ]
+ ]
+}

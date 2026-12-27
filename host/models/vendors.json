@@ -1,0 +1,137 @@
+[
+  {
+    "id": "deepseek", "name": "DeepSeek", "blurb": "", "kinds": ["model"],
+    "connector": "openai-chat", "baseUrl": "https://api.deepseek.com/v1",
+    "env": { "key": ["DEEPSEEK_API_KEY"], "base": "DEEPSEEK_BASE_URL" }, "inConfig": true,
+    "keyUrl": "https://platform.deepseek.com/api_keys", "keyRequired": true, "verified": "2026-12-25", "pick": "deepseek-flash"
+  },
+  {
+    "id": "openai", "name": "OpenAI", "blurb": "GPT", "kinds": ["model", "ear", "live"],
+    "connector": "openai-responses", "baseUrl": "https://api.openai.com/v1",
+    "env": { "key": ["OPENAI_API_KEY"], "base": "OPENAI_BASE_URL" },
+    "keyUrl": "https://platform.openai.com/api-keys", "keyRequired": true, "verified": null, "pick": "gpt-6.1-terra"
+  },
+  {
+    "id": "anthropic", "name": "Anthropic", "blurb": "Claude", "kinds": ["model"],
+    "connector": "anthropic-messages", "baseUrl": "https://api.anthropic.com",
+    "env": { "key": ["ANTHROPIC_API_KEY"], "base": "ANTHROPIC_BASE_URL" },
+    "keyUrl": "https://platform.claude.com/keys/api-keys", "keyRequired": true, "verified": null, "pick": "claude-haiku-5-5"
+  },
+  {
+    "id": "gemini", "name": "Google", "blurb": "Gemini，免费版内容会用于改进产品", "kinds": ["model", "ear", "live"],
+    "connector": "gemini", "baseUrl": "https://generativelanguage.googleapis.com/v1beta", "coordSpace": "norm-1000",
+    "env": { "key": ["GEMINI_API_KEY", "GOOGLE_API_KEY"], "base": "GEMINI_BASE_URL" },
+    "keyUrl": "https://aistudio.google.com/apikey", "keyRequired": true, "verified": null, "pick": "gemini-helium"
+  },
+  {
+    "id": "xai", "name": "xAI", "blurb": "Grok", "kinds": ["model", "ear", "live"],
+    "connector": "openai-chat", "baseUrl": "https://api.x.ai/v1", "list": "/language-models", "thinking": "low",
+    "env": { "key": ["XAI_API_KEY"], "base": "XAI_BASE_URL" },
+    "keyUrl": "https://console.x.ai/team/default/api-keys", "keyRequired": true, "verified": null, "pick": "grok-4.7"
+  },
+  {
+    "id": "qwen", "name": "阿里云百炼", "blurb": "通义千问", "kinds": ["model", "ear", "live"],
+    "connector": "openai-chat", "baseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "env": { "key": ["DASHSCOPE_API_KEY"] },
+    "fields": [
+      {
+        "id": "workspace", "name": "业务空间 ID", "hint": "以 llm- 或 ws- 开头",
+        "url": "https://bailian.console.aliyun.com/cn-beijing", "kinds": ["ear", "live"]
+      }
+    ],
+    "keyUrl": "https://bailian.console.aliyun.com/cn-beijing/model/settings/api-key", "keyRequired": true, "verified": null
+  },
+  {
+    "id": "ark", "name": "火山方舟", "blurb": "豆包", "kinds": ["model"],
+    "connector": "openai-chat", "baseUrl": "https://ark.cn-beijing.volces.com/api/v3",
+    "env": { "key": ["ARK_API_KEY"], "base": "ARK_BASE_URL" },
+    "keyUrl": "https://ark.volcengine.com/region:cn-beijing/apiKey", "keyRequired": true, "verified": null
+  },
+  {
+    "id": "zhipu", "name": "智谱", "blurb": "GLM", "kinds": ["model", "ear"],
+    "connector": "openai-chat", "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+    "env": { "key": ["ZHIPU_API_KEY"] },
+    "keyUrl": "https://bigmodel.cn/usercenter/proj-mgmt/apikeys", "keyRequired": true, "verified": null
+  },
+  {
+    "id": "moonshot", "name": "月之暗面", "blurb": "Kimi", "kinds": ["model"],
+    "connector": "openai-chat", "baseUrl": "https://api.moonshot.cn/v1", "thinking": "low",
+    "env": { "key": ["MOONSHOT_API_KEY"] },
+    "keyUrl": "https://platform.kimi.com/console/api-keys", "keyRequired": true, "verified": null
+  },
+  {
+    "id": "stepfun", "name": "阶跃星辰", "blurb": "Step", "kinds": ["model", "ear", "live"],
+    "connector": "openai-chat", "baseUrl": "https://api.stepfun.com/v1", "thinking": "low",
+    "env": { "key": ["STEPFUN_API_KEY"], "base": "STEPFUN_BASE_URL" },
+    "keyUrl": "https://platform.stepfun.com/interface-key", "keyRequired": true, "verified": null
+  },
+  {
+    "id": "siliconflow", "name": "硅基流动", "blurb": "开源模型。2026-12-09 20:00 前创建的密钥，2027 年起失效", "kinds": ["model", "ear"],
+    "connector": "openai-chat", "baseUrl": "https://api.siliconflow.cn/v1",
+    "env": { "key": ["SILICONFLOW_API_KEY"] },
+    "keyUrl": "https://cloud.siliconflow.cn/account/ak", "keyRequired": true, "verified": null
+  },
+  {
+    "id": "moss", "name": "MOSS", "blurb": "", "kinds": ["ear", "live"],
+    "baseUrl": "https://api.mosi.cn", "env": { "key": ["MOSS_API_KEY"], "base": "MOSS_API_ORIGIN" },
+    "keyUrl": "https://platform.moss.cn/app/api-keys", "keyRequired": true, "verified": "2026-12-25"
+  },
+  {
+    "id": "doubao", "name": "豆包语音", "blurb": "", "kinds": ["ear", "live"],
+    "baseUrl": "https://openspeech.bytedance.com", "env": { "key": ["DOUBAO_SPEECH_API_KEY"] },
+    "keyUrl": "https://console.volcengine.com/speech/new/setting/apikeys", "keyRequired": true, "verified": null
+  },
+  {
+    "id": "groq", "name": "Groq", "blurb": "Whisper，免费版每天限 100 次", "kinds": ["ear"],
+    "baseUrl": "https://api.groq.com/openai/v1", "env": { "key": ["GROQ_API_KEY"] },
+    "keyUrl": "https://console.groq.com/keys", "keyRequired": true, "verified": null
+  },
+  {
+    "id": "mistral", "name": "Mistral", "blurb": "Voxtral", "kinds": ["ear"],
+    "baseUrl": "https://api.mistral.ai/v1", "env": { "key": ["MISTRAL_API_KEY"] },
+    "keyUrl": "https://console.mistral.ai/api-keys", "keyRequired": true, "verified": null
+  },
+  {
+    "id": "elevenlabs", "name": "ElevenLabs", "blurb": "Scribe，会保留请求记录，仅企业版可关闭", "kinds": ["ear"],
+    "baseUrl": "https://api.elevenlabs.io/v1", "env": { "key": ["ELEVENLABS_API_KEY"] },
+    "keyUrl": "https://elevenlabs.io/app/api/api-keys", "keyRequired": true, "verified": null
+  },
+  {
+    "id": "deepgram", "name": "Deepgram", "blurb": "Nova", "kinds": ["ear"],
+    "baseUrl": "https://api.deepgram.com/v1", "env": { "key": ["DEEPGRAM_API_KEY"] },
+    "keyUrl": "https://console.deepgram.com/signup?jump=keys", "keyRequired": true, "verified": null
+  },
+  {
+    "id": "assemblyai", "name": "AssemblyAI", "blurb": "Universal", "kinds": ["ear"],
+    "baseUrl": "https://sync.assemblyai.com/v1", "env": { "key": ["ASSEMBLYAI_API_KEY"] },
+    "keyUrl": "https://www.assemblyai.com/dashboard/home", "keyRequired": true, "verified": null
+  },
+  {
+    "id": "minimax", "name": "MiniMax", "blurb": "", "kinds": ["ear"],
+    "baseUrl": "https://api.minimax.cn/v1", "env": { "key": ["MINIMAX_API_KEY"] },
+    "keyUrl": "https://platform.minimax.cn/user-center/basic-information/interface-key", "keyRequired": true, "verified": null
+  },
+  {
+    "id": "tencent", "name": "腾讯云", "blurb": "混元", "kinds": ["ear"],
+    "baseUrl": "https://tokenhub.tencentmaas.com/v1", "env": { "key": ["TENCENT_TOKENHUB_API_KEY"] },
+    "keyUrl": "https://console.cloud.tencent.com/tokenhub/apikey", "keyRequired": true, "verified": null
+  },
+  {
+    "id": "openrouter", "name": "OpenRouter", "blurb": "多家模型", "kinds": ["ear"],
+    "baseUrl": "https://openrouter.ai/api/v1", "env": { "key": ["OPENROUTER_API_KEY"] },
+    "keyUrl": "https://openrouter.ai/settings/keys", "keyRequired": true, "verified": null
+  },
+  {
+    "id": "compatible", "name": "自定义", "blurb": "兼容 OpenAI 接口", "kinds": ["model", "ear", "live"],
+    "connector": "openai-chat", "baseUrl": null, "keyUrl": null, "keyRequired": false, "verified": null
+  },
+
+  { "id": "proxy-xai", "name": "xAI（代理）", "hidden": true, "env": { "key": ["HAMMOCK_PROXY_KEY_A", "SKYDIVE_PROXY_KEY_A"], "base": ["HAMMOCK_PROXY_BASE_URL", "SKYDIVE_PROXY_BASE_URL"] } },
+  { "id": "proxy-openai", "name": "OpenAI（代理）", "hidden": true, "env": { "key": ["HAMMOCK_PROXY_KEY_B", "SKYDIVE_PROXY_KEY_B"], "base": ["HAMMOCK_PROXY_BASE_URL", "SKYDIVE_PROXY_BASE_URL"] } },
+  {
+    "id": "dashscope", "as": "qwen", "kinds": ["ear", "live"], "hidden": true, "baseUrl": null, "workspaceUrl": "https://{id}.cn-beijing.maas.aliyuncs.com",
+    "env": { "key": ["DASHSCOPE_API_KEY"], "base": "DASHSCOPE_BASE_URL", "workspace": "DASHSCOPE_WORKSPACE_ID" }
+  },
+  { "id": "volcengine", "as": "doubao", "kinds": ["live"], "hidden": true, "env": { "key": ["DOUBAO_SPEECH_API_KEY", "ARK_API_KEY"] } },
+  { "id": "xai-voice", "as": "xai", "kinds": ["ear", "live"], "hidden": true, "baseUrl": "https://api.grok.com/v1" }
+]

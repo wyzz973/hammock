@@ -1,0 +1,27 @@
+{
+  "id": "groq-ear",
+  "label": "Groq 语音识别（不出声）",
+  "vendor": "groq",
+  "provider": "groq",
+  "connector": "cloud-ear",
+  "model": "whisper-large-v3-turbo",
+  "audio": { "inputRate": 16000, "outputRate": 24000 },
+  "capabilities": { "fullDuplex": false, "delegation": "tool", "truncate": false, "serverAec": false, "speaks": false, "vision": "none" },
+  "session": {
+    "name": "Groq",
+    "upload": {
+      "endpoint": "audio/transcriptions",
+      "form": { "model": "$model", "response_format": "json", "language": "$language", "file": "$audio" }
+    }
+  },
+  "tier": "untested",
+  "verified": null,
+  "_evidence": {
+    "docs": "https://console.groq.com/docs/speech-to-text 、 https://console.groq.com/docs/rate-limits",
+    "perHour": { "unit": "$", "upload": 0.04 },
+    "pricing": "一次至少按 10 秒算",
+    "limits": "免费档一分钟 10 次、一天 100 次。他每停一下就问一次，几十句就用完；用完了当天都是本机的",
+    "terms": "只有 prompt，那是提示词，不是热词：有的模型会原样念回来，不用",
+    "unconfirmed": "没用真密钥试过：快不快、准不准"
+  }
+}

@@ -1,0 +1,9 @@
+.notes-side { width: 240px; background: #f3f1ea; border-right: 1px solid #0000001a; display: flex; flex-direction: column; }
+.notes-main { flex: 1; display: flex; flex-direction: column; background: #fffef9; }
+.notes-bar { height: 46px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; flex: none; }
+.notes-bar .win-title { font-weight: 700; }
+.notes-new { width: 30px; height: 26px; font-size: 17px; border-radius: 6px; } .notes-new:hover { background: #00000012; }
+.notes-list { flex: 1; padding: 4px 10px; }
+.notes-row { display: grid; padding: 8px 12px; border-radius: 8px; } .notes-row span { color: #77756c; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.notes-row[aria-selected=true] { background: #ffd75e; }
+.notes-text { flex: 1; border: 0; resize: none; background: none; padding: 6px 30px 30px; font-size: 15px; line-height: 1.75; }

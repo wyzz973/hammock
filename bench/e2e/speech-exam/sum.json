@@ -1,0 +1,190 @@
+{
+ "name": "sum",
+ "say": [
+  "财务部那三笔加起来多少钱？"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 2560,
+ "lastMs": 2560,
+ "events": [
+  [
+   380,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2058,
+   "user_text",
+   {
+    "text": "财务部",
+    "final": false,
+    "turnId": "10"
+   }
+  ],
+  [
+   2542,
+   "user_text",
+   {
+    "text": "财务部那三",
+    "final": false,
+    "turnId": "10"
+   }
+  ],
+  [
+   3023,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   3170,
+   "user_text",
+   {
+    "text": "财务部那三笔加起来多少钱？",
+    "final": true,
+    "turnId": "10"
+   }
+  ],
+  [
+   3461,
+   "user_turn",
+   {
+    "text": "财务部那三笔加起来多少钱？",
+    "addressed": true,
+    "turnId": "10"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   803,
+   {
+    "n": 0,
+    "text": "财",
+    "final": false,
+    "silenceMs": 83
+   }
+  ],
+  [
+   803,
+   {
+    "n": 0,
+    "text": "财务",
+    "final": false,
+    "silenceMs": 85
+   }
+  ],
+  [
+   807,
+   {
+    "n": 0,
+    "text": "财务部",
+    "final": false,
+    "silenceMs": 88
+   }
+  ],
+  [
+   1751,
+   {
+    "n": 0,
+    "text": "财务部那",
+    "final": false,
+    "silenceMs": 10
+   }
+  ],
+  [
+   1754,
+   {
+    "n": 0,
+    "text": "财务部那三",
+    "final": false,
+    "silenceMs": 14
+   }
+  ],
+  [
+   1759,
+   {
+    "n": 0,
+    "text": "财务部那三笔",
+    "final": false,
+    "silenceMs": 18
+   }
+  ],
+  [
+   1761,
+   {
+    "n": 0,
+    "text": "财务部那三笔加",
+    "final": false,
+    "silenceMs": 20
+   }
+  ],
+  [
+   2710,
+   {
+    "n": 0,
+    "text": "财务部那三笔加起",
+    "final": false,
+    "silenceMs": 167
+   }
+  ],
+  [
+   2712,
+   {
+    "n": 0,
+    "text": "财务部那三笔加起来",
+    "final": false,
+    "silenceMs": 169
+   }
+  ],
+  [
+   2715,
+   {
+    "n": 0,
+    "text": "财务部那三笔加起来多",
+    "final": false,
+    "silenceMs": 172
+   }
+  ],
+  [
+   2716,
+   {
+    "n": 0,
+    "text": "财务部那三笔加起来多少",
+    "final": false,
+    "silenceMs": 174
+   }
+  ],
+  [
+   2720,
+   {
+    "n": 0,
+    "text": "财务部那三笔加起来多少钱",
+    "final": false,
+    "silenceMs": 178
+   }
+  ],
+  [
+   2750,
+   {
+    "n": 0,
+    "text": "财务部那三笔加起来多少钱 ？",
+    "final": false,
+    "silenceMs": 207
+   }
+  ],
+  [
+   2766,
+   {
+    "n": 0,
+    "text": "财务部那三笔加起来多少钱 ？",
+    "final": true,
+    "silenceMs": 223
+   }
+  ]
+ ]
+}

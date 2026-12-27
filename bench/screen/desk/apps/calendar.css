@@ -1,0 +1,18 @@
+.app-calendar .win-body { background: #fff; }
+.ca-side { width: 158px; background: #f7f4f2; border-right: 1px solid #00000014; padding: 0 14px; } .ca-top { height: 52px; } .ca-side em { display: block; font-style: normal; font-size: 11px; font-weight: 700; color: #00000066; margin-bottom: 8px; }
+.ca-cal { display: flex; margin: 9px 0; } .ca-cal[aria-checked=true] i { background: var(--c); }
+.ca-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.ca-bar { height: 52px; flex: none; display: flex; align-items: center; gap: 6px; padding: 0 16px; } .ca-title { font-size: 21px; font-weight: 700; margin-right: 14px; }
+.ca-nav { height: 26px; min-width: 28px; border-radius: 7px; background: #0000000d; font-size: 16px; } .ca-nav.wide { padding: 0 12px; font-size: 13px; }
+.ca-head { display: flex; flex: none; border-bottom: 1px solid #00000014; padding-right: 9px; } .ca-gutter { width: 54px; } .ca-day, .ca-mday { flex: 1; text-align: center; padding: 5px 0; color: #666; font-size: 13px; } .ca-day em { font-style: normal; font-size: 17px; color: #222; } .ca-day.now em { display: inline-block; min-width: 27px; line-height: 27px; border-radius: 14px; background: #e03c31; color: #fff; }
+.ca-grid { flex: 1; display: flex; position: relative; } .ca-hours { width: 54px; position: relative; flex: none; } .ca-hours span { position: absolute; right: 8px; font-size: 11px; color: #888; }
+.ca-inner { flex: 1; position: relative; background: repeating-linear-gradient(180deg, #00000012 0 1px, transparent 1px 46px); }
+.ca-col { position: absolute; top: 0; bottom: 0; width: 14.2857%; border-left: 1px solid #00000010; pointer-events: none; } .ca-col.now { background: #e03c3109; }
+.ca-ev { position: absolute; border-left: 3px solid; border-radius: 4px; padding: 2px 6px; font-size: 12px; line-height: 1.35; overflow: hidden; display: grid; align-content: start; } .ca-ev span { opacity: .8; font-size: 11px; }
+.ca-foot-grip { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; cursor: ns-resize; }
+.ca-now { position: absolute; left: 0; right: 0; height: 1.5px; background: #e03c31; pointer-events: none; }
+.ca-card { position: absolute; z-index: 8; width: 290px; padding: 14px; border-radius: 14px; background: #fdfdfe; box-shadow: 0 0 0 .5px #0004, 0 16px 44px #00000050; }
+.ca-name { width: 100%; border: 0; font-size: 17px; font-weight: 700; margin-bottom: 10px; background: none; } .ca-line { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; } .ca-date { width: 104px; height: 25px; border: 1px solid #0002; border-radius: 6px; padding: 0 7px; } .ca-time { min-width: 86px; }
+.ca-notes { width: 100%; height: 54px; border: 1px solid #0002; border-radius: 8px; padding: 6px 8px; resize: none; } .ca-foot { justify-content: space-between; margin: 10px 0 0; } .ca-foot button { height: 27px; padding: 0 16px; border-radius: 7px; background: #0000000f; } .ca-foot .ok { background: #e03c31; color: #fff; } .ca-foot .warn { color: #c0392b; }
+.ca-month { display: grid; grid-template-columns: repeat(7, 1fr); grid-auto-rows: 1fr; } .ca-cell { border-right: 1px solid #0000000f; border-bottom: 1px solid #0000000f; padding: 4px 6px; overflow: hidden; } .ca-cell em { font-style: normal; } .ca-cell.out { opacity: .35; } .ca-cell.now em { background: #e03c31; color: #fff; padding: 1px 6px; border-radius: 10px; } .ca-cell p { margin: 2px 0; font-size: 11px; white-space: nowrap; }
+.app-calendar .ca-grid::-webkit-scrollbar { width: 9px; }

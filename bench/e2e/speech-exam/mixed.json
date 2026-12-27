@@ -1,0 +1,343 @@
+{
+ "name": "mixed",
+ "say": [
+  "把 filter 切到待审批，然后 export 一下。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 3680,
+ "lastMs": 3680,
+ "events": [
+  [
+   444,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2000,
+   "user_text",
+   {
+    "text": "把 filter",
+    "final": false,
+    "turnId": "6"
+   }
+  ],
+  [
+   3571,
+   "user_text",
+   {
+    "text": "把 filter 切到",
+    "final": false,
+    "turnId": "6"
+   }
+  ],
+  [
+   4097,
+   "user_text",
+   {
+    "text": "把 filter 切到待",
+    "final": false,
+    "turnId": "6"
+   }
+  ],
+  [
+   4201,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   4299,
+   "user_text",
+   {
+    "text": "把 filter 切到待审批，然后 export 一下。",
+    "final": true,
+    "turnId": "6"
+   }
+  ],
+  [
+   4559,
+   "user_turn",
+   {
+    "text": "把 filter 切到待审批，然后 export 一下。",
+    "addressed": true,
+    "turnId": "6"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   811,
+   {
+    "n": 0,
+    "text": "把",
+    "final": false,
+    "silenceMs": 0
+   }
+  ],
+  [
+   811,
+   {
+    "n": 0,
+    "text": "Bu",
+    "final": false,
+    "silenceMs": 1
+   }
+  ],
+  [
+   811,
+   {
+    "n": 0,
+    "text": "But",
+    "final": false,
+    "silenceMs": 8
+   }
+  ],
+  [
+   811,
+   {
+    "n": 0,
+    "text": "But f",
+    "final": false,
+    "silenceMs": 8
+   }
+  ],
+  [
+   811,
+   {
+    "n": 0,
+    "text": "But fe",
+    "final": false,
+    "silenceMs": 8
+   }
+  ],
+  [
+   818,
+   {
+    "n": 0,
+    "text": "But fee",
+    "final": false,
+    "silenceMs": 10
+   }
+  ],
+  [
+   818,
+   {
+    "n": 0,
+    "text": "But feel",
+    "final": false,
+    "silenceMs": 12
+   }
+  ],
+  [
+   820,
+   {
+    "n": 0,
+    "text": "But feel t",
+    "final": false,
+    "silenceMs": 16
+   }
+  ],
+  [
+   1753,
+   {
+    "n": 0,
+    "text": "But feel to",
+    "final": false,
+    "silenceMs": 9
+   }
+  ],
+  [
+   1755,
+   {
+    "n": 0,
+    "text": "But feel toe",
+    "final": false,
+    "silenceMs": 11
+   }
+  ],
+  [
+   1756,
+   {
+    "n": 0,
+    "text": "But feel toer",
+    "final": false,
+    "silenceMs": 12
+   }
+  ],
+  [
+   1764,
+   {
+    "n": 0,
+    "text": "But feel toer切",
+    "final": false,
+    "silenceMs": 16
+   }
+  ],
+  [
+   1765,
+   {
+    "n": 0,
+    "text": "But feel toer切道",
+    "final": false,
+    "silenceMs": 20
+   }
+  ],
+  [
+   1765,
+   {
+    "n": 0,
+    "text": "But feel toer切道带",
+    "final": false,
+    "silenceMs": 20
+   }
+  ],
+  [
+   2152,
+   {
+    "n": 0,
+    "text": "But feel toer切道带审",
+    "final": false,
+    "silenceMs": 207
+   }
+  ],
+  [
+   2156,
+   {
+    "n": 0,
+    "text": "But feel toer切道带审批",
+    "final": false,
+    "silenceMs": 211
+   }
+  ],
+  [
+   2180,
+   {
+    "n": 0,
+    "text": "But feel toer切道带审批",
+    "final": true,
+    "silenceMs": 235
+   }
+  ],
+  [
+   2996,
+   {
+    "n": 1,
+    "text": "然",
+    "final": false,
+    "silenceMs": 91
+   }
+  ],
+  [
+   2997,
+   {
+    "n": 1,
+    "text": "然后",
+    "final": false,
+    "silenceMs": 93
+   }
+  ],
+  [
+   3889,
+   {
+    "n": 1,
+    "text": "然后 e",
+    "final": false,
+    "silenceMs": 205
+   }
+  ],
+  [
+   3890,
+   {
+    "n": 1,
+    "text": "然后 ex",
+    "final": false,
+    "silenceMs": 206
+   }
+  ],
+  [
+   3893,
+   {
+    "n": 1,
+    "text": "然后 exp",
+    "final": false,
+    "silenceMs": 209
+   }
+  ],
+  [
+   3895,
+   {
+    "n": 1,
+    "text": "然后 expo",
+    "final": false,
+    "silenceMs": 211
+   }
+  ],
+  [
+   3897,
+   {
+    "n": 1,
+    "text": "然后 expor",
+    "final": false,
+    "silenceMs": 213
+   }
+  ],
+  [
+   3900,
+   {
+    "n": 1,
+    "text": "然后 export",
+    "final": false,
+    "silenceMs": 216
+   }
+  ],
+  [
+   3900,
+   {
+    "n": 1,
+    "text": "然后 exporte",
+    "final": false,
+    "silenceMs": 216
+   }
+  ],
+  [
+   3902,
+   {
+    "n": 1,
+    "text": "然后 exporte一",
+    "final": false,
+    "silenceMs": 218
+   }
+  ],
+  [
+   3905,
+   {
+    "n": 1,
+    "text": "然后 exporte一下",
+    "final": false,
+    "silenceMs": 221
+   }
+  ],
+  [
+   3910,
+   {
+    "n": 1,
+    "text": "然后 exporte一下。",
+    "final": false,
+    "silenceMs": 226
+   }
+  ],
+  [
+   3923,
+   {
+    "n": 1,
+    "text": "然后 export一下。",
+    "final": true,
+    "silenceMs": 239
+   }
+  ]
+ ]
+}

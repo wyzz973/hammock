@@ -1,0 +1,27 @@
+{
+  "id": "assemblyai-ear",
+  "label": "AssemblyAI 语音识别（不出声）",
+  "vendor": "assemblyai",
+  "provider": "assemblyai",
+  "connector": "cloud-ear",
+  "model": "universal-3-6-pro",
+  "audio": { "inputRate": 16000, "outputRate": 24000 },
+  "capabilities": { "fullDuplex": false, "delegation": "tool", "truncate": false, "serverAec": false, "speaks": false, "vision": "none" },
+  "session": {
+    "name": "AssemblyAI",
+    "upload": {
+      "endpoint": "transcribe",
+      "headers": { "Authorization": "$key", "X-AAI-Model": "$model" },
+      "form": { "config": { "language_codes": ["$language"], "keyterms_prompt": "$terms" }, "audio": "$audio" },
+      "terms": { "max": 20 }
+    }
+  },
+  "tier": "untested",
+  "verified": null,
+  "_evidence": {
+    "docs": "https://www.assemblyai.com/docs/sync-stt/getting-started/transcribe-a-short-audio-file 、 https://www.assemblyai.com/docs/sync-stt/error-handling",
+    "perHour": { "unit": "$", "upload": 0.3 },
+    "endpoint": "用 Sync 接口，不是上传、排队、再来取的那个；密钥前面没有 Bearer",
+    "unconfirmed": "没用真密钥试过：快不快、准不准"
+  }
+}

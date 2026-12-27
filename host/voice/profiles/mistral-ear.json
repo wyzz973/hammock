@@ -1,0 +1,26 @@
+{
+  "id": "mistral-ear",
+  "label": "Mistral 语音识别（不出声）",
+  "vendor": "mistral",
+  "provider": "mistral",
+  "connector": "cloud-ear",
+  "model": "voxtral-mini-transcribe-3",
+  "audio": { "inputRate": 16000, "outputRate": 24000 },
+  "capabilities": { "fullDuplex": false, "delegation": "tool", "truncate": false, "serverAec": false, "speaks": false, "vision": "none" },
+  "session": {
+    "name": "Mistral",
+    "upload": {
+      "endpoint": "audio/transcriptions",
+      "form": { "model": "$model", "language": "$language", "context_bias": "$terms", "file": "$audio" },
+      "terms": { "max": 20 }
+    }
+  },
+  "tier": "untested",
+  "verified": null,
+  "_evidence": {
+    "docs": "https://docs.mistral.ai/studio/audio/speech-to-text/transcribe-files 、 https://docs.mistral.ai/studio/audio/speech-to-text/bias-context-and-vocabulary",
+    "perHour": { "unit": "$", "upload": 0.21 },
+    "form": "多带一个不认识的格子就回 422",
+    "unconfirmed": "没用真密钥试过：快不快、准不准"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "gemini-helium",
+  "label": "Gemini Helium",
+  "vendor": "gemini",
+  "provider": "gemini",
+  "connector": "gemini",
+  "model": "gemini-helium",
+  "capabilities": {
+    "vision": true,
+    "thinking": "switchable",
+    "coordSpace": "norm-1000"
+  },
+  "tuning": {
+    "thinking": "off",
+    "flowThinking": "low",
+    "thinkTokens": 2000
+  },
+  "tier": "untested",
+  "_evidence": {
+    "connector": "没有实测：手头没有密钥，照官方文档写的",
+    "capabilities.vision": "文档（aistudio.google.com/docs，2026-12-25 读取）image-understanding：收图",
+    "capabilities.coordSpace": "文档（aistudio.google.com/docs，2026-12-25 读取）computer-use：位置归一到 0 到 1000，先横后竖；image-understanding 里的框是竖的在前，我们不要框",
+    "capabilities.thinking": "文档（aistudio.google.com/docs，2026-12-25 读取）thinking：关不干净，最低能到 minimal，连接器把 off 写成它",
+    "tuning.thinking": "off 就是 minimal，这一家只有它收得下这一档",
+    "tuning.thinkTokens": "maxOutputTokens 含思考，单独问一个位置平常只给 60",
+    "tier": "没有用真密钥跑过。快慢也没量过，等多久先放宽（profiles.mjs 的 PATIENT）"
+  },
+  "_measured": "没有量过"
+}

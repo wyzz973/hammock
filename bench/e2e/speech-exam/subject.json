@@ -1,0 +1,397 @@
+{
+ "name": "subject",
+ "say": [
+  "转发设计组那封给王五，主题改成请看配色意见，然后发出去。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 6240,
+ "lastMs": 6240,
+ "events": [
+  [
+   389,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2063,
+   "user_text",
+   {
+    "text": "转发",
+    "final": false,
+    "turnId": "13"
+   }
+  ],
+  [
+   2568,
+   "user_text",
+   {
+    "text": "转发设计组",
+    "final": false,
+    "turnId": "13"
+   }
+  ],
+  [
+   3119,
+   "user_text",
+   {
+    "text": "转发设计组那",
+    "final": false,
+    "turnId": "13"
+   }
+  ],
+  [
+   3717,
+   "user_text",
+   {
+    "text": "转发设计组那封",
+    "final": false,
+    "turnId": "13"
+   }
+  ],
+  [
+   4265,
+   "user_text",
+   {
+    "text": "转发设计组那封给王",
+    "final": false,
+    "turnId": "13"
+   }
+  ],
+  [
+   4776,
+   "user_text",
+   {
+    "text": "转发设计组那封给王五，主题",
+    "final": false,
+    "turnId": "13"
+   }
+  ],
+  [
+   5341,
+   "user_text",
+   {
+    "text": "转发设计组那封给王五，主题改成“",
+    "final": false,
+    "turnId": "13"
+   }
+  ],
+  [
+   5754,
+   "user_text",
+   {
+    "text": "转发设计组那封给王五，主题改成“请",
+    "final": false,
+    "turnId": "13"
+   }
+  ],
+  [
+   6266,
+   "user_text",
+   {
+    "text": "转发设计组那封给王五，主题改成“请看配",
+    "final": false,
+    "turnId": "13"
+   }
+  ],
+  [
+   6697,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   6801,
+   "user_text",
+   {
+    "text": "转发设计组那封给王五，主题改成“请看配色",
+    "final": false,
+    "turnId": "13"
+   }
+  ],
+  [
+   6892,
+   "user_text",
+   {
+    "text": "转发设计组那封给王五，主题改成“请看配色意见”，然后发出去。",
+    "final": true,
+    "turnId": "13"
+   }
+  ],
+  [
+   7176,
+   "user_turn",
+   {
+    "text": "转发设计组那封给王五，主题改成“请看配色意见”，然后发出去。",
+    "addressed": true,
+    "turnId": "13"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   797,
+   {
+    "n": 0,
+    "text": "转",
+    "final": false,
+    "silenceMs": 19
+   }
+  ],
+  [
+   798,
+   {
+    "n": 0,
+    "text": "转发",
+    "final": false,
+    "silenceMs": 21
+   }
+  ],
+  [
+   1747,
+   {
+    "n": 0,
+    "text": "转发设",
+    "final": false,
+    "silenceMs": 8
+   }
+  ],
+  [
+   1749,
+   {
+    "n": 0,
+    "text": "转发设计",
+    "final": false,
+    "silenceMs": 10
+   }
+  ],
+  [
+   1753,
+   {
+    "n": 0,
+    "text": "转发设计祖",
+    "final": false,
+    "silenceMs": 14
+   }
+  ],
+  [
+   1756,
+   {
+    "n": 0,
+    "text": "转发设计阻纳",
+    "final": false,
+    "silenceMs": 17
+   }
+  ],
+  [
+   1760,
+   {
+    "n": 0,
+    "text": "转发设计阻纳风",
+    "final": false,
+    "silenceMs": 2
+   }
+  ],
+  [
+   2371,
+   {
+    "n": 0,
+    "text": "转发设计阻纳风给",
+    "final": false,
+    "silenceMs": 213
+   }
+  ],
+  [
+   2373,
+   {
+    "n": 0,
+    "text": "转发设计阻纳风给王",
+    "final": false,
+    "silenceMs": 217
+   }
+  ],
+  [
+   2378,
+   {
+    "n": 0,
+    "text": "转发设计阻纳风给王五",
+    "final": false,
+    "silenceMs": 222
+   }
+  ],
+  [
+   2398,
+   {
+    "n": 0,
+    "text": "转发设计阻纳风给王武",
+    "final": true,
+    "silenceMs": 242
+   }
+  ],
+  [
+   3234,
+   {
+    "n": 1,
+    "text": "主",
+    "final": false,
+    "silenceMs": 16
+   }
+  ],
+  [
+   3236,
+   {
+    "n": 1,
+    "text": "主题",
+    "final": false,
+    "silenceMs": 19
+   }
+  ],
+  [
+   4186,
+   {
+    "n": 1,
+    "text": "主题改",
+    "final": false,
+    "silenceMs": 46
+   }
+  ],
+  [
+   4196,
+   {
+    "n": 1,
+    "text": "主题改成",
+    "final": false,
+    "silenceMs": 56
+   }
+  ],
+  [
+   4196,
+   {
+    "n": 1,
+    "text": "主题改成请",
+    "final": false,
+    "silenceMs": 56
+   }
+  ],
+  [
+   4200,
+   {
+    "n": 1,
+    "text": "主题改成请看",
+    "final": false,
+    "silenceMs": 60
+   }
+  ],
+  [
+   5046,
+   {
+    "n": 1,
+    "text": "主题改成请看配",
+    "final": false,
+    "silenceMs": 206
+   }
+  ],
+  [
+   5051,
+   {
+    "n": 1,
+    "text": "主题改成请看配色",
+    "final": false,
+    "silenceMs": 211
+   }
+  ],
+  [
+   5054,
+   {
+    "n": 1,
+    "text": "主题改成请看配色意",
+    "final": false,
+    "silenceMs": 214
+   }
+  ],
+  [
+   5057,
+   {
+    "n": 1,
+    "text": "主题改成请看配色意见",
+    "final": false,
+    "silenceMs": 217
+   }
+  ],
+  [
+   5063,
+   {
+    "n": 1,
+    "text": "主题改成请看配色意见。",
+    "final": false,
+    "silenceMs": 223
+   }
+  ],
+  [
+   5079,
+   {
+    "n": 1,
+    "text": "主题改成请看配色意见。",
+    "final": true,
+    "silenceMs": 239
+   }
+  ],
+  [
+   5917,
+   {
+    "n": 2,
+    "text": "然",
+    "final": false,
+    "silenceMs": 16
+   }
+  ],
+  [
+   5920,
+   {
+    "n": 2,
+    "text": "然后",
+    "final": false,
+    "silenceMs": 1
+   }
+  ],
+  [
+   6455,
+   {
+    "n": 2,
+    "text": "然后发",
+    "final": false,
+    "silenceMs": 211
+   }
+  ],
+  [
+   6455,
+   {
+    "n": 2,
+    "text": "然后发出",
+    "final": false,
+    "silenceMs": 213
+   }
+  ],
+  [
+   6457,
+   {
+    "n": 2,
+    "text": "然后发出去",
+    "final": false,
+    "silenceMs": 213
+   }
+  ],
+  [
+   6482,
+   {
+    "n": 2,
+    "text": "然后发出去",
+    "final": true,
+    "silenceMs": 232
+   }
+  ]
+ ]
+}

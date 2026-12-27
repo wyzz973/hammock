@@ -1,0 +1,100 @@
+{
+ "name": "find",
+ "say": [
+  "搜一下合同。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 1120,
+ "lastMs": 1120,
+ "events": [
+  [
+   450,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   1574,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   1663,
+   "user_text",
+   {
+    "text": "搜一下合同。",
+    "final": true,
+    "turnId": "12"
+   }
+  ],
+  [
+   2018,
+   "user_turn",
+   {
+    "text": "搜一下合同。",
+    "addressed": true,
+    "turnId": "12"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   797,
+   {
+    "n": 0,
+    "text": "搜",
+    "final": false,
+    "silenceMs": 19
+   }
+  ],
+  [
+   798,
+   {
+    "n": 0,
+    "text": "搜一",
+    "final": false,
+    "silenceMs": 20
+   }
+  ],
+  [
+   1306,
+   {
+    "n": 0,
+    "text": "搜一下",
+    "final": false,
+    "silenceMs": 209
+   }
+  ],
+  [
+   1308,
+   {
+    "n": 0,
+    "text": "搜一下合",
+    "final": false,
+    "silenceMs": 210
+   }
+  ],
+  [
+   1310,
+   {
+    "n": 0,
+    "text": "搜一下合同",
+    "final": false,
+    "silenceMs": 213
+   }
+  ],
+  [
+   1331,
+   {
+    "n": 0,
+    "text": "搜一下合同",
+    "final": true,
+    "silenceMs": 233
+   }
+  ]
+ ]
+}

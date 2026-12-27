@@ -1,0 +1,29 @@
+{
+  "id": "elevenlabs-ear",
+  "label": "ElevenLabs 语音识别（不出声）",
+  "vendor": "elevenlabs",
+  "provider": "elevenlabs",
+  "connector": "cloud-ear",
+  "model": "scribe_v3",
+  "audio": { "inputRate": 16000, "outputRate": 24000 },
+  "capabilities": { "fullDuplex": false, "delegation": "tool", "truncate": false, "serverAec": false, "speaks": false, "vision": "none" },
+  "session": {
+    "name": "ElevenLabs",
+    "upload": {
+      "endpoint": "speech-to-text",
+      "headers": { "xi-api-key": "$key" },
+      "form": { "model_id": "$model", "language_code": "$language", "tag_audio_events": "false", "keyterms": "$terms", "file": "$audio" },
+      "terms": { "max": 20, "chars": 50, "words": 5, "without": "<>{}[]\\" }
+    },
+    "errors": { "unsupported_model": "no_model" }
+  },
+  "tier": "untested",
+  "verified": null,
+  "_evidence": {
+    "docs": "https://elevenlabs.io/docs/api-reference/speech-to-text/convert 、 https://elevenlabs.io/docs/eleven-api/resources/errors",
+    "perHour": { "unit": "$", "upload": 0.24 },
+    "pricing": "带热词的价，不带是 $0.20",
+    "form": "tag_audio_events 要关掉，不然字里会夹着笑声、掌声这样的标注",
+    "unconfirmed": "没用真密钥试过：快不快、准不准"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "doubao-seed-realtime",
+  "label": "豆包实时语音",
+  "vendor": "volcengine",
+  "provider": "volcengine",
+  "connector": "doubao-realtime",
+  "model": "1.3.0.0",
+  "audio": { "inputRate": 16000, "outputRate": 24000 },
+  "capabilities": {
+    "fullDuplex": true,
+    "delegation": "tool",
+    "truncate": false,
+    "serverAec": false,
+    "verbatim": true,
+    "rephrases": false
+  },
+  "session": {
+    "voice": "zh_female_vv_jupiter_bigtts",
+    "language": "zh",
+    "endpoint": "wss://openspeech.bytedance.com/api/v3/realtime",
+    "errors": { "authorization_error": "no_access" }
+  },
+  "tier": "untested",
+  "verified": null,
+  "_evidence": {
+    "docs": "2026-12-21 查看：接口文档 https://docs.volcengine.com/docs/doubao-voice/seedrealtime?lang=zh （当天 18:41 更新，可能还在改）；页面是浏览器渲染的，每个事件的样例在侧栏里，渲染出来的正文看不到——样例 JSON 取自文档站自己的接口 https://www.volcengine.com/api/doc/getDocDetail?LibraryCode=doubao-voice&DocumentCode=seedrealtime&type=online&lang=zh （apiSampleData），参数表取自 https://docs.volcengine.com/docs/zh/doubao-voice/seedrealtime.md ；接入必读 https://docs.volcengine.com/docs/zh/doubao-voice/access-must-read.md （2026-12-04 更新）；同协议的 Seeduplex https://docs.volcengine.com/docs/DoubaoVoice/endtoend-realtime-voice-full-duplex-version ；控制台指引 https://docs.volcengine.com/docs/doubao-voice/console-guidance?lang=zh ；价格 https://docs.volcengine.com/docs/zh/doubao-voice/billing-instructions.md 。官方的 Go / Python / 网页示例是压缩包，没有下载，所以没有对照示例代码",
+    "endpoint": "wss://openspeech.bytedance.com/api/v3/realtime，请求头只有 X-Api-Key（响应头 X-Tt-Logid 提工单用）。和 Seeduplex（/api/v3/duplex/realtime/dialogue，model 1.2.6.1）共用事件协议，地址和 model 不同。旧的二进制帧接口 /api/v3/realtime/dialogue 不做",
+    "key": "密钥在“豆包语音”控制台的 API Key 管理里建（console.volcengine.com/speech/new/setting/apikeys），并且要在同一个项目里开通这个模型；文档没有提火山方舟。变量名照约定用 ARK_API_KEY（provider volcengine），但填的应该是豆包语音控制台的密钥；两边的密钥是不是通用，文档没说",
+    "session": "第一条 session.create：session.model 固定 '1.3.0.0'；instructions 和内部提示、历史、函数结果共用 64K token；session.audio.input.format { type:'pcm', rate:16000 }（只收 16 kHz），session.audio.output.format { type:'pcm_s16le', rate:24000 }——不写输出格式缺省是 Ogg Opus；voice 必填（TTS 2.0 / 3.0 音色或复刻音色）；tools 是平铺的 { type:'function', name, description, parameters }；厂商的 asr / tts / dialog 设置放在和 session 并列的 extension（quirks.extension 原样带上）。服务器回 session.created { session:{ id } }，id 就是旧的 dialog id，带上能续接",
+    "audio": "上行 20 毫秒一包（16 kHz 时 640 字节），必须按真实时间的节奏送，文档原话：过快或过慢都会触发服务端错误（错误码没写）；麦克风关掉时发 input_audio_mute.commit、打开时发 input_audio_unmute.commit，不然服务器超时。连接器在 400 毫秒收不到麦克风帧时自己补发静音事件（推断：没有回声消除时外面会暂停送麦克风）",
+    "turns": "没有 speech_started / speech_stopped：conversation.item.input_audio_transcription.started（识别出第一个字）当作开口，completed（模型判定说完了）当作说完；response.created 进入说话、response.canceled 或 response.done 回到听。文档要求只按 response.created / response.canceled 控制播放器，不要按转写事件",
+    "capabilities.fullDuplex": "文档和发布稿：没有外部的语音活动检测，轮次由模型自己判断；用户开口时服务器发 response.canceled（文档叫服务端打断信号）。所以写 true，语音前台只在 interrupted 时清掉声音",
+    "functions": "调用在 response.function_call_arguments.done 的 items 数组里（一次可以有几个并行调用，每个有 call_id、name、arguments）；结果用 conversation.item.create 的 items 回，每条 { call_id, role:'tool', content:[{ type:'input_text', text }] }，并行的要一次回齐，回齐之后模型自己接着说（没有 response.create）。接入必读里说结果放 output 字段，和接口文档的表、样例矛盾，按接口文档写 content[].text。所以“受理”的结果会让它应一声，不会说两遍；调用挂着时它能不能接着说话，文档没写",
+    "capabilities.verbatim": "speech_text_buffer.replacement.append { text } 给字、speech_text_buffer.replacement.commit 开念（只有 speech_text_buffer.commit 的那条是开场打招呼用的）；这两条带哪些字段、对话中途能不能用，都是推断。这是唯一能让它说给定内容的办法，所以 say 一律照念",
+    "capabilities.rephrases": "false：只会照念，没有办法叫它用自己的话说。写给它的“用不超过 15 个字说……”会被原样念出来，所以太长的结果嘴上只说一句“写在屏幕上了”（host/voice/front.mjs）",
+    "note": "conversation.item.create 写历史要求用户和助手成对（一次最多 20 轮）；连接器把 note 写成一问一答（用户：“【后台·仅供了解】…”，助手：“知道了。”）。对话中途写不写得进、会不会引起回应，都是推断",
+    "capabilities.truncate": "没有截断：打断只能 response.cancel（回 response.canceled）",
+    "capabilities.vision": "模型能收画面（input_image_buffer.append，最多 2 帧每秒，超过 0.5 帧每秒按视频计价），这个连接器没有实现，所以不写",
+    "errors": "error 事件的字段官方没写，照第三方 SDK 按 { error:{ type, code, message, param } } 解析。45000003 是 10 分钟没有交互被释放；5 开头的码可以重连，4 开头的要改配置；55000001 一组里有 ExceededConcurrentDurationLimit；没有 session.close 就断开会记 ContextCanceled，所以关闭时先发 session.close 等 session.closed。大类写在 type 里，authorization_error 是服务没开通：https://docs.volcengine.com/docs/zh/doubao-voice/error-query-new.md",
+    "price": "按通话时长：只有语音 0.2 元/分钟，带画面 0.4 元/分钟（精确到秒）；预付费包 100 分钟 19.6 元起；缺省并发 5；没查到免费额度",
+    "limits": "单次会话时长上限文档没写；10 分钟没有交互服务器释放连接（45000003）；上下文 64K",
+    "unconfirmed": "没有用真实密钥跑过，也没有对照官方示例代码。推断的部分：say 用 speech_text_buffer.replacement、note 写成一问一答、自动补发静音事件、error 事件的字段、函数结果放 content[].text、转写 started 当作开口"
+  }
+}

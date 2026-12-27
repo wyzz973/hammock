@@ -1,0 +1,29 @@
+{
+  "id": "on-device",
+  "label": "本机识别（不出声）",
+  "vendor": "on-device",
+  "provider": "on-device",
+  "connector": "on-device",
+  "model": "SpeechTranscriber",
+  "audio": { "inputRate": 16000, "outputRate": 24000 },
+  "capabilities": {
+    "fullDuplex": false,
+    "delegation": "tool",
+    "truncate": false,
+    "serverAec": false,
+    "speaks": false,
+    "vision": "none"
+  },
+  "session": {},
+  "tier": "runs",
+  "verified": "2026-12-23",
+  "place": 5,
+  "_evidence": {
+    "tested": "2026-12-23 用真的音频进程和真的本机听写跑过 20 句合成的普通话（WAV 当麦克风，按真实时间）：说完一段到交出 intent 中位 198 毫秒、九成 204 毫秒；数字和做法见 host/voice/README.md 的“只听不说”。真的麦克风没有试过",
+    "docs": "docs/dev/screen.md 第 4 节；听写是系统自带的，在音频进程里（audio/README.md 的“本机听写”）",
+    "model": "macOS 26 起自带的 SpeechTranscriber，听写模型要先在系统里装好，我们不自动下载。没有 provider，不用密钥，不连网",
+    "audio": "outputRate 用不上（只收不放），约定里 start 必须带才写的",
+    "dispatch": "不写：'transcript' 是主机先问判定、再把原话交出去；这里不问，写了主机会白建一个判定、白连一次模型服务",
+    "session": "没有 maxMinutes、idleCloseSeconds：打开就听，不因为安静结束，也没有时长上限"
+  }
+}

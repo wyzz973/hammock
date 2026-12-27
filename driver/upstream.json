@@ -1,0 +1,119 @@
+{
+  "repository": "https://github.com/trycua/cua",
+  "tag": "cua-driver-rs-v0.28.0",
+  "commit": "1b50c02e2d34734f64d2d22f54eb76cc97b4a663",
+  "license": "MIT",
+  "copiedFiles": [],
+  "adaptedFiles": [
+    {
+      "local": "Sources/HammockDriver/Act/KeyboardInput.swift",
+      "upstream": "libs/cua-driver/rust/crates/platform-macos/src/input/keyboard.rs",
+      "changes": "Reimplement the key names, aliases and modifier flags in Swift. Preserve keypad key codes separately from ordinary digits. Find character keys through the current keyboard layout, falling back to the ANSI positions."
+    },
+    {
+      "local": "Sources/HammockDriver/Act/PointerInput.swift",
+      "upstream": "libs/cua-driver/rust/crates/platform-macos/src/input/mouse.rs",
+      "changes": "Reimplement the mouse event construction in Swift: one session source, the click count, the gesture number shared by a press and its release, and modifier flags. Support the middle button. Delivery and timing are local."
+    },
+    {
+      "local": "Sources/HammockDriver/Desktop/ExactWindowFocus.swift",
+      "upstream": "libs/cua-driver/rust/crates/platform-macos/src/input/skylight.rs",
+      "changes": "Reimplement make_exact_window_key in Swift with instance-owned dynamic function references: the user-generated front-process request and the paired make-key event records for one window. Resolve the process through the window owner connection or its PID and verify that it converts back to the expected PID. Omit foreground assist, focus restoration and focus-without-raise."
+    },
+    {
+      "local": "Sources/HammockDriver/Desktop/WindowSpaces.swift",
+      "upstream": "libs/cua-driver/rust/crates/platform-macos/src/windows.rs",
+      "changes": "Reimplement read-only multi-Space membership using the same SkyLight queries from input/skylight.rs. Preserve unknown results and per-window display selection; add the DSH WindowServer front-process observation. Ask the first Space query on one thread, because SkyLight builds its shared delegate then without guarding against concurrent callers."
+    },
+    {
+      "local": "Sources/HammockDriver/Desktop/NativePlatform.swift",
+      "upstream": "libs/cua-driver/rust/crates/platform-macos/src/apps/mod.rs",
+      "changes": "Reimplement window discovery using Swift CoreGraphics, preserve process-lifetime checks, and isolate AppKit access on the main actor."
+    }
+  ],
+  "localFiles": [
+    "Sources/HammockDriver/Act/KeyboardLayout.swift",
+    "Sources/HammockDriver/Act/ScreenHands.swift",
+    "Sources/HammockDriver/Act/ScreenInput.swift",
+    "Sources/HammockDriver/Act/ScreenInputWatch.swift",
+    "Sources/HammockDriver/Act/ScreenReflex.swift",
+    "Sources/HammockDriver/Act/SystemInputEvents.swift",
+    "Sources/HammockDriver/Desktop/FrontApplication.swift",
+    "Sources/HammockDriver/Desktop/ScreenAppWorld.swift",
+    "Sources/HammockDriver/Desktop/ScreenApps.swift",
+    "Sources/HammockDriver/Desktop/ScreenDesktop.swift",
+    "Sources/HammockDriver/Desktop/ScreenSynthetic.swift",
+    "Sources/HammockDriver/Desktop/ScreenVolume.swift",
+    "Sources/HammockDriver/Eye/ScreenAlike.swift",
+    "Sources/HammockDriver/Eye/ScreenInk.swift",
+    "Sources/HammockDriver/Eye/ScreenLedger.swift",
+    "Sources/HammockDriver/Eye/ScreenReading.swift",
+    "Sources/HammockDriver/Eye/ScreenShapes.swift",
+    "Sources/HammockDriver/Look/ScreenLookFeed.swift",
+    "Sources/HammockDriver/Look/ScreenLookSource.swift",
+    "Sources/HammockDriver/Look/ScreenLookTrack.swift",
+    "Sources/HammockDriver/Look/ScreenLooks.swift",
+    "Sources/HammockDriver/Look/ScreenPicture.swift",
+    "Sources/HammockDriver/Permissions/InstalledApplication.swift",
+    "Sources/HammockDriver/Permissions/PermissionGuide.swift",
+    "Sources/HammockDriver/Permissions/PermissionProbe.swift",
+    "Sources/HammockDriver/Read/AXSubtreeReader.swift",
+    "Sources/HammockDriver/Read/ColorWords.swift",
+    "Sources/HammockDriver/Read/ScreenAX.swift",
+    "Sources/HammockDriver/Read/ScreenElements.swift",
+    "Sources/HammockDriver/Read/ScreenLikes.swift",
+    "Sources/HammockDriver/Read/ScreenPage.swift",
+    "Sources/HammockDriver/Read/ScreenText.swift",
+    "Sources/HammockDriver/Read/ScreenTextMatch.swift",
+    "Sources/HammockDriver/Read/ScreenTextReader.swift",
+    "Sources/HammockDriver/Service/EventClock.swift",
+    "Sources/HammockDriver/Service/Main.swift",
+    "Sources/HammockDriver/Service/NativeProtocol.generated.swift",
+    "Sources/HammockDriver/Service/Protocol.swift",
+    "Sources/HammockDriver/Service/RequestAdmission.swift",
+    "Sources/HammockDriver/Service/RequestControl.swift",
+    "Sources/HammockDriver/Service/RequestCoordinator.swift",
+    "Sources/HammockDriver/Service/Runtime.swift",
+    "Sources/HammockDriver/Service/ScreenLane.swift",
+    "Sources/HammockDriver/Service/ScreenServices.swift",
+    "Sources/HammockDriver/Service/ScreenTicket.swift",
+    "Sources/HammockDriver/Service/SharedHelperProxy.swift",
+    "Sources/HammockDriver/Service/SharedHelperRuntime.swift",
+    "Sources/HammockDriver/Service/SharedHelperServer.swift",
+    "Sources/HammockDriver/Stop/AgentInputTag.swift",
+    "Sources/HammockDriver/Stop/LiveHub.swift",
+    "Sources/HammockDriver/Stop/LiveSignals.swift",
+    "Sources/HammockDriver/Stop/OutOfBandStop.swift",
+    "Sources/HammockDriver/Stream/ScreenStream.swift",
+    "Sources/HammockDriver/Stream/ScreenStreamEncoder.swift",
+    "Sources/HammockDriver/Stream/ScreenStreamFormat.swift",
+    "Sources/HammockDriver/Stream/ScreenStreamPacer.swift",
+    "Sources/HammockDriver/Stream/ScreenStreamSources.swift"
+  ],
+  "references": [
+    {
+      "repository": "https://github.com/steipete/Peekaboo",
+      "commit": "d58100100123a2ab63376e86e2b78f9f81aac61e",
+      "use": "Cross-check Swift C function signatures and public CoreGraphics calls; no implementation code copied."
+    },
+    {
+      "repository": "https://github.com/trycua/cua",
+      "files": [
+        "libs/cua-driver/rust/crates/platform-macos/src/capture/live.rs",
+        "libs/cua-driver/rust/crates/platform-macos/src/damage_watch.rs",
+        "libs/cua-driver/rust/crates/cua-driver/src/live/camera.rs"
+      ],
+      "use": "Design reference for the live window subscription: a ScreenCaptureKit stream of the selected window used only as a repaint pulse (long edge at most 320 pixels, at most 30 frames per second, queue depth 3, complete frames only), complete-frame comparison as the change signal, coalescing of change notifications, and the blinking-caret caveat. The Swift implementation in LiveHub.swift and LiveSignals.swift is written independently; no code was copied."
+    },
+    {
+      "project": "MiniSkydive",
+      "commit": "c12346cf39b342052f55b732d3e3d3926ea7d2c7",
+      "license": "Apache-2.0",
+      "files": [
+        "app/Sources/MiniSkydiveKit/Capture/ScreenCaptureEngine.swift",
+        "app/Sources/MiniSkydiveKit/Input/QuartzActionExecutor.swift"
+      ],
+      "use": "Adapted with changes, noted in each file header: the resident whole-display ScreenCaptureKit stream (ScreenLookSource.swift), the gray-cell comparison of successive pictures (ScreenPicture.swift), and the timing of real mouse and keyboard events (ScreenHands.swift). The license text is in shell/LICENSE.miniskydive."
+    }
+  ]
+}

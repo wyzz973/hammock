@@ -1,0 +1,394 @@
+{
+ "name": "hands",
+ "say": [
+  "勾选赵桂英和郭明，点批量通过，先别动。",
+  "好，接着做吧。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 8780,
+ "lastMs": 1340,
+ "events": [
+  [
+   422,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2017,
+   "user_text",
+   {
+    "text": "勾选",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   2813,
+   "user_text",
+   {
+    "text": "勾选赵桂",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   3047,
+   "user_text",
+   {
+    "text": "勾选赵桂英和",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   3575,
+   "user_text",
+   {
+    "text": "勾选赵桂英和郭",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   4107,
+   "user_text",
+   {
+    "text": "勾选赵桂英和郭明",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   4750,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   4768,
+   "user_text",
+   {
+    "text": "勾选赵桂英和郭明，点",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   4863,
+   "user_text",
+   {
+    "text": "勾选赵桂英和郭明，点批量通过，先别动。",
+    "final": true,
+    "turnId": "2"
+   }
+  ],
+  [
+   5109,
+   "user_turn",
+   {
+    "text": "勾选赵桂英和郭明，点批量通过，先别动。",
+    "addressed": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   7794,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   9271,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   9462,
+   "user_text",
+   {
+    "text": "好，接着做吧。",
+    "final": true,
+    "turnId": "3"
+   }
+  ],
+  [
+   9638,
+   "user_turn",
+   {
+    "text": "好，接着做吧。",
+    "addressed": true,
+    "turnId": "3"
+   }
+  ],
+  [
+   11408,
+   "delegate",
+   {
+    "request": "把状态筛选切换到待审批，勾选赵桂英和郭明两条记录，然后点击批量通过。",
+    "mode": "act",
+    "turnId": "3"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   803,
+   {
+    "n": 0,
+    "text": "勾",
+    "final": false,
+    "silenceMs": 3
+   }
+  ],
+  [
+   803,
+   {
+    "n": 0,
+    "text": "勾选",
+    "final": false,
+    "silenceMs": 3
+   }
+  ],
+  [
+   1748,
+   {
+    "n": 0,
+    "text": "勾选赵",
+    "final": false,
+    "silenceMs": 8
+   }
+  ],
+  [
+   1753,
+   {
+    "n": 0,
+    "text": "勾选赵贵",
+    "final": false,
+    "silenceMs": 13
+   }
+  ],
+  [
+   1756,
+   {
+    "n": 0,
+    "text": "勾选赵贵英",
+    "final": false,
+    "silenceMs": 17
+   }
+  ],
+  [
+   1758,
+   {
+    "n": 0,
+    "text": "勾选赵贵英和",
+    "final": false,
+    "silenceMs": 19
+   }
+  ],
+  [
+   2046,
+   {
+    "n": 0,
+    "text": "勾选赵贵英和郭",
+    "final": false,
+    "silenceMs": 202
+   }
+  ],
+  [
+   2048,
+   {
+    "n": 0,
+    "text": "勾选赵贵英和郭明",
+    "final": false,
+    "silenceMs": 205
+   }
+  ],
+  [
+   2054,
+   {
+    "n": 0,
+    "text": "勾选赵桂英和郭明。",
+    "final": false,
+    "silenceMs": 210
+   }
+  ],
+  [
+   2072,
+   {
+    "n": 0,
+    "text": "勾选赵贵英和郭明。",
+    "final": true,
+    "silenceMs": 229
+   }
+  ],
+  [
+   2915,
+   {
+    "n": 1,
+    "text": "点",
+    "final": false,
+    "silenceMs": 18
+   }
+  ],
+  [
+   2920,
+   {
+    "n": 1,
+    "text": "点批",
+    "final": false,
+    "silenceMs": 22
+   }
+  ],
+  [
+   3452,
+   {
+    "n": 1,
+    "text": "点批量",
+    "final": false,
+    "silenceMs": 211
+   }
+  ],
+  [
+   3455,
+   {
+    "n": 1,
+    "text": "点批量通",
+    "final": false,
+    "silenceMs": 213
+   }
+  ],
+  [
+   3460,
+   {
+    "n": 1,
+    "text": "点批量通过",
+    "final": false,
+    "silenceMs": 217
+   }
+  ],
+  [
+   3472,
+   {
+    "n": 1,
+    "text": "点批量通过",
+    "final": true,
+    "silenceMs": 231
+   }
+  ],
+  [
+   4320,
+   {
+    "n": 2,
+    "text": "先",
+    "final": false,
+    "silenceMs": 97
+   }
+  ],
+  [
+   4321,
+   {
+    "n": 2,
+    "text": "先别",
+    "final": false,
+    "silenceMs": 100
+   }
+  ],
+  [
+   4423,
+   {
+    "n": 2,
+    "text": "先别动",
+    "final": false,
+    "silenceMs": 203
+   }
+  ],
+  [
+   4429,
+   {
+    "n": 2,
+    "text": "先别动。",
+    "final": false,
+    "silenceMs": 208
+   }
+  ],
+  [
+   4440,
+   {
+    "n": 2,
+    "text": "先别动。",
+    "final": true,
+    "silenceMs": 220
+   }
+  ],
+  [
+   7913,
+   {
+    "n": 3,
+    "text": "好",
+    "final": false,
+    "silenceMs": 234
+   }
+  ],
+  [
+   7933,
+   {
+    "n": 3,
+    "text": "好",
+    "final": true,
+    "silenceMs": 254
+   }
+  ],
+  [
+   8778,
+   {
+    "n": 4,
+    "text": "接",
+    "final": false,
+    "silenceMs": 16
+   }
+  ],
+  [
+   8779,
+   {
+    "n": 4,
+    "text": "接着",
+    "final": false,
+    "silenceMs": 22
+   }
+  ],
+  [
+   8984,
+   {
+    "n": 4,
+    "text": "接着做",
+    "final": false,
+    "silenceMs": 204
+   }
+  ],
+  [
+   8985,
+   {
+    "n": 4,
+    "text": "接着做吧",
+    "final": false,
+    "silenceMs": 206
+   }
+  ],
+  [
+   9003,
+   {
+    "n": 4,
+    "text": "接着做吧",
+    "final": true,
+    "silenceMs": 222
+   }
+  ]
+ ]
+}

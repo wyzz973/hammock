@@ -1,0 +1,621 @@
+{
+ "name": "seven",
+ "say": [
+  "把状态筛选切到待审批，勾选赵桂英和郭明，点批量通过，再把冯洋的金额改成一百二十八点五，最后点导出。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 10820,
+ "events": [
+  [
+   348,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2528,
+   "user_text",
+   {
+    "text": "把状态",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   3046,
+   "user_text",
+   {
+    "text": "把状态筛选",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   4101,
+   "user_text",
+   {
+    "text": "把状态筛选切到待审批",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   4666,
+   "user_text",
+   {
+    "text": "把状态筛选切到待审批，勾",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   5121,
+   "user_text",
+   {
+    "text": "把状态筛选切到待审批，勾选赵桂",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   6169,
+   "user_text",
+   {
+    "text": "把状态筛选切到待审批，勾选赵桂英和郭",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   6758,
+   "user_text",
+   {
+    "text": "把状态筛选切到待审批，勾选赵桂英和郭明",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   7747,
+   "user_text",
+   {
+    "text": "把状态筛选切到待审批，勾选赵桂英和郭明，点批量通过",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   8265,
+   "user_text",
+   {
+    "text": "把状态筛选切到待审批，勾选赵桂英和郭明，点批量通过，再",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   8768,
+   "user_text",
+   {
+    "text": "把状态筛选切到待审批，勾选赵桂英和郭明，点批量通过，再把冯",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   9316,
+   "user_text",
+   {
+    "text": "把状态筛选切到待审批，勾选赵桂英和郭明，点批量通过，再把冯阳",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   9832,
+   "user_text",
+   {
+    "text": "把状态筛选切到待审批，勾选赵桂英和郭明，点批量通过，再把冯阳的金额",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   10347,
+   "user_text",
+   {
+    "text": "把状态筛选切到待审批，勾选赵桂英和郭明，点批量通过，再把冯阳的金额改成一百",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   10862,
+   "user_text",
+   {
+    "text": "把状态筛选切到待审批，勾选赵桂英和郭明，点批量通过，再把冯阳的金额改成一百二",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   11312,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   11390,
+   "user_text",
+   {
+    "text": "把状态筛选切到待审批，勾选赵桂英和郭明，点批量通过，再把冯阳的金额改成一百二十八点",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   11487,
+   "user_text",
+   {
+    "text": "把状态筛选切到待审批，勾选赵桂英和郭明，点批量通过，再把冯阳的金额改成一百二十八点五，最后点导出。",
+    "final": true,
+    "turnId": "1"
+   }
+  ],
+  [
+   11803,
+   "user_turn",
+   {
+    "text": "把状态筛选切到待审批，勾选赵桂英和郭明，点批量通过，再把冯阳的金额改成一百二十八点五，最后点导出。",
+    "addressed": true,
+    "turnId": "1"
+   }
+  ],
+  [
+   13144,
+   "delegate",
+   {
+    "request": "在当前页面上：把状态筛选切换到“待审批”，勾选赵桂英和郭明两条记录，点击“批量通过”按钮；然后把冯阳的金额修改为128.5；最后点击“导出”按钮。",
+    "mode": "act",
+    "turnId": "1"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   797,
+   {
+    "n": 0,
+    "text": "把",
+    "final": false,
+    "silenceMs": 2
+   }
+  ],
+  [
+   800,
+   {
+    "n": 0,
+    "text": "把状",
+    "final": false,
+    "silenceMs": 5
+   }
+  ],
+  [
+   1744,
+   {
+    "n": 0,
+    "text": "把状态",
+    "final": false,
+    "silenceMs": 8
+   }
+  ],
+  [
+   1746,
+   {
+    "n": 0,
+    "text": "把状态筛",
+    "final": false,
+    "silenceMs": 12
+   }
+  ],
+  [
+   1750,
+   {
+    "n": 0,
+    "text": "把状态筛选",
+    "final": false,
+    "silenceMs": 15
+   }
+  ],
+  [
+   1756,
+   {
+    "n": 0,
+    "text": "把状态筛选切",
+    "final": false,
+    "silenceMs": 21
+   }
+  ],
+  [
+   2564,
+   {
+    "n": 0,
+    "text": "把状态筛选切到",
+    "final": false,
+    "silenceMs": 210
+   }
+  ],
+  [
+   2573,
+   {
+    "n": 0,
+    "text": "把状态筛选切到带",
+    "final": false,
+    "silenceMs": 217
+   }
+  ],
+  [
+   2573,
+   {
+    "n": 0,
+    "text": "把状态筛选切到带审",
+    "final": false,
+    "silenceMs": 219
+   }
+  ],
+  [
+   2576,
+   {
+    "n": 0,
+    "text": "把状态筛选切到带审批",
+    "final": false,
+    "silenceMs": 222
+   }
+  ],
+  [
+   2585,
+   {
+    "n": 0,
+    "text": "把状态筛选切到带审批。",
+    "final": false,
+    "silenceMs": 230
+   }
+  ],
+  [
+   2601,
+   {
+    "n": 0,
+    "text": "把状态筛选切到带审批。",
+    "final": true,
+    "silenceMs": 245
+   }
+  ],
+  [
+   3432,
+   {
+    "n": 1,
+    "text": "勾",
+    "final": false,
+    "silenceMs": 16
+   }
+  ],
+  [
+   3437,
+   {
+    "n": 1,
+    "text": "勾选",
+    "final": false,
+    "silenceMs": 1
+   }
+  ],
+  [
+   4390,
+   {
+    "n": 1,
+    "text": "勾选赵",
+    "final": false,
+    "silenceMs": 7
+   }
+  ],
+  [
+   4395,
+   {
+    "n": 1,
+    "text": "勾选赵贵",
+    "final": false,
+    "silenceMs": 1
+   }
+  ],
+  [
+   4399,
+   {
+    "n": 1,
+    "text": "勾选赵贵英",
+    "final": false,
+    "silenceMs": 5
+   }
+  ],
+  [
+   4401,
+   {
+    "n": 1,
+    "text": "勾选赵贵英和",
+    "final": false,
+    "silenceMs": 8
+   }
+  ],
+  [
+   4680,
+   {
+    "n": 1,
+    "text": "勾选赵贵英和郭",
+    "final": false,
+    "silenceMs": 206
+   }
+  ],
+  [
+   4685,
+   {
+    "n": 1,
+    "text": "勾选赵贵英和郭明",
+    "final": false,
+    "silenceMs": 209
+   }
+  ],
+  [
+   4692,
+   {
+    "n": 1,
+    "text": "勾选赵贵英和郭明。",
+    "final": false,
+    "silenceMs": 218
+   }
+  ],
+  [
+   4708,
+   {
+    "n": 1,
+    "text": "勾选赵贵英和郭明。",
+    "final": true,
+    "silenceMs": 233
+   }
+  ],
+  [
+   5553,
+   {
+    "n": 2,
+    "text": "点",
+    "final": false,
+    "silenceMs": 96
+   }
+  ],
+  [
+   5556,
+   {
+    "n": 2,
+    "text": "点批",
+    "final": false,
+    "silenceMs": 1
+   }
+  ],
+  [
+   6107,
+   {
+    "n": 2,
+    "text": "点批量",
+    "final": false,
+    "silenceMs": 210
+   }
+  ],
+  [
+   6113,
+   {
+    "n": 2,
+    "text": "点批量通",
+    "final": false,
+    "silenceMs": 213
+   }
+  ],
+  [
+   6116,
+   {
+    "n": 2,
+    "text": "点批量通过",
+    "final": false,
+    "silenceMs": 218
+   }
+  ],
+  [
+   6132,
+   {
+    "n": 2,
+    "text": "点批量通过",
+    "final": true,
+    "silenceMs": 235
+   }
+  ],
+  [
+   6994,
+   {
+    "n": 3,
+    "text": "再",
+    "final": false,
+    "silenceMs": 17
+   }
+  ],
+  [
+   6998,
+   {
+    "n": 3,
+    "text": "再把",
+    "final": false,
+    "silenceMs": 4
+   }
+  ],
+  [
+   7943,
+   {
+    "n": 3,
+    "text": "再把冯",
+    "final": false,
+    "silenceMs": 8
+   }
+  ],
+  [
+   7945,
+   {
+    "n": 3,
+    "text": "再把冯阳",
+    "final": false,
+    "silenceMs": 10
+   }
+  ],
+  [
+   7948,
+   {
+    "n": 3,
+    "text": "再把冯阳的",
+    "final": false,
+    "silenceMs": 13
+   }
+  ],
+  [
+   7950,
+   {
+    "n": 3,
+    "text": "再把冯阳的金",
+    "final": false,
+    "silenceMs": 15
+   }
+  ],
+  [
+   7955,
+   {
+    "n": 3,
+    "text": "再把冯阳的金额",
+    "final": false,
+    "silenceMs": 19
+   }
+  ],
+  [
+   8908,
+   {
+    "n": 3,
+    "text": "再把冯阳的金额改",
+    "final": false,
+    "silenceMs": 9
+   }
+  ],
+  [
+   8916,
+   {
+    "n": 3,
+    "text": "再把冯阳的金额改成",
+    "final": false,
+    "silenceMs": 15
+   }
+  ],
+  [
+   8918,
+   {
+    "n": 3,
+    "text": "再把冯阳的金额改成 1",
+    "final": false,
+    "silenceMs": 20
+   }
+  ],
+  [
+   8931,
+   {
+    "n": 3,
+    "text": "再把冯阳的金额改成 12",
+    "final": false,
+    "silenceMs": 4
+   }
+  ],
+  [
+   9571,
+   {
+    "n": 3,
+    "text": "再把冯阳的金额改成 128",
+    "final": false,
+    "silenceMs": 227
+   }
+  ],
+  [
+   9575,
+   {
+    "n": 3,
+    "text": "再把冯阳的金额改成 128.5",
+    "final": false,
+    "silenceMs": 234
+   }
+  ],
+  [
+   9601,
+   {
+    "n": 3,
+    "text": "再把冯阳的金额改成 128.5",
+    "final": true,
+    "silenceMs": 259
+   }
+  ],
+  [
+   10438,
+   {
+    "n": 4,
+    "text": "最",
+    "final": false,
+    "silenceMs": 20
+   }
+  ],
+  [
+   10440,
+   {
+    "n": 4,
+    "text": "最后",
+    "final": false,
+    "silenceMs": 1
+   }
+  ],
+  [
+   11024,
+   {
+    "n": 4,
+    "text": "最后点",
+    "final": false,
+    "silenceMs": 218
+   }
+  ],
+  [
+   11024,
+   {
+    "n": 4,
+    "text": "最后点倒",
+    "final": false,
+    "silenceMs": 226
+   }
+  ],
+  [
+   11024,
+   {
+    "n": 4,
+    "text": "最后点倒出",
+    "final": false,
+    "silenceMs": 226
+   }
+  ],
+  [
+   11040,
+   {
+    "n": 4,
+    "text": "最后点倒出",
+    "final": true,
+    "silenceMs": 242
+   }
+  ]
+ ]
+}

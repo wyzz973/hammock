@@ -1,0 +1,154 @@
+{
+ "name": "count",
+ "say": [
+  "待审批的一共有几个人？"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 1960,
+ "lastMs": 1960,
+ "events": [
+  [
+   401,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2000,
+   "user_text",
+   {
+    "text": "待审批",
+    "final": false,
+    "turnId": "9"
+   }
+  ],
+  [
+   2514,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   2789,
+   "user_text",
+   {
+    "text": "待审批的一共有几个人？",
+    "final": true,
+    "turnId": "9"
+   }
+  ],
+  [
+   3059,
+   "user_turn",
+   {
+    "text": "待审批的一共有几个人？",
+    "addressed": true,
+    "turnId": "9"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   794,
+   {
+    "n": 0,
+    "text": "但",
+    "final": false,
+    "silenceMs": 18
+   }
+  ],
+  [
+   796,
+   {
+    "n": 0,
+    "text": "待审",
+    "final": false,
+    "silenceMs": 21
+   }
+  ],
+  [
+   1745,
+   {
+    "n": 0,
+    "text": "但审批",
+    "final": false,
+    "silenceMs": 9
+   }
+  ],
+  [
+   1747,
+   {
+    "n": 0,
+    "text": "但审批的",
+    "final": false,
+    "silenceMs": 11
+   }
+  ],
+  [
+   1749,
+   {
+    "n": 0,
+    "text": "但审批的一",
+    "final": false,
+    "silenceMs": 13
+   }
+  ],
+  [
+   1754,
+   {
+    "n": 0,
+    "text": "但审批的一共",
+    "final": false,
+    "silenceMs": 17
+   }
+  ],
+  [
+   1757,
+   {
+    "n": 0,
+    "text": "但审批的一共有",
+    "final": false,
+    "silenceMs": 21
+   }
+  ],
+  [
+   1762,
+   {
+    "n": 0,
+    "text": "但审批的一共有几",
+    "final": false,
+    "silenceMs": 3
+   }
+  ],
+  [
+   2174,
+   {
+    "n": 0,
+    "text": "但审批的一共有几个",
+    "final": false,
+    "silenceMs": 212
+   }
+  ],
+  [
+   2176,
+   {
+    "n": 0,
+    "text": "但审批的一共有几个人",
+    "final": false,
+    "silenceMs": 214
+   }
+  ],
+  [
+   2197,
+   {
+    "n": 0,
+    "text": "但审批的一共有几个人",
+    "final": true,
+    "silenceMs": 237
+   }
+  ]
+ ]
+}

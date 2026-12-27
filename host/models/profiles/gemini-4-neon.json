@@ -1,0 +1,28 @@
+{
+  "id": "gemini-4-neon",
+  "label": "Gemini 4 Neon",
+  "vendor": "gemini",
+  "provider": "gemini",
+  "connector": "gemini",
+  "model": "gemini-4-neon",
+  "capabilities": {
+    "vision": true,
+    "thinking": "always",
+    "coordSpace": "norm-1000"
+  },
+  "tuning": {
+    "thinking": "low",
+    "thinkTokens": 2000
+  },
+  "tier": "untested",
+  "_evidence": {
+    "connector": "没有实测：手头没有密钥，照官方文档写的",
+    "capabilities.vision": "文档（aistudio.google.com/docs，2026-12-25 读取）image-understanding：收图",
+    "capabilities.coordSpace": "文档（aistudio.google.com/docs，2026-12-25 读取）computer-use：位置归一到 0 到 1000，先横后竖；image-understanding 里的框是竖的在前，我们不要框",
+    "capabilities.thinking": "文档（aistudio.google.com/docs，2026-12-25 读取）thinking：不收 minimal，最低 low",
+    "tuning.thinking": "最低的一档",
+    "tuning.thinkTokens": "maxOutputTokens 含思考，单独问一个位置平常只给 60",
+    "tier": "没有用真密钥跑过。快慢也没量过，等多久先放宽（profiles.mjs 的 PATIENT）"
+  },
+  "_measured": "没有量过"
+}

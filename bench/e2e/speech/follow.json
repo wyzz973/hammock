@@ -1,0 +1,399 @@
+{
+ "name": "follow",
+ "say": [
+  "把状态筛选切到待审批。",
+  "再把赵桂英勾上。",
+  "不对，是郭明。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 10480,
+ "events": [
+  [
+   350,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2572,
+   "user_text",
+   {
+    "text": "把状态",
+    "final": false,
+    "turnId": "5"
+   }
+  ],
+  [
+   2868,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   2964,
+   "user_text",
+   {
+    "text": "把状态筛选切到待审批。",
+    "final": true,
+    "turnId": "5"
+   }
+  ],
+  [
+   3223,
+   "user_turn",
+   {
+    "text": "把状态筛选切到待审批。",
+    "addressed": true,
+    "turnId": "5"
+   }
+  ],
+  [
+   4027,
+   "delegate",
+   {
+    "request": "在当前页面上把状态筛选切换到“待审批”。",
+    "mode": "act",
+    "turnId": "5"
+   }
+  ],
+  [
+   5308,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   6909,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   6978,
+   "user_text",
+   {
+    "text": "再",
+    "final": false,
+    "turnId": "6"
+   }
+  ],
+  [
+   7068,
+   "user_text",
+   {
+    "text": "再把赵桂英勾上。",
+    "final": true,
+    "turnId": "6"
+   }
+  ],
+  [
+   7323,
+   "user_turn",
+   {
+    "text": "再把赵桂英勾上。",
+    "addressed": true,
+    "turnId": "6"
+   }
+  ],
+  [
+   9379,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   10954,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   11141,
+   "user_text",
+   {
+    "text": "不对，是郭明。",
+    "final": true,
+    "turnId": "7"
+   }
+  ],
+  [
+   11394,
+   "user_turn",
+   {
+    "text": "不对，是郭明。",
+    "addressed": true,
+    "turnId": "7"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   792,
+   {
+    "n": 0,
+    "text": "把",
+    "final": false,
+    "silenceMs": 17
+   }
+  ],
+  [
+   796,
+   {
+    "n": 0,
+    "text": "把状",
+    "final": false,
+    "silenceMs": 0
+   }
+  ],
+  [
+   802,
+   {
+    "n": 0,
+    "text": "把状态",
+    "final": false,
+    "silenceMs": 5
+   }
+  ],
+  [
+   1749,
+   {
+    "n": 0,
+    "text": "把状态筛",
+    "final": false,
+    "silenceMs": 10
+   }
+  ],
+  [
+   1753,
+   {
+    "n": 0,
+    "text": "把状态筛选",
+    "final": false,
+    "silenceMs": 14
+   }
+  ],
+  [
+   1756,
+   {
+    "n": 0,
+    "text": "把状态筛选切",
+    "final": false,
+    "silenceMs": 4
+   }
+  ],
+  [
+   2567,
+   {
+    "n": 0,
+    "text": "把状态筛选切到",
+    "final": false,
+    "silenceMs": 213
+   }
+  ],
+  [
+   2571,
+   {
+    "n": 0,
+    "text": "把状态筛选切道带",
+    "final": false,
+    "silenceMs": 216
+   }
+  ],
+  [
+   2580,
+   {
+    "n": 0,
+    "text": "把状态筛选切道带审",
+    "final": false,
+    "silenceMs": 223
+   }
+  ],
+  [
+   2584,
+   {
+    "n": 0,
+    "text": "把状态筛选切道带审批",
+    "final": false,
+    "silenceMs": 225
+   }
+  ],
+  [
+   2588,
+   {
+    "n": 0,
+    "text": "把状态筛选切道带审批。",
+    "final": false,
+    "silenceMs": 234
+   }
+  ],
+  [
+   2606,
+   {
+    "n": 0,
+    "text": "把状态筛选切到带审批。",
+    "final": true,
+    "silenceMs": 251
+   }
+  ],
+  [
+   5776,
+   {
+    "n": 1,
+    "text": "在",
+    "final": false,
+    "silenceMs": 19
+   }
+  ],
+  [
+   5778,
+   {
+    "n": 1,
+    "text": "在把",
+    "final": false,
+    "silenceMs": 3
+   }
+  ],
+  [
+   5782,
+   {
+    "n": 1,
+    "text": "在把照",
+    "final": false,
+    "silenceMs": 7
+   }
+  ],
+  [
+   6649,
+   {
+    "n": 1,
+    "text": "在把照柜",
+    "final": false,
+    "silenceMs": 212
+   }
+  ],
+  [
+   6653,
+   {
+    "n": 1,
+    "text": "在把照柜阴",
+    "final": false,
+    "silenceMs": 216
+   }
+  ],
+  [
+   6656,
+   {
+    "n": 1,
+    "text": "在把照柜阴钩",
+    "final": false,
+    "silenceMs": 219
+   }
+  ],
+  [
+   6659,
+   {
+    "n": 1,
+    "text": "在把照柜阴钩上",
+    "final": false,
+    "silenceMs": 222
+   }
+  ],
+  [
+   6683,
+   {
+    "n": 1,
+    "text": "在把照柜阴钩上",
+    "final": true,
+    "silenceMs": 244
+   }
+  ],
+  [
+   9658,
+   {
+    "n": 2,
+    "text": "不",
+    "final": false,
+    "silenceMs": 220
+   }
+  ],
+  [
+   9661,
+   {
+    "n": 2,
+    "text": "不对",
+    "final": false,
+    "silenceMs": 224
+   }
+  ],
+  [
+   9665,
+   {
+    "n": 2,
+    "text": "不对。",
+    "final": false,
+    "silenceMs": 228
+   }
+  ],
+  [
+   9679,
+   {
+    "n": 2,
+    "text": "不对。",
+    "final": true,
+    "silenceMs": 241
+   }
+  ],
+  [
+   10537,
+   {
+    "n": 3,
+    "text": "是",
+    "final": false,
+    "silenceMs": 82
+   }
+  ],
+  [
+   10541,
+   {
+    "n": 3,
+    "text": "是郭",
+    "final": false,
+    "silenceMs": 86
+   }
+  ],
+  [
+   10664,
+   {
+    "n": 3,
+    "text": "是郭明",
+    "final": false,
+    "silenceMs": 208
+   }
+  ],
+  [
+   10670,
+   {
+    "n": 3,
+    "text": "是郭明。",
+    "final": false,
+    "silenceMs": 215
+   }
+  ],
+  [
+   10681,
+   {
+    "n": 3,
+    "text": "是郭明。",
+    "final": true,
+    "silenceMs": 226
+   }
+  ]
+ ]
+}

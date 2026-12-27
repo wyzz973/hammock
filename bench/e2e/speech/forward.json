@@ -1,0 +1,576 @@
+{
+ "name": "forward",
+ "say": [
+  "打开王五那封 Q4 评审材料，转发给张三，抄送李四，正文写麻烦看一下第三页，然后发送。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 9560,
+ "events": [
+  [
+   347,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2005,
+   "user_text",
+   {
+    "text": "打开",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   2530,
+   "user_text",
+   {
+    "text": "打开王",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   3040,
+   "user_text",
+   {
+    "text": "打开王五那",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   3559,
+   "user_text",
+   {
+    "text": "打开王五那封",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   4107,
+   "user_text",
+   {
+    "text": "打开王五那封 Q",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   4622,
+   "user_text",
+   {
+    "text": "打开王五那封 Q 四",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   5132,
+   "user_text",
+   {
+    "text": "打开王五那封 Q 四评审材料",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   5711,
+   "user_text",
+   {
+    "text": "打开王五那封 Q 四评审材料，",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   6184,
+   "user_text",
+   {
+    "text": "打开王五那封 Q 四评审材料，转发给张",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   6859,
+   "user_text",
+   {
+    "text": "打开王五那封 Q 四评审材料，转发给张三，",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   7258,
+   "user_text",
+   {
+    "text": "打开王五那封 Q 四评审材料，转发给张三，抄送",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   7807,
+   "user_text",
+   {
+    "text": "打开王五那封 Q 四评审材料，转发给张三，抄送李",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   8322,
+   "user_text",
+   {
+    "text": "打开王五那封 Q 四评审材料，转发给张三，抄送李四。正文",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   8879,
+   "user_text",
+   {
+    "text": "打开王五那封 Q 四评审材料，转发给张三，抄送李四。正文写",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   9332,
+   "user_text",
+   {
+    "text": "打开王五那封 Q 四评审材料，转发给张三，抄送李四。正文写：",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   9860,
+   "user_text",
+   {
+    "text": "打开王五那封 Q 四评审材料，转发给张三，抄送李四。正文写：麻烦看一下",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   10049,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   10296,
+   "user_text",
+   {
+    "text": "打开王五那封 Q 四评审材料，转发给张三，抄送李四。正文写：麻烦看一下第三页，然后发送。",
+    "final": true,
+    "turnId": "1"
+   }
+  ],
+  [
+   10487,
+   "user_turn",
+   {
+    "text": "打开王五那封 Q 四评审材料，转发给张三，抄送李四。正文写：麻烦看一下第三页，然后发送。",
+    "addressed": true,
+    "turnId": "1"
+   }
+  ],
+  [
+   11782,
+   "delegate",
+   {
+    "request": "在邮件里打开王五发来的那封 Q4 评审材料邮件，将其转发给张三，抄送李四，转发正文写“麻烦看一下第三页”，然后发送。",
+    "mode": "act",
+    "turnId": "1"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   803,
+   {
+    "n": 0,
+    "text": "打",
+    "final": false,
+    "silenceMs": 1
+   }
+  ],
+  [
+   810,
+   {
+    "n": 0,
+    "text": "打开",
+    "final": false,
+    "silenceMs": 7
+   }
+  ],
+  [
+   1753,
+   {
+    "n": 0,
+    "text": "打开王",
+    "final": false,
+    "silenceMs": 8
+   }
+  ],
+  [
+   1756,
+   {
+    "n": 0,
+    "text": "打开王五",
+    "final": false,
+    "silenceMs": 11
+   }
+  ],
+  [
+   1760,
+   {
+    "n": 0,
+    "text": "打开王五那",
+    "final": false,
+    "silenceMs": 14
+   }
+  ],
+  [
+   1763,
+   {
+    "n": 0,
+    "text": "打开王五那封",
+    "final": false,
+    "silenceMs": 18
+   }
+  ],
+  [
+   2070,
+   {
+    "n": 0,
+    "text": "打开王五那封 Q",
+    "final": false,
+    "silenceMs": 206
+   }
+  ],
+  [
+   2091,
+   {
+    "n": 0,
+    "text": "打开王五那封 Q",
+    "final": true,
+    "silenceMs": 227
+   }
+  ],
+  [
+   2856,
+   {
+    "n": 1,
+    "text": "四",
+    "final": false,
+    "silenceMs": 17
+   }
+  ],
+  [
+   2859,
+   {
+    "n": 1,
+    "text": "四评",
+    "final": false,
+    "silenceMs": 20
+   }
+  ],
+  [
+   3356,
+   {
+    "n": 1,
+    "text": "四评审",
+    "final": false,
+    "silenceMs": 212
+   }
+  ],
+  [
+   3356,
+   {
+    "n": 1,
+    "text": "四评审材",
+    "final": false,
+    "silenceMs": 214
+   }
+  ],
+  [
+   3359,
+   {
+    "n": 1,
+    "text": "四评审材料",
+    "final": false,
+    "silenceMs": 217
+   }
+  ],
+  [
+   3376,
+   {
+    "n": 1,
+    "text": "四评审材料",
+    "final": true,
+    "silenceMs": 234
+   }
+  ],
+  [
+   4240,
+   {
+    "n": 2,
+    "text": "转",
+    "final": false,
+    "silenceMs": 16
+   }
+  ],
+  [
+   4240,
+   {
+    "n": 2,
+    "text": "转发",
+    "final": false,
+    "silenceMs": 19
+   }
+  ],
+  [
+   4244,
+   {
+    "n": 2,
+    "text": "转发给",
+    "final": false,
+    "silenceMs": 2
+   }
+  ],
+  [
+   4833,
+   {
+    "n": 2,
+    "text": "转发给张",
+    "final": false,
+    "silenceMs": 213
+   }
+  ],
+  [
+   4837,
+   {
+    "n": 2,
+    "text": "转发给张三",
+    "final": false,
+    "silenceMs": 216
+   }
+  ],
+  [
+   4853,
+   {
+    "n": 2,
+    "text": "转发给张三",
+    "final": true,
+    "silenceMs": 232
+   }
+  ],
+  [
+   5703,
+   {
+    "n": 3,
+    "text": "超",
+    "final": false,
+    "silenceMs": 1
+   }
+  ],
+  [
+   5709,
+   {
+    "n": 3,
+    "text": "超送",
+    "final": false,
+    "silenceMs": 6
+   }
+  ],
+  [
+   6031,
+   {
+    "n": 3,
+    "text": "超送李",
+    "final": false,
+    "silenceMs": 209
+   }
+  ],
+  [
+   6032,
+   {
+    "n": 3,
+    "text": "超送李四",
+    "final": false,
+    "silenceMs": 210
+   }
+  ],
+  [
+   6049,
+   {
+    "n": 3,
+    "text": "超送李四",
+    "final": true,
+    "silenceMs": 227
+   }
+  ],
+  [
+   6903,
+   {
+    "n": 4,
+    "text": "郑",
+    "final": false,
+    "silenceMs": 0
+   }
+  ],
+  [
+   6915,
+   {
+    "n": 4,
+    "text": "郑文",
+    "final": false,
+    "silenceMs": 5
+   }
+  ],
+  [
+   7855,
+   {
+    "n": 4,
+    "text": "郑文写",
+    "final": false,
+    "silenceMs": 9
+   }
+  ],
+  [
+   7856,
+   {
+    "n": 4,
+    "text": "郑文写麻",
+    "final": false,
+    "silenceMs": 12
+   }
+  ],
+  [
+   7865,
+   {
+    "n": 4,
+    "text": "郑文写麻烦",
+    "final": false,
+    "silenceMs": 17
+   }
+  ],
+  [
+   7865,
+   {
+    "n": 4,
+    "text": "郑文写麻烦看",
+    "final": false,
+    "silenceMs": 18
+   }
+  ],
+  [
+   7866,
+   {
+    "n": 4,
+    "text": "郑文写麻烦看一",
+    "final": false,
+    "silenceMs": 2
+   }
+  ],
+  [
+   7871,
+   {
+    "n": 4,
+    "text": "郑文写麻烦看一下",
+    "final": false,
+    "silenceMs": 5
+   }
+  ],
+  [
+   8578,
+   {
+    "n": 4,
+    "text": "郑文写麻烦看一下第",
+    "final": false,
+    "silenceMs": 215
+   }
+  ],
+  [
+   8578,
+   {
+    "n": 4,
+    "text": "郑文写麻烦看一下第三",
+    "final": false,
+    "silenceMs": 215
+   }
+  ],
+  [
+   8581,
+   {
+    "n": 4,
+    "text": "郑文写麻烦看一下第三页",
+    "final": false,
+    "silenceMs": 219
+   }
+  ],
+  [
+   8596,
+   {
+    "n": 4,
+    "text": "郑文写麻烦看一下第三页",
+    "final": true,
+    "silenceMs": 236
+   }
+  ],
+  [
+   9431,
+   {
+    "n": 5,
+    "text": "然",
+    "final": false,
+    "silenceMs": 19
+   }
+  ],
+  [
+   9431,
+   {
+    "n": 5,
+    "text": "然后",
+    "final": false,
+    "silenceMs": 19
+   }
+  ],
+  [
+   9749,
+   {
+    "n": 5,
+    "text": "然后发",
+    "final": false,
+    "silenceMs": 208
+   }
+  ],
+  [
+   9751,
+   {
+    "n": 5,
+    "text": "然后发送",
+    "final": false,
+    "silenceMs": 211
+   }
+  ],
+  [
+   9769,
+   {
+    "n": 5,
+    "text": "然后发送",
+    "final": true,
+    "silenceMs": 229
+   }
+  ]
+ ]
+}

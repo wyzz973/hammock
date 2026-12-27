@@ -1,0 +1,28 @@
+{
+  "id": "grok-4.7",
+  "label": "Grok 4.7",
+  "vendor": "xai",
+  "provider": "proxy-xai",
+  "connector": "openai-chat",
+  "model": "grok-4.7",
+  "capabilities": {
+    "vision": true,
+    "thinking": "always",
+    "coordSpace": "view-px"
+  },
+  "tuning": {
+    "thinking": "low"
+  },
+  "alternatives": [{ "provider": "xai", "tier": "untested", "tuning": { "thinkTokens": 2000 } }],
+  "tier": "runs",
+  "_evidence": {
+    "connector": "实测：chat 的隐藏前缀约 1250 token，responses 约 3350 token，chat 更快",
+    "capabilities.vision": "实测：5/5 次 click #5",
+    "capabilities.thinking": "实测：reasoning_effort=none 返回 400；最低 low（文档：grok-4.7 支持 low/medium/high/xhigh，默认 high）",
+    "capabilities.coordSpace": "实测：不说单位时答 159,268（截图像素尺度，落在按钮内但偏左）；没有元素列表时给 [250,280]，落在按钮内",
+    "tuning.thinking": "low：首 token 1.30s / 首个动作 1.40s；默认档（high）首 token 2.09s / 首个动作 3.43s",
+    "alternatives": "官方直连没有实测。文档（docs.grok.com，2026-12-26 读取）：型号就叫这个名字；chat 接口标成了旧的，还能用，实测过的是它，照旧。输出上限含不含思考，chat 接口的文档没写：含的话，单独问一个位置平常只给的 60 不够它写，先另外留着",
+    "tier": "能跑通，未调优"
+  },
+  "_measured": "2026-12-21，观察包是离屏渲染的样例应用窗口（真实桌面锁屏，未能真实采集）"
+}

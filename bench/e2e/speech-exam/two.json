@@ -1,0 +1,406 @@
+{
+ "name": "two",
+ "say": [
+  "把林强的金额改成两千五，吴敏的改成一千三，都改完再导出。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 5980,
+ "lastMs": 5980,
+ "events": [
+  [
+   508,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2049,
+   "user_text",
+   {
+    "text": "把林",
+    "final": false,
+    "turnId": "5"
+   }
+  ],
+  [
+   2578,
+   "user_text",
+   {
+    "text": "把林强",
+    "final": false,
+    "turnId": "5"
+   }
+  ],
+  [
+   3075,
+   "user_text",
+   {
+    "text": "把林强的",
+    "final": false,
+    "turnId": "5"
+   }
+  ],
+  [
+   4134,
+   "user_text",
+   {
+    "text": "把林强的金额改成两千五，",
+    "final": false,
+    "turnId": "5"
+   }
+  ],
+  [
+   4639,
+   "user_text",
+   {
+    "text": "把林强的金额改成两千五，吴",
+    "final": false,
+    "turnId": "5"
+   }
+  ],
+  [
+   5188,
+   "user_text",
+   {
+    "text": "把林强的金额改成两千五，吴敏",
+    "final": false,
+    "turnId": "5"
+   }
+  ],
+  [
+   5715,
+   "user_text",
+   {
+    "text": "把林强的金额改成两千五，吴敏的改成",
+    "final": false,
+    "turnId": "5"
+   }
+  ],
+  [
+   6210,
+   "user_text",
+   {
+    "text": "把林强的金额改成两千五，吴敏的改成一千三，",
+    "final": false,
+    "turnId": "5"
+   }
+  ],
+  [
+   6471,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   6647,
+   "user_text",
+   {
+    "text": "把林强的金额改成两千五，吴敏的改成一千三，都改完再导出。",
+    "final": true,
+    "turnId": "5"
+   }
+  ],
+  [
+   6912,
+   "user_turn",
+   {
+    "text": "把林强的金额改成两千五，吴敏的改成一千三，都改完再导出。",
+    "addressed": true,
+    "turnId": "5"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   798,
+   {
+    "n": 0,
+    "text": "马",
+    "final": false,
+    "silenceMs": 2
+   }
+  ],
+  [
+   799,
+   {
+    "n": 0,
+    "text": "马林",
+    "final": false,
+    "silenceMs": 4
+   }
+  ],
+  [
+   1746,
+   {
+    "n": 0,
+    "text": "马林强",
+    "final": false,
+    "silenceMs": 9
+   }
+  ],
+  [
+   1747,
+   {
+    "n": 0,
+    "text": "马林强的",
+    "final": false,
+    "silenceMs": 10
+   }
+  ],
+  [
+   1750,
+   {
+    "n": 0,
+    "text": "马林强的金",
+    "final": false,
+    "silenceMs": 13
+   }
+  ],
+  [
+   1753,
+   {
+    "n": 0,
+    "text": "马林强的金额",
+    "final": false,
+    "silenceMs": 16
+   }
+  ],
+  [
+   1758,
+   {
+    "n": 0,
+    "text": "马林强的金额改",
+    "final": false,
+    "silenceMs": 1
+   }
+  ],
+  [
+   2624,
+   {
+    "n": 0,
+    "text": "马林强的金额改成",
+    "final": false,
+    "silenceMs": 208
+   }
+  ],
+  [
+   2627,
+   {
+    "n": 0,
+    "text": "马林强的金额改成 2",
+    "final": false,
+    "silenceMs": 211
+   }
+  ],
+  [
+   2631,
+   {
+    "n": 0,
+    "text": "马林强的金额改成 25",
+    "final": false,
+    "silenceMs": 216
+   }
+  ],
+  [
+   2632,
+   {
+    "n": 0,
+    "text": "马林强的金额改成 250",
+    "final": false,
+    "silenceMs": 217
+   }
+  ],
+  [
+   2636,
+   {
+    "n": 0,
+    "text": "马林强的金额改成 2500",
+    "final": false,
+    "silenceMs": 220
+   }
+  ],
+  [
+   2639,
+   {
+    "n": 0,
+    "text": "马林强的金额改成 2500。",
+    "final": false,
+    "silenceMs": 223
+   }
+  ],
+  [
+   2655,
+   {
+    "n": 0,
+    "text": "马林强的金额改成 2500。",
+    "final": true,
+    "silenceMs": 239
+   }
+  ],
+  [
+   3493,
+   {
+    "n": 1,
+    "text": "吴",
+    "final": false,
+    "silenceMs": 16
+   }
+  ],
+  [
+   3496,
+   {
+    "n": 1,
+    "text": "吴敏",
+    "final": false,
+    "silenceMs": 19
+   }
+  ],
+  [
+   3500,
+   {
+    "n": 1,
+    "text": "吴敏的",
+    "final": false,
+    "silenceMs": 1
+   }
+  ],
+  [
+   4443,
+   {
+    "n": 1,
+    "text": "吴敏的改",
+    "final": false,
+    "silenceMs": 86
+   }
+  ],
+  [
+   4446,
+   {
+    "n": 1,
+    "text": "吴敏的改成",
+    "final": false,
+    "silenceMs": 90
+   }
+  ],
+  [
+   4453,
+   {
+    "n": 1,
+    "text": "吴敏的改成 1",
+    "final": false,
+    "silenceMs": 94
+   }
+  ],
+  [
+   4456,
+   {
+    "n": 1,
+    "text": "吴敏的改成 13",
+    "final": false,
+    "silenceMs": 99
+   }
+  ],
+  [
+   4457,
+   {
+    "n": 1,
+    "text": "吴敏的改成 130",
+    "final": false,
+    "silenceMs": 101
+   }
+  ],
+  [
+   4579,
+   {
+    "n": 1,
+    "text": "吴敏的改成 1300",
+    "final": false,
+    "silenceMs": 220
+   }
+  ],
+  [
+   4579,
+   {
+    "n": 1,
+    "text": "吴敏的改成 1300。",
+    "final": false,
+    "silenceMs": 220
+   }
+  ],
+  [
+   4594,
+   {
+    "n": 1,
+    "text": "吴敏的改成 1300。",
+    "final": true,
+    "silenceMs": 237
+   }
+  ],
+  [
+   5459,
+   {
+    "n": 2,
+    "text": "都",
+    "final": false,
+    "silenceMs": 19
+   }
+  ],
+  [
+   5459,
+   {
+    "n": 2,
+    "text": "都改",
+    "final": false,
+    "silenceMs": 20
+   }
+  ],
+  [
+   6167,
+   {
+    "n": 2,
+    "text": "都改完",
+    "final": false,
+    "silenceMs": 208
+   }
+  ],
+  [
+   6169,
+   {
+    "n": 2,
+    "text": "都改完再",
+    "final": false,
+    "silenceMs": 210
+   }
+  ],
+  [
+   6174,
+   {
+    "n": 2,
+    "text": "都改完再导",
+    "final": false,
+    "silenceMs": 214
+   }
+  ],
+  [
+   6178,
+   {
+    "n": 2,
+    "text": "都改完再导出",
+    "final": false,
+    "silenceMs": 219
+   }
+  ],
+  [
+   6197,
+   {
+    "n": 2,
+    "text": "都改完再导出",
+    "final": true,
+    "silenceMs": 237
+   }
+  ]
+ ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "deepseek-flash",
+  "label": "DeepSeek Flash",
+  "vendor": "deepseek",
+  "provider": "deepseek",
+  "connector": "openai-chat",
+  "model": "deepseek-flash",
+  "capabilities": {
+    "vision": true,
+    "thinking": "switchable",
+    "coordSpace": "view-px"
+  },
+  "tuning": {
+    "thinking": "off",
+    "flowBody": { "temperature": 0 },
+    "flowThinking": "low",
+    "flowHedgeMs": 1200,
+    "eye": { "near": 48, "snap": 14 }
+  },
+  "tier": "runs",
+  "_evidence": {
+    "connector": "实测：DeepSeek 直连 /chat/completions",
+    "capabilities.vision": "实测：5/5 次 click #5（DeepSeek 文档：deepseek-flash 是唯一支持图片的型号）",
+    "capabilities.thinking": "实测：thinking:{type:'disabled'} 被接受，reasoning_tokens 为空",
+    "capabilities.coordSpace": "实测：没有元素列表时给出 [260,294]（精确的截图像素中心）；DSH 格式里训练过截图像素和 0–999 千分比两种，这里统一用截图像素",
+    "tuning.thinking": "off：首 token 0.32s / 首个动作 0.40s；默认开启思考时 1.04s / 1.12s",
+    "tuning.flowBody": "temperature 0：写指令不需要花样，要的是同样的话写法一样。和提示词的几处改动是一起做的，没有单独对比过",
+    "tuning.flowThinking": "实测 2026-12-23（十一种要比较、排除、计算的话各 4 次）：off 35/44，low 44/44；第一个动作中位数 0.52s → 1.5s。要想一想的那几轮用它",
+    "tuning.flowHedgeMs": "实测 2026-12-23：开口中位数约 0.25s，99% 在 0.5s 以内，1900 轮里除了停满 4 秒的 3 次，最慢 0.82s。1.2s 还没开口就再发一份（connectors/hedge.mjs）；故意调到 0.22s 跑 380 轮，300/300 对",
+    "tuning.eye": "实测 2026-12-25（bench/pointing/，24 块随机桌面、288 样东西，图宽 1600）：写的位置，字八成在框里、一成偏出去 12 点以上、半成 86 点以上；图形九成偏出去不到 8 点，14 点以内只有一个图形时 98% 就是它，可是二十个里有一个会把图标认错",
+    "tier": "能跑通"
+  },
+  "_measured": "2026-12-21，观察包是离屏渲染的样例应用窗口（真实桌面锁屏，未能真实采集）"
+}

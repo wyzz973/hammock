@@ -1,0 +1,14 @@
+{
+  "name": "Hammock",
+  "version": "0.1.1",
+  "build": 2,
+  "bundleIds": {
+    "app": "io.github.wyzz973.hammock",
+    "driver": "io.github.wyzz973.hammock.driver",
+    "shell": "io.github.wyzz973.hammock.shell",
+    "audio": "io.github.wyzz973.hammock.audio",
+    "node": "io.github.wyzz973.hammock.node"
+  },
+  "minimumSystem": "26.0",
+  "repository": ""
+}

@@ -1,0 +1,334 @@
+{
+ "name": "tell",
+ "say": [
+  "跟李雷说权限已经开好了，让他试一下，直接发出去。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 5060,
+ "lastMs": 5060,
+ "events": [
+  [
+   390,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2192,
+   "user_text",
+   {
+    "text": "跟李",
+    "final": false,
+    "turnId": "11"
+   }
+  ],
+  [
+   2716,
+   "user_text",
+   {
+    "text": "跟李雷说",
+    "final": false,
+    "turnId": "11"
+   }
+  ],
+  [
+   3231,
+   "user_text",
+   {
+    "text": "跟李雷说，",
+    "final": false,
+    "turnId": "11"
+   }
+  ],
+  [
+   3730,
+   "user_text",
+   {
+    "text": "跟李雷说，权限已经",
+    "final": false,
+    "turnId": "11"
+   }
+  ],
+  [
+   4269,
+   "user_text",
+   {
+    "text": "跟李雷说，权限已经开",
+    "final": false,
+    "turnId": "11"
+   }
+  ],
+  [
+   4777,
+   "user_text",
+   {
+    "text": "跟李雷说，权限已经开好了",
+    "final": false,
+    "turnId": "11"
+   }
+  ],
+  [
+   5348,
+   "user_text",
+   {
+    "text": "跟李雷说，权限已经开好了，让他",
+    "final": false,
+    "turnId": "11"
+   }
+  ],
+  [
+   5541,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   5926,
+   "user_text",
+   {
+    "text": "跟李雷说，权限已经开好了，让他试一下，直接发出去。",
+    "final": true,
+    "turnId": "11"
+   }
+  ],
+  [
+   6202,
+   "user_turn",
+   {
+    "text": "跟李雷说，权限已经开好了，让他试一下，直接发出去。",
+    "addressed": true,
+    "turnId": "11"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   798,
+   {
+    "n": 0,
+    "text": "跟",
+    "final": false,
+    "silenceMs": 16
+   }
+  ],
+  [
+   800,
+   {
+    "n": 0,
+    "text": "跟李",
+    "final": false,
+    "silenceMs": 1
+   }
+  ],
+  [
+   804,
+   {
+    "n": 0,
+    "text": "跟李雷",
+    "final": false,
+    "silenceMs": 4
+   }
+  ],
+  [
+   1751,
+   {
+    "n": 0,
+    "text": "跟李雷说",
+    "final": false,
+    "silenceMs": 31
+   }
+  ],
+  [
+   1756,
+   {
+    "n": 0,
+    "text": "跟李雷说权",
+    "final": false,
+    "silenceMs": 36
+   }
+  ],
+  [
+   1759,
+   {
+    "n": 0,
+    "text": "跟李雷说权限",
+    "final": false,
+    "silenceMs": 39
+   }
+  ],
+  [
+   2630,
+   {
+    "n": 0,
+    "text": "跟李雷说权限已",
+    "final": false,
+    "silenceMs": 210
+   }
+  ],
+  [
+   2633,
+   {
+    "n": 0,
+    "text": "跟李雷说权限已经",
+    "final": false,
+    "silenceMs": 212
+   }
+  ],
+  [
+   2635,
+   {
+    "n": 0,
+    "text": "跟李雷说权限已经开",
+    "final": false,
+    "silenceMs": 215
+   }
+  ],
+  [
+   2638,
+   {
+    "n": 0,
+    "text": "跟李雷说权限已经开好",
+    "final": false,
+    "silenceMs": 218
+   }
+  ],
+  [
+   2641,
+   {
+    "n": 0,
+    "text": "跟李雷说权限已经开好了",
+    "final": false,
+    "silenceMs": 221
+   }
+  ],
+  [
+   2646,
+   {
+    "n": 0,
+    "text": "跟李雷说权限已经开好了。",
+    "final": false,
+    "silenceMs": 226
+   }
+  ],
+  [
+   2667,
+   {
+    "n": 0,
+    "text": "跟李雷说权限已经开好了。",
+    "final": true,
+    "silenceMs": 246
+   }
+  ],
+  [
+   3508,
+   {
+    "n": 1,
+    "text": "让",
+    "final": false,
+    "silenceMs": 7
+   }
+  ],
+  [
+   3513,
+   {
+    "n": 1,
+    "text": "让他",
+    "final": false,
+    "silenceMs": 12
+   }
+  ],
+  [
+   3956,
+   {
+    "n": 1,
+    "text": "让他试",
+    "final": false,
+    "silenceMs": 213
+   }
+  ],
+  [
+   3959,
+   {
+    "n": 1,
+    "text": "让他试一",
+    "final": false,
+    "silenceMs": 216
+   }
+  ],
+  [
+   3962,
+   {
+    "n": 1,
+    "text": "让他试一下",
+    "final": false,
+    "silenceMs": 219
+   }
+  ],
+  [
+   3978,
+   {
+    "n": 1,
+    "text": "让他试一下",
+    "final": true,
+    "silenceMs": 234
+   }
+  ],
+  [
+   4820,
+   {
+    "n": 2,
+    "text": "直",
+    "final": false,
+    "silenceMs": 0
+   }
+  ],
+  [
+   4823,
+   {
+    "n": 2,
+    "text": "直接",
+    "final": false,
+    "silenceMs": 4
+   }
+  ],
+  [
+   5273,
+   {
+    "n": 2,
+    "text": "直接发",
+    "final": false,
+    "silenceMs": 207
+   }
+  ],
+  [
+   5275,
+   {
+    "n": 2,
+    "text": "直接发出",
+    "final": false,
+    "silenceMs": 210
+   }
+  ],
+  [
+   5279,
+   {
+    "n": 2,
+    "text": "直接发出去",
+    "final": false,
+    "silenceMs": 213
+   }
+  ],
+  [
+   5298,
+   {
+    "n": 2,
+    "text": "直接发出去",
+    "final": true,
+    "silenceMs": 232
+   }
+  ]
+ ]
+}

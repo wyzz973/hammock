@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 822" width="1120" height="822" role="img" aria-labelledby="title desc" font-family='-apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif'>
+  <title id="title">一句话怎么变成鼠标动一下</title>
+  <desc id="desc">音频进程识别语音，语音前台拼成一句，会话看一眼屏幕、问一次模型、定落点、过闸门、让驱动执行，画面停了再看一眼。</desc>
+  <style>.bg{fill:#FFFFFF}.edge{fill:none;stroke:#D0D7DE}.mark{fill:#0F6E56}.h{fill:#1F2328;font-size:18px;font-weight:600}.sub{fill:#57606A;font-size:13px}.t{fill:#1F2328}.s{fill:#57606A}.grid{stroke:#E6E9ED}.shade{fill:#F6F8FA}.axis{stroke:#8C959F}.dot{fill:#1F2328}.group{fill:#FBFCFD;stroke:#8C959F}.ln{fill:none;stroke:#6E7781}.lg{fill:none;stroke:#0F6E56}.ah{fill:#6E7781}.ag{fill:#0F6E56}.gray{fill:#F6F8FA;stroke:#8C959F}.grayT{fill:#1F2328}.grayS{fill:#57606A}.grayF{fill:#8C959F;stroke:#8C959F}.green{fill:#E1F5EE;stroke:#0F6E56}.greenT{fill:#085041}.greenS{fill:#0F6E56}.greenF{fill:#0F6E56;stroke:#0F6E56}.purple{fill:#EEEDFE;stroke:#534AB7}.purpleT{fill:#3C3489}.purpleS{fill:#534AB7}.purpleF{fill:#534AB7;stroke:#534AB7}.amber{fill:#FAEEDA;stroke:#854F0B}.amberT{fill:#633806}.amberS{fill:#854F0B}.amberF{fill:#854F0B;stroke:#854F0B}.red{fill:#FCEBEB;stroke:#A32D2D}.redT{fill:#791F1F}.redS{fill:#A32D2D}.redF{fill:#A32D2D;stroke:#A32D2D}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}@media (prefers-color-scheme:dark){.bg{fill:#0D1117}.edge{fill:none;stroke:#30363D}.mark{fill:#3FB68B}.h{fill:#E6EDF3;font-size:18px;font-weight:600}.sub{fill:#9DA7B1;font-size:13px}.t{fill:#E6EDF3}.s{fill:#9DA7B1}.grid{stroke:#21262D}.shade{fill:#161B22}.axis{stroke:#6E7681}.dot{fill:#E6EDF3}.group{fill:#10151C;stroke:#6E7681}.ln{fill:none;stroke:#8B949E}.lg{fill:none;stroke:#3FB68B}.ah{fill:#8B949E}.ag{fill:#3FB68B}.gray{fill:#161B22;stroke:#6E7681}.grayT{fill:#E6EDF3}.grayS{fill:#9DA7B1}.grayF{fill:#6E7681;stroke:#6E7681}.green{fill:#0C2B23;stroke:#3FB68B}.greenT{fill:#B6EBD9}.greenS{fill:#6FCFAE}.greenF{fill:#3FB68B;stroke:#3FB68B}.purple{fill:#211E44;stroke:#8F88E8}.purpleT{fill:#D6D3FA}.purpleS{fill:#AFA9EC}.purpleF{fill:#8F88E8;stroke:#8F88E8}.amber{fill:#33260C;stroke:#D29922}.amberT{fill:#F8DDA4}.amberS{fill:#E3B341}.amberF{fill:#D29922;stroke:#D29922}.red{fill:#341A1B;stroke:#E5534B}.redT{fill:#FAC9C6}.redS{fill:#F0958F}.redF{fill:#E5534B;stroke:#E5534B}}</style>
+  <defs><marker id="hn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 .6 7.4 4 0 7.4Z" class="ah"/></marker><marker id="hg" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 .6 7.4 4 0 7.4Z" class="ag"/></marker></defs>
+  <rect width="1120" height="822" rx="14" class="bg"/>
+  <rect x=".5" y=".5" width="1119" height="821" rx="13.5" class="edge"/>
+  <rect x="40" y="28" width="4" height="22" rx="2" class="mark"/>
+  <text x="54" y="45" class="h">一句话怎么变成鼠标动一下</text>
+  <text x="54" y="68" class="sub">中间一列都在主机里。③ 到 ⑦ 一圈一圈地转，直到做完</text>
+  <rect id="b1" x="380" y="98" width="360" height="74" rx="8" class="purple"/>
+  <text x="560" y="120.6" class="purpleT" font-size="15" font-weight="600" text-anchor="middle" data-box="b1">① 听成话</text>
+  <text x="560" y="139.6" class="purpleS" font-size="12.5" text-anchor="middle" data-box="b1">每个停顿交一段，从句首给全</text>
+  <text x="560" y="158.6" class="purpleS m" font-size="11.5" text-anchor="middle" data-box="b1">host/voice/front.mjs</text>
+  <rect id="b2" x="380" y="200" width="360" height="74" rx="8" class="purple"/>
+  <text x="560" y="222.6" class="purpleT" font-size="15" font-weight="600" text-anchor="middle" data-box="b2">② 归到哪件事</text>
+  <text x="560" y="241.6" class="purpleS" font-size="12.5" text-anchor="middle" data-box="b2">叫停、接着上一句，还是一件新的事</text>
+  <text x="560" y="260.6" class="purpleS m" font-size="11.5" text-anchor="middle" data-box="b2">host/screen/session.mjs</text>
+  <rect id="b3" x="380" y="302" width="360" height="74" rx="8" class="purple"/>
+  <text x="560" y="324.6" class="purpleT" font-size="15" font-weight="600" text-anchor="middle" data-box="b3">③ 看一眼</text>
+  <text x="560" y="343.6" class="purpleS" font-size="12.5" text-anchor="middle" data-box="b3">画面和控件要对得上，对不上再等等</text>
+  <text x="560" y="362.6" class="purpleS m" font-size="11.5" text-anchor="middle" data-box="b3">host/screen/eyes.mjs</text>
+  <rect id="b4" x="380" y="404" width="360" height="74" rx="8" class="purple"/>
+  <text x="560" y="426.6" class="purpleT" font-size="15" font-weight="600" text-anchor="middle" data-box="b4">④ 问一次模型</text>
+  <text x="560" y="445.6" class="purpleS" font-size="12.5" text-anchor="middle" data-box="b4">本机认得出的几句不用问</text>
+  <text x="560" y="464.6" class="purpleS m" font-size="11.5" text-anchor="middle" data-box="b4">host/models/screen.mjs</text>
+  <rect id="b5" x="380" y="506" width="360" height="74" rx="8" class="purple"/>
+  <text x="560" y="528.6" class="purpleT" font-size="15" font-weight="600" text-anchor="middle" data-box="b5">⑤ 定落点</text>
+  <text x="560" y="547.6" class="purpleS" font-size="12.5" text-anchor="middle" data-box="b5">点什么听模型的，点在哪归本机</text>
+  <text x="560" y="566.6" class="purpleS m" font-size="11.5" text-anchor="middle" data-box="b5">host/screen/hands.mjs、match.mjs</text>
+  <rect id="b6" x="380" y="608" width="360" height="74" rx="8" class="purple"/>
+  <text x="560" y="630.6" class="purpleT" font-size="15" font-weight="600" text-anchor="middle" data-box="b6">⑥ 过闸门</text>
+  <text x="560" y="649.6" class="purpleS" font-size="12.5" text-anchor="middle" data-box="b6">收不回来的，等你点头</text>
+  <text x="560" y="668.6" class="purpleS m" font-size="11.5" text-anchor="middle" data-box="b6">host/screen/risk.mjs、host/actions/gate.mjs</text>
+  <rect id="b7" x="380" y="710" width="360" height="74" rx="8" class="purple"/>
+  <text x="560" y="732.6" class="purpleT" font-size="15" font-weight="600" text-anchor="middle" data-box="b7">⑦ 执行</text>
+  <text x="560" y="751.6" class="purpleS" font-size="12.5" text-anchor="middle" data-box="b7">一条一条做，不等整段写完</text>
+  <text x="560" y="770.6" class="purpleS m" font-size="11.5" text-anchor="middle" data-box="b7">host/native/native-helper.mjs</text>
+  <path d="M560 175L560 197" class="ln" stroke-width="1.5" marker-end="url(#hn)"/>
+  <path d="M560 277L560 299" class="ln" stroke-width="1.5" marker-end="url(#hn)"/>
+  <path d="M560 379L560 401" class="ln" stroke-width="1.5" marker-end="url(#hn)"/>
+  <path d="M560 481L560 503" class="ln" stroke-width="1.5" marker-end="url(#hn)"/>
+  <path d="M560 583L560 605" class="ln" stroke-width="1.5" marker-end="url(#hn)"/>
+  <path d="M560 685L560 707" class="ln" stroke-width="1.5" marker-end="url(#hn)"/>
+  <rect id="b8" x="52" y="98" width="220" height="74" rx="8" class="green"/>
+  <text x="162" y="120.6" class="greenT" font-size="15" font-weight="600" text-anchor="middle" data-box="b8">音频进程</text>
+  <text x="162" y="139.6" class="greenS" font-size="12.5" text-anchor="middle" data-box="b8">收音，本机识别</text>
+  <text x="162" y="158.6" class="greenS" font-size="12.5" text-anchor="middle" data-box="b8">停 0.2 秒算一段</text>
+  <path d="M276 135L376 135" class="ln" stroke-width="1.5" marker-end="url(#hn)"/>
+  <rect id="b9" x="868" y="98" width="200" height="74" rx="8" class="amber" stroke-dasharray="5 4"/>
+  <text x="968" y="120.6" class="amberT" font-size="15" font-weight="600" text-anchor="middle" data-box="b9">语音识别服务商</text>
+  <text x="968" y="139.6" class="amberS" font-size="12.5" text-anchor="middle" data-box="b9">把字写对</text>
+  <text x="968" y="158.6" class="amberS" font-size="12.5" text-anchor="middle" data-box="b9">不连也行，用本机的</text>
+  <path d="M744 135L864 135" class="ln" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#hn)" marker-start="url(#hn)"/>
+  <rect id="b10" x="868" y="302" width="200" height="74" rx="8" class="green"/>
+  <text x="968" y="324.6" class="greenT" font-size="15" font-weight="600" text-anchor="middle" data-box="b10">驱动</text>
+  <text x="968" y="343.6" class="greenS" font-size="12.5" text-anchor="middle" data-box="b10">整块屏的画面</text>
+  <text x="968" y="362.6" class="greenS" font-size="12.5" text-anchor="middle" data-box="b10">最前面窗口的控件</text>
+  <path d="M744 339L864 339" class="ln" stroke-width="1.5" marker-end="url(#hn)" marker-start="url(#hn)"/>
+  <rect id="b11" x="868" y="404" width="200" height="74" rx="8" class="amber" stroke-dasharray="5 4"/>
+  <text x="968" y="436.1" class="amberT" font-size="15" font-weight="600" text-anchor="middle" data-box="b11">主模型</text>
+  <text x="968" y="455.1" class="amberS" font-size="12.5" text-anchor="middle" data-box="b11">看图，一行写一条指令</text>
+  <path d="M744 441L864 441" class="ln" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#hn)" marker-start="url(#hn)"/>
+  <rect id="b12" x="868" y="608" width="200" height="74" rx="8" class="green"/>
+  <text x="968" y="630.6" class="greenT" font-size="15" font-weight="600" text-anchor="middle" data-box="b12">外壳</text>
+  <text x="968" y="649.6" class="greenS" font-size="12.5" text-anchor="middle" data-box="b12">弹确认卡</text>
+  <text x="968" y="668.6" class="greenS" font-size="12.5" text-anchor="middle" data-box="b12">只认你点的、按的</text>
+  <path d="M744 645L864 645" class="ln" stroke-width="1.5" marker-end="url(#hn)" marker-start="url(#hn)"/>
+  <rect id="b13" x="868" y="710" width="200" height="74" rx="8" class="green"/>
+  <text x="968" y="732.6" class="greenT" font-size="15" font-weight="600" text-anchor="middle" data-box="b13">驱动</text>
+  <text x="968" y="751.6" class="greenS" font-size="12.5" text-anchor="middle" data-box="b13">落点没变样才按下去</text>
+  <text x="968" y="770.6" class="greenS" font-size="12.5" text-anchor="middle" data-box="b13">真的鼠标和键盘</text>
+  <path d="M744 747L864 747" class="ln" stroke-width="1.5" marker-end="url(#hn)"/>
+  <path d="M376 747L334 747Q326 747 326 739L326 347Q326 339 334 339L376 339" class="lg" stroke-width="1.5" marker-end="url(#hg)"/>
+  <text x="312" y="529" class="greenT" font-size="13.5" font-weight="600" text-anchor="end">画面停了，再看一眼</text>
+  <text x="312" y="549" class="greenS" font-size="12.5" text-anchor="end">模型说做完了，还要看一眼才算</text>
+  <text x="312" y="568" class="greenS" font-size="12.5" text-anchor="end">你又说了话：没做的不要了，重新问</text>
+</svg>

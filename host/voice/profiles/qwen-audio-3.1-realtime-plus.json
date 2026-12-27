@@ -1,0 +1,37 @@
+{
+  "id": "qwen-audio-3.1-realtime-plus",
+  "label": "千问 Realtime Plus",
+  "vendor": "dashscope",
+  "provider": "dashscope",
+  "connector": "openai-realtime",
+  "model": "qwen-audio-3.1-realtime-plus",
+  "audio": { "inputRate": 16000, "outputRate": 24000 },
+  "capabilities": {
+    "fullDuplex": true,
+    "delegation": "tool",
+    "truncate": false,
+    "serverAec": false,
+    "textOnly": true
+  },
+  "session": {
+    "voice": "longanqian_v3.1",
+    "language": "zh",
+    "endpoint": "/api-ws/v1/realtime",
+    "errors": { "AllocationQuota.FreeTierOnly": "no_money", "insufficient_quota": "busy", "ModelNotFound": "no_model" }
+  },
+  "tier": "untested",
+  "verified": null,
+  "_evidence": {
+    "capabilities.textOnly": "session.modalities 写成 ['text'] 就只回文字，不生成声音。照文档写的，没用真实密钥试过",
+    "docs": "2026-12-21 查看：和 flash 同一套接口文档（https://help.aliyun.com/zh/model-studio/fun-audiochat-client-events 、https://help.aliyun.com/zh/model-studio/qwen-audio-realtime-server-events 、https://help.aliyun.com/zh/model-studio/qwen-audio-realtime-websocket-api ）；模型页 https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-realtime-plus",
+    "endpoint": "wss://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api-ws/v1/realtime?model=qwen-audio-3.1-realtime-plus，Authorization: Bearer；文档的例子还带了 x-dashscope-dataInspection: disable，说明里是“按模型需要”，这里没带",
+    "session": "同 flash：平铺形态、'pcm'、smart_turn_v2、函数套一层 function",
+    "audio": "输入 PCM 16 kHz，输出 24 kHz",
+    "capabilities.fullDuplex": "同 flash 的理由（推断）",
+    "price": "北京：每百万 token 文字输入 5、音频输入 40、文字输出 40、音频输出 150 元（新加坡约贵 17%）；输入是 flash 的 6.7 倍，输出 12.5 倍",
+    "measured_elsewhere": "第三方测试（2026-10-12，国内，客服场景）：首包中位数约 1.1 秒；27 轮里有 9 轮在客户句中停顿时抢答（静音判停设为 600 毫秒时）",
+    "errors": "同 flash",
+    "limits": "60 RPM、10 万 TPM；上下文 262144；单次会话时长上限文档没写",
+    "unconfirmed": "没有用真实密钥跑过；数据检查请求头要不要带没确认"
+  }
+}

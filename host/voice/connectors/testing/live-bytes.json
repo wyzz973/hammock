@@ -1,0 +1,126 @@
+{
+  "doubao-seed-realtime": {
+    "url": "wss://openspeech.bytedance.com/api/v3/realtime",
+    "headers": {"X-Api-Key":"fake-key-for-tests"},
+    "sent": [
+      {"type":"session.create","session":{"model":"1.3.0.0","instructions":"你是语音前台。","audio":{"input":{"format":{"type":"pcm","rate":16000}},"output":{"format":{"type":"pcm_s16le","rate":24000},"voice":"zh_female_vv_jupiter_bigtts","speed":0,"loudness":0}},"tools":[{"type":"function","name":"delegate","description":"Hand the request to the computer: call this for anything that has to be done on the computer, or any question that needs a look at the screen to answer, and write what the user wants as one complete sentence. 凡是要在电脑上做的事、或者要看屏幕才能回答的问题，都调用它，并把用户的意思写成完整的一句话。","parameters":{"type":"object","properties":{"request":{"type":"string","description":"What the user wants, as one complete, self-contained sentence in the user's language (resolve 'this', 'that', 'it' from the conversation). 用用户的语言把用户想要的写成完整、能独立看懂的一句话（把“这个”“那个”换成对话里指的东西）。"},"mode":{"type":"string","enum":["act","guide"],"description":"act (default): do it on the computer. guide: only show the user where and how, without doing it. act（缺省）：直接在电脑上做；guide：只指给用户看在哪里、怎么做，不动手。"}},"required":["request"]}},{"type":"function","name":"stop","description":"Stop what the computer is doing right now; call this as soon as the user asks to stop, wait or leave it. 用户要停下、别动、先等等时，马上调用它，停下电脑上正在做的事。","parameters":{"type":"object","properties":{}}},{"type":"function","name":"end_conversation","description":"End this voice conversation when the user says they are done or says goodbye. 用户表示聊完了、说再见时调用它，结束这次语音对话。","parameters":{"type":"object","properties":{}}}]}},
+      {"type":"input_audio_buffer.append","audio":"AQACAA=="},
+      {"type":"conversation.item.create","items":[{"id":"（编号）","type":"message","role":"user","content":[{"type":"input_text","text":"【后台·仅供了解】用户打开了无边记。"}]},{"id":"（编号）","type":"message","role":"assistant","content":[{"type":"input_text","text":"知道了。"}]}]},
+      {"type":"speech_text_buffer.replacement.append","event_id":"（编号）","text":"存好了，在桌面上。"},
+      {"type":"speech_text_buffer.replacement.commit","event_id":"（编号）"},
+      {"type":"session.close","event_id":"（编号）"}
+    ]
+  },
+  "gemini-live": {
+    "url": "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=fake-key-for-tests",
+    "headers": {},
+    "sent": [
+      {"setup":{"model":"models/gemini-live-1","generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"languageCode":"zh-Hans"}},"systemInstruction":{"parts":[{"text":"你是语音前台。"}]},"tools":[{"functionDeclarations":[{"name":"delegate","description":"Hand the request to the computer: call this for anything that has to be done on the computer, or any question that needs a look at the screen to answer, and write what the user wants as one complete sentence. 凡是要在电脑上做的事、或者要看屏幕才能回答的问题，都调用它，并把用户的意思写成完整的一句话。","behavior":"NON_BLOCKING","parametersJsonSchema":{"type":"object","properties":{"request":{"type":"string","description":"What the user wants, as one complete, self-contained sentence in the user's language (resolve 'this', 'that', 'it' from the conversation). 用用户的语言把用户想要的写成完整、能独立看懂的一句话（把“这个”“那个”换成对话里指的东西）。"},"mode":{"type":"string","enum":["act","guide"],"description":"act (default): do it on the computer. guide: only show the user where and how, without doing it. act（缺省）：直接在电脑上做；guide：只指给用户看在哪里、怎么做，不动手。"}},"required":["request"]}},{"name":"stop","description":"Stop what the computer is doing right now; call this as soon as the user asks to stop, wait or leave it. 用户要停下、别动、先等等时，马上调用它，停下电脑上正在做的事。","behavior":"NON_BLOCKING"},{"name":"end_conversation","description":"End this voice conversation when the user says they are done or says goodbye. 用户表示聊完了、说再见时调用它，结束这次语音对话。","behavior":"NON_BLOCKING"}]}],"inputAudioTranscription":{},"outputAudioTranscription":{},"sessionResumption":{},"contextWindowCompression":{"triggerTokens":12000,"slidingWindow":{"targetTokens":4000}}}},
+      {"realtimeInput":{"audio":{"data":"AQACAA==","mimeType":"audio/pcm;rate=16000"}}},
+      {"clientContent":{"turns":[{"role":"user","parts":[{"text":"用户打开了无边记。"}]}],"turnComplete":false}},
+      {"clientContent":{"turns":[{"role":"user","parts":[{"text":"存好了，在桌面上。"}]}],"turnComplete":true}}
+    ]
+  },
+  "gpt-live": {
+    "url": "wss://api.openai.com/v1/live/sessions",
+    "headers": {"Authorization":"Bearer fake-key-for-tests"},
+    "sent": [
+      {"type":"session.start","event_id":"（编号）","session":{"model":"gpt-live-1.2","audio":{"format":{"type":"audio/pcm","rate":24000},"output":{"voice":"marin"}},"delegation":{"type":"client"},"instructions":"你是语音前台。"}},
+      {"type":"session.input_audio.append","audio":"AQACAA=="},
+      {"type":"session.thinking.append","event_id":"（编号）","delegation_id":null,"content":"用户打开了无边记。"},
+      {"type":"session.commentary.append","event_id":"（编号）","delegation_id":null,"content":"存好了，在桌面上。"},
+      {"type":"session.close","event_id":"（编号）"}
+    ]
+  },
+  "gpt-realtime-2.1": {
+    "url": "wss://api.openai.com/v1/realtime?model=gpt-realtime-2.1",
+    "headers": {"Authorization":"Bearer fake-key-for-tests"},
+    "sent": [
+      {"type":"session.update","session":{"type":"realtime","instructions":"你是语音前台。","output_modalities":["audio"],"audio":{"input":{"format":{"type":"audio/pcm","rate":24000},"transcription":{"model":"gpt-transcribe","languages":["zh","en"]},"turn_detection":{"type":"semantic_vad","eagerness":"auto","create_response":true,"interrupt_response":true}},"output":{"format":{"type":"audio/pcm","rate":24000},"voice":"marin"}},"tools":[{"type":"function","name":"delegate","description":"Hand the request to the computer: call this for anything that has to be done on the computer, or any question that needs a look at the screen to answer, and write what the user wants as one complete sentence. 凡是要在电脑上做的事、或者要看屏幕才能回答的问题，都调用它，并把用户的意思写成完整的一句话。","parameters":{"type":"object","properties":{"request":{"type":"string","description":"What the user wants, as one complete, self-contained sentence in the user's language (resolve 'this', 'that', 'it' from the conversation). 用用户的语言把用户想要的写成完整、能独立看懂的一句话（把“这个”“那个”换成对话里指的东西）。"},"mode":{"type":"string","enum":["act","guide"],"description":"act (default): do it on the computer. guide: only show the user where and how, without doing it. act（缺省）：直接在电脑上做；guide：只指给用户看在哪里、怎么做，不动手。"}},"required":["request"]}},{"type":"function","name":"stop","description":"Stop what the computer is doing right now; call this as soon as the user asks to stop, wait or leave it. 用户要停下、别动、先等等时，马上调用它，停下电脑上正在做的事。","parameters":{"type":"object","properties":{}}},{"type":"function","name":"end_conversation","description":"End this voice conversation when the user says they are done or says goodbye. 用户表示聊完了、说再见时调用它，结束这次语音对话。","parameters":{"type":"object","properties":{}}}],"tool_choice":"auto","reasoning":{"effort":"low"}}},
+      {"type":"input_audio_buffer.append","audio":"AQACAA=="},
+      {"type":"conversation.item.create","item":{"type":"message","role":"system","content":[{"type":"input_text","text":"【后台·仅供了解】用户打开了无边记。"}]}},
+      {"type":"conversation.item.create","item":{"type":"message","role":"system","content":[{"type":"input_text","text":"【后台·说给用户】存好了，在桌面上。"}]}},
+      {"type":"response.create","event_id":"（编号）"}
+    ]
+  },
+  "gpt-realtime-2.1-mini": {
+    "url": "wss://api.openai.com/v1/realtime?model=gpt-realtime-2.1-mini",
+    "headers": {"Authorization":"Bearer fake-key-for-tests"},
+    "sent": [
+      {"type":"session.update","session":{"type":"realtime","instructions":"你是语音前台。","output_modalities":["audio"],"audio":{"input":{"format":{"type":"audio/pcm","rate":24000},"transcription":{"model":"gpt-transcribe","languages":["zh","en"]},"turn_detection":{"type":"semantic_vad","eagerness":"auto","create_response":true,"interrupt_response":true}},"output":{"format":{"type":"audio/pcm","rate":24000},"voice":"marin"}},"tools":[{"type":"function","name":"delegate","description":"Hand the request to the computer: call this for anything that has to be done on the computer, or any question that needs a look at the screen to answer, and write what the user wants as one complete sentence. 凡是要在电脑上做的事、或者要看屏幕才能回答的问题，都调用它，并把用户的意思写成完整的一句话。","parameters":{"type":"object","properties":{"request":{"type":"string","description":"What the user wants, as one complete, self-contained sentence in the user's language (resolve 'this', 'that', 'it' from the conversation). 用用户的语言把用户想要的写成完整、能独立看懂的一句话（把“这个”“那个”换成对话里指的东西）。"},"mode":{"type":"string","enum":["act","guide"],"description":"act (default): do it on the computer. guide: only show the user where and how, without doing it. act（缺省）：直接在电脑上做；guide：只指给用户看在哪里、怎么做，不动手。"}},"required":["request"]}},{"type":"function","name":"stop","description":"Stop what the computer is doing right now; call this as soon as the user asks to stop, wait or leave it. 用户要停下、别动、先等等时，马上调用它，停下电脑上正在做的事。","parameters":{"type":"object","properties":{}}},{"type":"function","name":"end_conversation","description":"End this voice conversation when the user says they are done or says goodbye. 用户表示聊完了、说再见时调用它，结束这次语音对话。","parameters":{"type":"object","properties":{}}}],"tool_choice":"auto"}},
+      {"type":"input_audio_buffer.append","audio":"AQACAA=="},
+      {"type":"conversation.item.create","item":{"type":"message","role":"system","content":[{"type":"input_text","text":"【后台·仅供了解】用户打开了无边记。"}]}},
+      {"type":"conversation.item.create","item":{"type":"message","role":"system","content":[{"type":"input_text","text":"【后台·说给用户】存好了，在桌面上。"}]}},
+      {"type":"response.create","event_id":"（编号）"}
+    ]
+  },
+  "grok-voice-3": {
+    "url": "wss://api.grok.com/v1/realtime?model=grok-voice-3.0",
+    "headers": {"Authorization":"Bearer fake-key-for-tests"},
+    "sent": [
+      {"type":"session.update","session":{"instructions":"你是语音前台。","voice":"eve","turn_detection":{"type":"server_vad"},"audio":{"input":{"format":{"type":"audio/pcm","rate":24000},"transcription":{"model":"grok-transcribe","language_hint":"zh"}},"output":{"format":{"type":"audio/pcm","rate":24000}}},"tools":[{"type":"function","name":"delegate","description":"Hand the request to the computer: call this for anything that has to be done on the computer, or any question that needs a look at the screen to answer, and write what the user wants as one complete sentence. 凡是要在电脑上做的事、或者要看屏幕才能回答的问题，都调用它，并把用户的意思写成完整的一句话。","parameters":{"type":"object","properties":{"request":{"type":"string","description":"What the user wants, as one complete, self-contained sentence in the user's language (resolve 'this', 'that', 'it' from the conversation). 用用户的语言把用户想要的写成完整、能独立看懂的一句话（把“这个”“那个”换成对话里指的东西）。"},"mode":{"type":"string","enum":["act","guide"],"description":"act (default): do it on the computer. guide: only show the user where and how, without doing it. act（缺省）：直接在电脑上做；guide：只指给用户看在哪里、怎么做，不动手。"}},"required":["request"]}},{"type":"function","name":"stop","description":"Stop what the computer is doing right now; call this as soon as the user asks to stop, wait or leave it. 用户要停下、别动、先等等时，马上调用它，停下电脑上正在做的事。","parameters":{"type":"object","properties":{}}},{"type":"function","name":"end_conversation","description":"End this voice conversation when the user says they are done or says goodbye. 用户表示聊完了、说再见时调用它，结束这次语音对话。","parameters":{"type":"object","properties":{}}}]}},
+      {"type":"input_audio_buffer.append","audio":"AQACAA=="},
+      {"type":"conversation.item.create","item":{"type":"message","role":"user","content":[{"type":"input_text","text":"【后台·仅供了解】用户打开了无边记。"}]}},
+      {"type":"conversation.item.create","item":{"type":"force_message","role":"assistant","content":[{"type":"output_text","text":"存好了，在桌面上。"}]}}
+    ]
+  },
+  "moss-live": {
+    "url": "wss://api.mosi.cn/v1/realtime?model=moss-live-1.1",
+    "headers": {"Authorization":"Bearer fake-key-for-tests"},
+    "sent": [
+      {"action":"attach_session","session_id":null,"delegation":{"type":"none"}},
+      {"action":"session.update","session":{"instructions":"你是语音前台。","tools":[{"type":"function","name":"computer_task","description":"Hand the request to the computer: call this for anything that has to be done on the computer, or any question that needs a look at the screen to answer, and write what the user wants as one complete sentence. 凡是要在电脑上做的事、或者要看屏幕才能回答的问题，都调用它，并把用户的意思写成完整的一句话。","parameters":{"type":"object","properties":{"request":{"type":"string","description":"What the user wants, as one complete, self-contained sentence in the user's language (resolve 'this', 'that', 'it' from the conversation). 用用户的语言把用户想要的写成完整、能独立看懂的一句话（把“这个”“那个”换成对话里指的东西）。"},"mode":{"type":"string","enum":["act","guide"],"description":"act (default): do it on the computer. guide: only show the user where and how, without doing it. act（缺省）：直接在电脑上做；guide：只指给用户看在哪里、怎么做，不动手。"}},"required":["request"]},"execution_mode":"async_effect","read_only":false},{"type":"function","name":"stop_task","description":"Stop what the computer is doing right now; call this as soon as the user asks to stop, wait or leave it. 用户要停下、别动、先等等时，马上调用它，停下电脑上正在做的事。","parameters":{"type":"object","properties":{}},"execution_mode":"async_effect","read_only":false},{"type":"function","name":"end_conversation","description":"End this voice conversation when the user says they are done or says goodbye. 用户表示聊完了、说再见时调用它，结束这次语音对话。","parameters":{"type":"object","properties":{}},"execution_mode":"async_effect","read_only":false}],"scenario":{"preset":"normal"},"idle_timeout_s":20}},
+      {"action":"media.mode","binary_protocol":"tagged-v1"},
+      {"action":"media.configure","input_audio":{"format":"pcm16","sample_rate":16000},"output_audio":{"format":"pcm16","sample_rate":24000},"playback":"server"},
+      {"action":"mic_state","enabled":true},
+      "二进制 5 字节：00010002…",
+      {"action":"session.thinking.append","event_id":"（编号）","content":"用户打开了无边记。"},
+      {"action":"response.create","event_id":"（编号）","response":{"speech":"存好了，在桌面上。","interrupt":false}},
+      {"action":"session.close"}
+    ]
+  },
+  "qwen-audio-3.1-realtime-flash": {
+    "url": "wss://ws-test.cn-beijing.maas.aliyuncs.com/api-ws/v1/realtime?model=qwen-audio-3.1-realtime-flash",
+    "headers": {"Authorization":"Bearer fake-key-for-tests"},
+    "sent": [
+      {"type":"session.update","session":{"modalities":["text","audio"],"instructions":"你是语音前台。","voice":"longanqian_v3.1","input_audio_format":"pcm","output_audio_format":"pcm","turn_detection":{"type":"smart_turn_v2"},"tools":[{"type":"function","function":{"name":"delegate","description":"Hand the request to the computer: call this for anything that has to be done on the computer, or any question that needs a look at the screen to answer, and write what the user wants as one complete sentence. 凡是要在电脑上做的事、或者要看屏幕才能回答的问题，都调用它，并把用户的意思写成完整的一句话。","parameters":{"type":"object","properties":{"request":{"type":"string","description":"What the user wants, as one complete, self-contained sentence in the user's language (resolve 'this', 'that', 'it' from the conversation). 用用户的语言把用户想要的写成完整、能独立看懂的一句话（把“这个”“那个”换成对话里指的东西）。"},"mode":{"type":"string","enum":["act","guide"],"description":"act (default): do it on the computer. guide: only show the user where and how, without doing it. act（缺省）：直接在电脑上做；guide：只指给用户看在哪里、怎么做，不动手。"}},"required":["request"]}}},{"type":"function","function":{"name":"stop","description":"Stop what the computer is doing right now; call this as soon as the user asks to stop, wait or leave it. 用户要停下、别动、先等等时，马上调用它，停下电脑上正在做的事。","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"end_conversation","description":"End this voice conversation when the user says they are done or says goodbye. 用户表示聊完了、说再见时调用它，结束这次语音对话。","parameters":{"type":"object","properties":{}}}}],"input_audio_transcription":{"language":"zh"}}},
+      {"type":"input_audio_buffer.append","audio":"AQACAA=="},
+      {"type":"conversation.item.create","item":{"type":"message","role":"system","content":[{"type":"input_text","text":"【后台·仅供了解】用户打开了无边记。"}]}},
+      {"type":"conversation.item.create","item":{"type":"message","role":"system","content":[{"type":"input_text","text":"【后台·说给用户】存好了，在桌面上。"}]}},
+      {"type":"response.create","event_id":"（编号）"}
+    ]
+  },
+  "qwen-audio-3.1-realtime-plus": {
+    "url": "wss://ws-test.cn-beijing.maas.aliyuncs.com/api-ws/v1/realtime?model=qwen-audio-3.1-realtime-plus",
+    "headers": {"Authorization":"Bearer fake-key-for-tests"},
+    "sent": [
+      {"type":"session.update","session":{"modalities":["text","audio"],"instructions":"你是语音前台。","voice":"longanqian_v3.1","input_audio_format":"pcm","output_audio_format":"pcm","turn_detection":{"type":"smart_turn_v2"},"tools":[{"type":"function","function":{"name":"delegate","description":"Hand the request to the computer: call this for anything that has to be done on the computer, or any question that needs a look at the screen to answer, and write what the user wants as one complete sentence. 凡是要在电脑上做的事、或者要看屏幕才能回答的问题，都调用它，并把用户的意思写成完整的一句话。","parameters":{"type":"object","properties":{"request":{"type":"string","description":"What the user wants, as one complete, self-contained sentence in the user's language (resolve 'this', 'that', 'it' from the conversation). 用用户的语言把用户想要的写成完整、能独立看懂的一句话（把“这个”“那个”换成对话里指的东西）。"},"mode":{"type":"string","enum":["act","guide"],"description":"act (default): do it on the computer. guide: only show the user where and how, without doing it. act（缺省）：直接在电脑上做；guide：只指给用户看在哪里、怎么做，不动手。"}},"required":["request"]}}},{"type":"function","function":{"name":"stop","description":"Stop what the computer is doing right now; call this as soon as the user asks to stop, wait or leave it. 用户要停下、别动、先等等时，马上调用它，停下电脑上正在做的事。","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"end_conversation","description":"End this voice conversation when the user says they are done or says goodbye. 用户表示聊完了、说再见时调用它，结束这次语音对话。","parameters":{"type":"object","properties":{}}}}],"input_audio_transcription":{"language":"zh"}}},
+      {"type":"input_audio_buffer.append","audio":"AQACAA=="},
+      {"type":"conversation.item.create","item":{"type":"message","role":"system","content":[{"type":"input_text","text":"【后台·仅供了解】用户打开了无边记。"}]}},
+      {"type":"conversation.item.create","item":{"type":"message","role":"system","content":[{"type":"input_text","text":"【后台·说给用户】存好了，在桌面上。"}]}},
+      {"type":"response.create","event_id":"（编号）"}
+    ]
+  },
+  "qwen-audio-live": {
+    "url": "wss://ws-test.cn-beijing.maas.aliyuncs.com/api-ws/v1/live?model=qwen-audio-3.1-live",
+    "headers": {"Authorization":"Bearer fake-key-for-tests"},
+    "sent": [
+      {"type":"session.update","event_id":"（编号）","session":{"model":"qwen-audio-4.0-realtime-preview","modalities":["text","audio"],"turn_detection":{"type":"duplex"},"input_audio_format":"pcm","output_audio_format":"pcm","delegation":{"type":"client"},"tools":[{"type":"function","name":"stop","description":"Stop what the computer is doing right now; call this as soon as the user asks to stop, wait or leave it. 用户要停下、别动、先等等时，马上调用它，停下电脑上正在做的事。","parameters":{"type":"object","properties":{}}},{"type":"function","name":"end_conversation","description":"End this voice conversation when the user says they are done or says goodbye. 用户表示聊完了、说再见时调用它，结束这次语音对话。","parameters":{"type":"object","properties":{}}}],"instructions":"你是语音前台。","voice":"zhixia"}},
+      {"type":"session.input_audio.append","audio":"AQACAA=="},
+      {"type":"session.item.create","event_id":"（编号）","item":{"type":"message","role":"system","content":[{"type":"input_text","text":"用户打开了无边记。"}]}},
+      {"type":"session.commentary.append","event_id":"（编号）","content":"存好了，在桌面上。"},
+      {"type":"session.close","event_id":"（编号）"}
+    ]
+  },
+  "stepaudio-3-realtime": {
+    "url": "wss://api.stepfun.com/v1/realtime?model=stepaudio-3-realtime",
+    "headers": {"Authorization":"Bearer fake-key-for-tests"},
+    "sent": [
+      {"type":"session.update","session":{"modalities":["text","audio"],"instructions":"你是语音前台。","voice":"elegantgentle-female","input_audio_format":"pcm16","output_audio_format":"pcm16","turn_detection":{"type":"server_vad","prefix_padding_ms":300,"silence_duration_ms":600},"tools":[{"type":"function","function":{"name":"delegate","description":"Hand the request to the computer: call this for anything that has to be done on the computer, or any question that needs a look at the screen to answer, and write what the user wants as one complete sentence. 凡是要在电脑上做的事、或者要看屏幕才能回答的问题，都调用它，并把用户的意思写成完整的一句话。","parameters":{"type":"object","properties":{"request":{"type":"string","description":"What the user wants, as one complete, self-contained sentence in the user's language (resolve 'this', 'that', 'it' from the conversation). 用用户的语言把用户想要的写成完整、能独立看懂的一句话（把“这个”“那个”换成对话里指的东西）。"},"mode":{"type":"string","enum":["act","guide"],"description":"act (default): do it on the computer. guide: only show the user where and how, without doing it. act（缺省）：直接在电脑上做；guide：只指给用户看在哪里、怎么做，不动手。"}},"required":["request"]}}},{"type":"function","function":{"name":"stop","description":"Stop what the computer is doing right now; call this as soon as the user asks to stop, wait or leave it. 用户要停下、别动、先等等时，马上调用它，停下电脑上正在做的事。","parameters":{"type":"object","properties":{}}}},{"type":"function","function":{"name":"end_conversation","description":"End this voice conversation when the user says they are done or says goodbye. 用户表示聊完了、说再见时调用它，结束这次语音对话。","parameters":{"type":"object","properties":{}}}}]}},
+      {"type":"input_audio_buffer.append","audio":"AQACAA=="},
+      {"type":"conversation.item.create","item":{"type":"message","role":"system","content":[{"type":"input_text","text":"【后台·仅供了解】用户打开了无边记。"}]}},
+      {"type":"conversation.item.create","item":{"type":"message","role":"system","content":[{"type":"input_text","text":"【后台·说给用户】存好了，在桌面上。"}]}},
+      {"type":"response.create","event_id":"（编号）"}
+    ]
+  }
+}

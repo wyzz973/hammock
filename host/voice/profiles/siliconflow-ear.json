@@ -1,0 +1,24 @@
+{
+  "id": "siliconflow-ear",
+  "label": "硅基流动语音识别（不出声）",
+  "vendor": "siliconflow",
+  "provider": "siliconflow",
+  "connector": "cloud-ear",
+  "model": "FunAudioLLM/SenseVoiceSmall",
+  "audio": { "inputRate": 16000, "outputRate": 24000 },
+  "capabilities": { "fullDuplex": false, "delegation": "tool", "truncate": false, "serverAec": false, "speaks": false, "vision": "none" },
+  "session": {
+    "name": "硅基流动",
+    "upload": { "endpoint": "audio/transcriptions", "form": { "model": "$model", "file": "$audio" } }
+  },
+  "tier": "untested",
+  "verified": null,
+  "place": 4,
+  "_evidence": {
+    "docs": "2026-12-26 看的：https://api-docs.siliconflow.cn/docs/api/audio-transcriptions-post ：只有 file 和 model 两格，不能指定语言，没有热词",
+    "key": "2026-12-09 晚 8 点以前建的，2027-01-01 起全部失效：https://api-docs.siliconflow.cn/docs/release-notes/overview",
+    "perHour": { "unit": "¥", "upload": 0 },
+    "pricing": "价格页写免费",
+    "unconfirmed": "没用真密钥试过：快不快、准不准；SenseVoice 的 <|zh|> 这类标记平台去没去掉（收字的时候统一剥）"
+  }
+}

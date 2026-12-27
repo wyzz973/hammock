@@ -1,0 +1,199 @@
+{
+ "name": "homophone",
+ "say": [
+  "把高浩燃的金额改成两千四。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 2580,
+ "lastMs": 2580,
+ "events": [
+  [
+   331,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2020,
+   "user_text",
+   {
+    "text": "把高",
+    "final": false,
+    "turnId": "7"
+   }
+  ],
+  [
+   2559,
+   "user_text",
+   {
+    "text": "把高浩",
+    "final": false,
+    "turnId": "7"
+   }
+  ],
+  [
+   3017,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   3042,
+   "user_text",
+   {
+    "text": "把高浩然",
+    "final": false,
+    "turnId": "7"
+   }
+  ],
+  [
+   3137,
+   "user_text",
+   {
+    "text": "把高浩然的金额改成两千四。",
+    "final": true,
+    "turnId": "7"
+   }
+  ],
+  [
+   3400,
+   "user_turn",
+   {
+    "text": "把高浩然的金额改成两千四。",
+    "addressed": true,
+    "turnId": "7"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   802,
+   {
+    "n": 0,
+    "text": "把",
+    "final": false,
+    "silenceMs": 19
+   }
+  ],
+  [
+   804,
+   {
+    "n": 0,
+    "text": "把高",
+    "final": false,
+    "silenceMs": 21
+   }
+  ],
+  [
+   1755,
+   {
+    "n": 0,
+    "text": "把高浩",
+    "final": false,
+    "silenceMs": 10
+   }
+  ],
+  [
+   1755,
+   {
+    "n": 0,
+    "text": "把高浩然",
+    "final": false,
+    "silenceMs": 11
+   }
+  ],
+  [
+   1758,
+   {
+    "n": 0,
+    "text": "把高浩然的",
+    "final": false,
+    "silenceMs": 14
+   }
+  ],
+  [
+   1762,
+   {
+    "n": 0,
+    "text": "把高浩然的金",
+    "final": false,
+    "silenceMs": 17
+   }
+  ],
+  [
+   1766,
+   {
+    "n": 0,
+    "text": "把高浩然的金额",
+    "final": false,
+    "silenceMs": 4
+   }
+  ],
+  [
+   2709,
+   {
+    "n": 0,
+    "text": "把高浩然的金额改",
+    "final": false,
+    "silenceMs": 130
+   }
+  ],
+  [
+   2711,
+   {
+    "n": 0,
+    "text": "把高浩然的金额改成",
+    "final": false,
+    "silenceMs": 132
+   }
+  ],
+  [
+   2714,
+   {
+    "n": 0,
+    "text": "把高浩然的金额改成 2",
+    "final": false,
+    "silenceMs": 134
+   }
+  ],
+  [
+   2720,
+   {
+    "n": 0,
+    "text": "把高浩然的金额改成 24",
+    "final": false,
+    "silenceMs": 140
+   }
+  ],
+  [
+   2720,
+   {
+    "n": 0,
+    "text": "把高浩然的金额改成 240",
+    "final": false,
+    "silenceMs": 141
+   }
+  ],
+  [
+   2794,
+   {
+    "n": 0,
+    "text": "把高浩然的金额改成 2400。",
+    "final": false,
+    "silenceMs": 212
+   }
+  ],
+  [
+   2810,
+   {
+    "n": 0,
+    "text": "把高浩然的金额改成 2400。",
+    "final": true,
+    "silenceMs": 230
+   }
+  ]
+ ]
+}

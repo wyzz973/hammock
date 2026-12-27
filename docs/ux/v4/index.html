@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hammock 外壳动态原型</title>
+<style>
+:root{
+  --ink:#17333C; --ink2:#55727B; --ink3:#8FA6AD; --line:rgba(23,51,60,.075);
+  --mint:#8FE8D0; --aqua:#88D4F8; --iris:#B9C0FF; --peach:#FFCBB3;
+  --mint-d:#35CDA9; --aqua-d:#43AEEE; --iris-d:#8E9CF6; --peach-d:#FF9F7C;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#E4F1F3;overflow:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue",system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink)}
+button{font:inherit;border:0;padding:0;color:inherit;background:none}
+#fit{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0}
+#stage{position:absolute;inset:0;overflow:hidden}
+
+/* ───────── 远景：壁纸 ───────── */
+#wall{position:absolute;inset:0;
+  background:
+    radial-gradient(50% 58% at 9% 10%,#B3F1DE 0%,rgba(179,241,222,0) 72%),
+    radial-gradient(48% 56% at 92% 6%,#B9DCFF 0%,rgba(185,220,255,0) 72%),
+    radial-gradient(54% 60% at 92% 98%,#CFEFFF 0%,rgba(207,239,255,0) 70%),
+    radial-gradient(48% 56% at 6% 98%,#D6D3FF 0%,rgba(214,211,255,0) 70%),
+    radial-gradient(46% 46% at 54% 50%,#F6FEFF 0%,rgba(246,254,255,0) 78%),
+    linear-gradient(150deg,#D4F6EA 0%,#DCEEFF 52%,#E6E9FF 100%)}
+#grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:multiply;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .3  0 0 0 0 .35  0 0 0 .9 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
+#menubar{position:absolute;left:0;top:0;width:100%;height:28px;display:flex;align-items:center;gap:19px;padding:0 16px;font-size:13.5px;font-weight:500;
+  background:rgba(255,255,255,.28);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 -.5px 0 rgba(23,51,60,.1)}
+#menubar b{font-weight:700}#menubar .r{margin-left:auto;display:flex;gap:16px}
+
+/* ───────── 中景：应用窗口 ───────── */
+.win{position:absolute;border-radius:13px;overflow:hidden;background:#FCFEFE;will-change:transform,opacity;
+  box-shadow:0 0 0 .5px rgba(23,51,60,.2),0 34px 70px -12px rgba(44,104,128,.36),0 12px 24px -8px rgba(44,104,128,.18)}
+.tl{display:flex;gap:8px}.tl i{width:12px;height:12px;border-radius:50%;display:block;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.12)}
+.tl i:nth-child(1){background:#FF6F66}.tl i:nth-child(2){background:#FFC552}.tl i:nth-child(3){background:#45D272}
+#mail{left:92px;top:124px;width:880px;height:600px;display:flex}
+.side{width:172px;padding:17px 10px 0;background:linear-gradient(180deg,#E9F6F3 0%,#E6F1F9 100%);box-shadow:inset -1px 0 0 var(--line)}
+.side .tl{padding:0 6px 20px}
+.side a{display:flex;align-items:center;gap:9px;height:30px;padding:0 9px;border-radius:8px;font-size:13px;font-weight:500;color:#2B4B55}
+.side a svg{flex:none;color:#4FA9C9}
+.side a.on{background:rgba(67,174,238,.16);color:var(--ink)}
+.side a em{margin-left:auto;font-style:normal;font-size:12px;color:var(--ink2)}
+.side h6{margin:16px 9px 6px;font-size:11.5px;font-weight:600;color:var(--ink3)}
+.list{width:262px;box-shadow:inset -1px 0 0 var(--line);padding:0 8px}
+.list header{height:52px;display:flex;align-items:baseline;gap:8px;padding:19px 10px 0;font-size:15px;font-weight:700}
+.list header span{font-size:12px;font-weight:400;color:var(--ink3)}
+.rowm{padding:10px 10px 11px;border-radius:10px;font-size:13px;line-height:1.45}
+.rowm.on{background:linear-gradient(180deg,rgba(136,212,248,.3),rgba(136,212,248,.2))}
+.rowm + .rowm:not(.on){box-shadow:inset 0 1px 0 var(--line)}
+.rowm .a{display:flex;justify-content:space-between;font-weight:600}.rowm .a span{font-weight:400;font-size:12px;color:var(--ink3)}
+.rowm .b{color:#2B4B55}.rowm .c{color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.read{flex:1;min-width:0}
+.tool{height:52px;display:flex;align-items:center;gap:8px;padding:0 22px;box-shadow:inset 0 -1px 0 var(--line)}
+.tool span{height:30px;padding:0 13px 0 10px;border-radius:9px;background:#EEF6F7;font-size:13px;font-weight:500;display:flex;align-items:center;gap:6px}
+.tool span svg{color:#4FA9C9}
+.read h2{margin:20px 24px 12px;font-size:19px;font-weight:700;letter-spacing:.005em}
+.from{display:flex;align-items:center;gap:10px;margin:0 24px 12px;font-size:13px}
+.from small{display:block;font-size:12px;color:var(--ink3)}
+.ava{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--aqua),var(--iris));color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.read p,.quote{margin:0 24px;font-size:14px;line-height:1.75;color:#2B4B55}
+.chart{margin:14px 24px 0;width:264px;border-radius:14px;background:#F3FAFB;padding:12px 15px 13px;box-shadow:inset 0 0 0 1px rgba(23,51,60,.05)}
+.chart .cap{font-size:12px;color:var(--ink2);display:flex;justify-content:space-between}
+.bars{margin-top:10px;height:62px;display:flex;align-items:flex-end;gap:10px}
+.bars i{flex:1;border-radius:6px 6px 3px 3px;display:block}
+.chip{display:inline-flex;align-items:center;gap:8px;height:34px;margin:13px 24px 0;padding:0 13px 0 9px;border-radius:10px;background:#F3FAFB;box-shadow:inset 0 0 0 1px rgba(23,51,60,.05);font-size:12.5px;font-weight:500}
+.chip i{width:18px;height:22px;border-radius:4px;background:linear-gradient(160deg,#FFB7A0,#FF9F7C);display:block}
+.chip small{color:var(--ink3);font-size:12px;font-weight:400}
+
+#compose{left:540px;top:336px;width:600px;height:372px;opacity:0}
+.wbar{height:46px;display:flex;align-items:center;gap:8px;padding:0 15px;background:linear-gradient(180deg,#FFFFFF,#F4F9FA);box-shadow:inset 0 -1px 0 var(--line)}
+.wtitle{font-size:13.5px;font-weight:600;margin-left:8px}
+.send{margin-left:auto;height:28px;width:68px;border-radius:9px;background:linear-gradient(180deg,#5CC6F7,#40ABEF);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:5px;box-shadow:0 1px 2px rgba(40,140,210,.4)}
+.field{height:42px;display:flex;align-items:center;gap:10px;padding:0 22px;box-shadow:inset 0 -1px 0 var(--line);font-size:14px}
+.field label{width:52px;color:var(--ink3);flex:none}
+.field .v{flex:1;height:100%;display:flex;align-items:center;gap:6px}
+.tok{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px 0 3px;border-radius:12px;background:#E2F6F0;color:#16806B;font-size:13px;font-weight:500;transform-origin:left center}
+.tok em{width:18px;height:18px;border-radius:50%;background:var(--mint-d);color:#fff;font-style:normal;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.tcaret{width:1.5px;height:17px;background:var(--aqua-d);display:inline-block}
+.quote{padding-top:14px;color:var(--ink2)}
+
+/* ───────── 流光：同一束光，出现在屏幕边缘、正在操作的窗口和胶囊背后 ───────── */
+.edge{position:absolute;inset:0;pointer-events:none;opacity:0}
+.edge b,.edge u{position:absolute;inset:0;display:block}
+.edge b{filter:blur(26px)}.edge u{filter:blur(7px)}
+.edge b::before,.edge u::before{content:"";position:absolute;
+  background:conic-gradient(from var(--a,0deg),var(--mint),var(--aqua) 14%,var(--iris) 30%,#fff 40%,var(--mint) 52%,var(--aqua) 68%,var(--iris) 84%,var(--mint));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.edge b::before{inset:-30px;padding:48px}
+.edge u::before{inset:-10px;padding:13px}
+#edgeW b::before,#edgeW u::before{background:conic-gradient(from var(--a,0deg),var(--peach),#FFE9C8 16%,#FFB69A 34%,#fff 44%,var(--peach) 56%,#FFE9C8 72%,#FFB69A 88%,var(--peach))}
+.rim{position:absolute;pointer-events:none;border-radius:15px;padding:2px;opacity:0;
+  background:conic-gradient(from var(--a,0deg),#fff,var(--mint-d) 16%,var(--aqua-d) 34%,#fff 50%,var(--iris-d) 68%,var(--mint) 86%,#fff);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.rimglow{position:absolute;pointer-events:none;border-radius:30px;opacity:0;filter:blur(18px);
+  background:conic-gradient(from var(--a,0deg),var(--mint),var(--aqua),var(--iris),var(--mint),var(--aqua),var(--mint))}
+
+/* ───────── 近景：点击反馈和虚拟鼠标 ───────── */
+#wash{position:absolute;pointer-events:none;opacity:0;border-radius:10px;
+  background:radial-gradient(120% 160% at 50% 50%,rgba(255,255,255,.75),rgba(143,232,208,.28));
+  box-shadow:0 0 0 1.5px rgba(255,255,255,.95),0 0 0 4px rgba(143,232,208,.35),0 0 22px rgba(67,174,238,.55)}
+#warm{position:absolute;pointer-events:none;opacity:0;border-radius:12px;
+  box-shadow:0 0 0 2px rgba(255,255,255,.95),0 0 0 5px rgba(255,170,130,.55),0 0 26px 4px rgba(255,160,120,.6)}
+.ripple{position:absolute;pointer-events:none;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,rgba(255,255,255,0) 52%,rgba(255,255,255,.4) 100%);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.95),0 0 0 1.5px rgba(67,174,238,.55),0 0 16px rgba(143,232,208,.7)}
+#cur,.ghost{position:absolute;left:0;top:0;pointer-events:none;will-change:transform,opacity;transform-origin:6px 5px;overflow:visible}
+#cur{filter:drop-shadow(0 5px 6px rgba(20,96,120,.34)) drop-shadow(0 0 9px rgba(120,225,215,.85))}
+.ghost{opacity:0;filter:blur(2px)}
+#user{position:absolute;left:0;top:0;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3));will-change:transform}
+
+/* ───────── 顶层：玻璃胶囊 ───────── */
+.halo{position:absolute;left:640px;top:46px;transform:translateX(-50%) translateY(9px) scale(.94,.9);pointer-events:none;opacity:0;filter:blur(18px);
+  background:conic-gradient(from var(--a,0deg),var(--mint),var(--aqua),var(--iris),var(--mint),var(--aqua),var(--mint))}
+#haloW{background:conic-gradient(from var(--a,0deg),var(--peach),#FFE3B8,var(--peach-d),var(--peach),#FFE3B8,var(--peach))}
+#cap{position:absolute;left:640px;top:46px;transform:translateX(-50%);overflow:hidden;will-change:width,height;
+  background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.3) 100%);
+  backdrop-filter:blur(24px) saturate(155%) brightness(1.04);-webkit-backdrop-filter:blur(24px) saturate(155%) brightness(1.04);
+  box-shadow:
+    inset 0 10px 16px -10px rgba(255,255,255,.8),
+    inset 0 -12px 18px -12px rgba(255,255,255,.65),
+    0 1px 1.5px rgba(23,80,100,.13),
+    0 12px 30px -8px rgba(36,110,140,.3),
+    0 28px 56px -22px rgba(36,110,140,.28)}
+#cap::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.25px;pointer-events:none;z-index:3;
+  background:linear-gradient(135deg,rgba(255,255,255,1) 0%,rgba(255,255,255,.6) 26%,rgba(255,255,255,.28) 52%,rgba(255,255,255,.62) 78%,rgba(255,255,255,.98) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+#sheen{position:absolute;top:-20%;height:140%;width:90px;left:0;pointer-events:none;opacity:0;
+  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0))}
+.layer{position:absolute;display:flex;align-items:center;opacity:0;white-space:nowrap;will-change:opacity,transform,filter}
+.layer.fixed{left:50%;top:0}
+.bead{position:relative;width:24px;height:24px;border-radius:50%;flex:none;
+  background:conic-gradient(from var(--a,0deg),var(--mint-d),var(--aqua-d),var(--iris-d),var(--peach),var(--mint-d));
+  box-shadow:0 0 0 1.5px rgba(255,255,255,.95),0 0 12px rgba(120,225,215,.9)}
+.bead::after{content:"";position:absolute;inset:3.5px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff 0%,rgba(255,255,255,.82) 38%,rgba(255,255,255,.3) 100%)}
+.gbtn{border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.5));box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 1px 2px rgba(23,80,100,.14),0 4px 10px -2px rgba(36,110,140,.22)}
+.gbtn.tint{background:linear-gradient(160deg,#9AF0DB 0%,#7FD6F6 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 1.5px 0 rgba(255,255,255,.9),0 1px 2px rgba(23,80,100,.14),0 6px 14px -2px rgba(47,180,200,.5)}
+#L-idle{justify-content:center}
+#L-ask{width:600px;height:60px;padding:0 10px 0 18px;gap:13px;font-size:20px;font-weight:600;letter-spacing:.005em}
+#L-ask .ph{color:var(--ink3);font-weight:500}
+#L-ask .gbtn{width:40px;height:40px}
+#caret{display:inline-block;width:2.5px;height:24px;border-radius:2px;background:var(--aqua-d);margin-left:2px;vertical-align:-5px}
+#L-status{padding:0 6px 0 11px;gap:10px;font-size:15px;font-weight:600;letter-spacing:.01em}
+#L-status .gbtn{width:34px;height:34px;margin-left:auto}
+.stxt{position:relative;height:22px;flex:1;line-height:22px}
+.stxt span{position:absolute;left:0;top:0;opacity:0;will-change:transform,opacity}
+#L-done{padding:0 18px 0 11px;gap:10px;font-size:15px;font-weight:600;letter-spacing:.01em}
+.check{width:24px;height:24px;border-radius:50%;flex:none;background:linear-gradient(160deg,#9AF0DB,#7FD6F6);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1.5px rgba(255,255,255,.95),0 0 12px rgba(120,225,215,.8)}
+#L-card{width:432px;flex-direction:column;align-items:stretch;padding:19px 20px 15px;white-space:normal}
+#L-card h3{margin:0;font-size:18px;font-weight:650;letter-spacing:.005em}
+#L-card .sub{margin-top:3px;font-size:13px;color:var(--ink2)}
+.facts{margin:13px 0 14px;padding:10px 15px;border-radius:15px;background:rgba(255,255,255,.52);box-shadow:inset 0 0 0 1px rgba(255,255,255,.75);font-size:14px;line-height:1.85}
+.facts b{display:inline-block;width:56px;font-weight:400;color:var(--ink2)}
+.rowb{display:flex;gap:10px;align-items:center}
+.pbtn{height:40px;padding:0 19px;border-radius:20px;display:inline-flex;align-items:center;gap:9px;font-size:15.5px;font-weight:600;white-space:nowrap;will-change:transform;
+  background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.55));box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 1px 2px rgba(23,80,100,.12),0 4px 10px -2px rgba(36,110,140,.18)}
+.pbtn.go{color:#0D4A46;background:linear-gradient(160deg,#9AF0DB 0%,#7FD6F6 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 1.5px 0 rgba(255,255,255,.95),0 1px 2px rgba(23,80,100,.14),0 8px 16px -4px rgba(47,180,200,.5)}
+.pbtn kbd{font:500 12px -apple-system,sans-serif;opacity:.5}
+.hint{margin-top:12px;font-size:12px;color:var(--ink2);display:flex;align-items:center;gap:9px}
+.drain{flex:1;height:3px;border-radius:2px;background:rgba(23,51,60,.09);overflow:hidden}
+.drain i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,var(--peach),var(--peach-d));transform-origin:left center}
+
+/* ───────── 播放控制 ───────── */
+#ctl{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;padding:7px 9px;border-radius:999px;background:rgba(255,255,255,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 0 0 .5px rgba(23,80,100,.14),0 8px 22px rgba(36,110,140,.22);font-size:13px;z-index:5}
+#ctl button{height:30px;padding:0 13px;border-radius:15px;background:rgba(23,51,60,.07);font-weight:600;cursor:pointer}
+#ctl button.on{background:var(--ink);color:#fff}
+#ctl button:focus-visible,#ctl input:focus-visible{outline:2px solid var(--aqua-d);outline-offset:2px}
+#ctl input{width:220px;accent-color:#43AEEE}
+.still #ctl{display:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3FE0BA"/><stop offset=".55" stop-color="#48C2EE"/><stop offset="1" stop-color="#7AA6FF"/></linearGradient>
+    <g id="arrow">
+      <path d="M6 5L28.5 14.2 17.6 17.6 14.2 28.5z" fill="#fff" stroke="#fff" stroke-width="5.4" stroke-linejoin="round"/>
+      <path d="M6 5L28.5 14.2 17.6 17.6 14.2 28.5z" fill="url(#cg)" stroke="url(#cg)" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M9.6 9.3l10.2 4.3" stroke="#fff" stroke-width="1.7" stroke-linecap="round" opacity=".6"/>
+    </g>
+    <g id="i-tray"><path d="M2.5 9.5l2-6h7l2 6M2.5 9.5v3h11v-3M2.5 9.5h3.2l.8 1.6h3l.8-1.6h3.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></g>
+    <g id="i-flag"><path d="M4 14V2.6M4 3h8l-2 3 2 3H4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></g>
+    <g id="i-doc"><path d="M4 2h5l3 3v9H4zM9 2v3h3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></g>
+    <g id="i-plane"><path d="M2 8l12-5.5-3.6 11-2.8-4.2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></g>
+    <g id="i-box"><path d="M2.5 3h11v3h-11zM3.5 6v7h9V6M6.5 8.6h3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></g>
+    <g id="i-reply"><path d="M6.5 4L3 7.5 6.5 11M3.4 7.5H9c2.5 0 4 1.6 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></g>
+    <g id="i-fwd"><path d="M9.5 4L13 7.5 9.5 11M12.6 7.5H7c-2.5 0-4 1.6-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></g>
+  </defs>
+</svg>
+
+<div id="fit"><div id="stage">
+  <div id="wall"></div><div id="grain"></div>
+  <div id="menubar"><b>邮件</b><span>文件</span><span>编辑</span><span>显示</span><span>邮箱</span><span>格式</span><span>窗口</span><span>帮助</span><span class="r"><span>12月21日 周一</span><span>09:41</span></span></div>
+
+  <div class="rimglow" id="rimMg"></div>
+  <div class="win" id="mail">
+    <aside class="side">
+      <div class="tl"><i></i><i></i><i></i></div>
+      <a class="on"><svg width="16" height="16"><use href="#i-tray"/></svg>收件箱<em>12</em></a>
+      <a><svg width="16" height="16"><use href="#i-flag"/></svg>已标记</a>
+      <a><svg width="16" height="16"><use href="#i-doc"/></svg>草稿<em>2</em></a>
+      <a><svg width="16" height="16"><use href="#i-plane"/></svg>已发送</a>
+      <a><svg width="16" height="16"><use href="#i-box"/></svg>归档</a>
+      <h6>项目</h6>
+      <a><svg width="16" height="16"><circle cx="8" cy="8" r="4" fill="#8FE8D0"/></svg>Q4 评审</a>
+      <a><svg width="16" height="16"><circle cx="8" cy="8" r="4" fill="#B9C0FF"/></svg>新版图标</a>
+      <a><svg width="16" height="16"><circle cx="8" cy="8" r="4" fill="#FFCBB3"/></svg>年终述职</a>
+    </aside>
+    <section class="list">
+      <header>收件箱<span>12 封未读</span></header>
+      <div class="rowm on"><div class="a">王五<span>09:12</span></div><div class="b">Q4 评审材料</div><div class="c">各位好，Q4 评审的终稿见附件。预算部分…</div></div>
+      <div class="rowm"><div class="a">陈晨<span>昨天</span></div><div class="b">周会改到周四下午</div><div class="c">这周三有客户来访，周会顺延一天，会议室不变。</div></div>
+      <div class="rowm"><div class="a">设计组<span>昨天</span></div><div class="b">新版图标评审意见</div><div class="c">汇总了三轮意见，主要集中在圆角和配色两处。</div></div>
+      <div class="rowm"><div class="a">赵敏<span>周五</span></div><div class="b">差旅报销单已通过</div><div class="c">11 月的差旅报销已审核通过，预计三个工作日到账。</div></div>
+      <div class="rowm"><div class="a">人事部<span>周四</span></div><div class="b">年终述职安排</div><div class="c">述职时间为 1 月 6 日至 8 日，请提前准备材料。</div></div>
+    </section>
+    <section class="read">
+      <div class="tool"><span><svg width="16" height="16"><use href="#i-reply"/></svg>回复</span><span id="b-fwd"><svg width="16" height="16"><use href="#i-fwd"/></svg>转发</span><span><svg width="16" height="16"><use href="#i-box"/></svg>归档</span></div>
+      <h2>Q4 评审材料</h2>
+      <div class="from"><span class="ava">王</span><span><b style="font-weight:600">王五</b><small>发给 我、李四　今天 09:12</small></span></div>
+      <p>各位好，Q4 评审的终稿见附件。预算部分有两处调整：市场投放下调 4%，研发设备上调 6%，总额不变。请在周三前确认。</p>
+      <p style="margin-top:8px">评审会定在周五上午十点，三楼会议室。</p>
+      <div class="chart"><div class="cap"><span>Q4 预算执行</span><span>96%</span></div><div class="bars">
+        <i style="height:32px;background:linear-gradient(180deg,#8FE8D0,#C2F3E6)"></i><i style="height:44px;background:linear-gradient(180deg,#8FE8D0,#C2F3E6)"></i><i style="height:38px;background:linear-gradient(180deg,#88D4F8,#C4E9FC)"></i><i style="height:56px;background:linear-gradient(180deg,#88D4F8,#C4E9FC)"></i><i style="height:48px;background:linear-gradient(180deg,#B9C0FF,#DCE0FF)"></i><i style="height:62px;background:linear-gradient(180deg,#FFCBB3,#FFE5D9)"></i></div></div>
+      <span class="chip"><i></i>Q4 评审终稿.pdf<small>2.4 MB</small></span>
+    </section>
+  </div>
+  <div class="rim" id="rimM"></div>
+
+  <div class="rimglow" id="rimCg"></div>
+  <div class="win" id="compose">
+    <div class="wbar"><div class="tl"><i></i><i></i><i></i></div><span class="wtitle">转发：Q4 评审材料</span><span class="send" id="b-send"><svg width="12" height="12" viewBox="0 0 14 14"><path d="M1.5 7L12.5 1.8 9.4 12.4 6.8 8z" fill="#fff"/></svg>发送</span></div>
+    <div class="field"><label>收件人</label><span class="v" id="f-to"><span id="to-typing"></span><span class="tok" id="to-tok" style="display:none"><em>张</em>张三</span><span class="tcaret" id="to-caret" style="display:none"></span></span></div>
+    <div class="field"><label>抄送</label><span class="v" id="f-cc"><span id="cc-typing"></span><span class="tok" id="cc-tok" style="display:none"><em>李</em>李四</span><span class="tcaret" id="cc-caret" style="display:none"></span></span></div>
+    <div class="field"><label>主题</label><span class="v">转发：Q4 评审材料</span></div>
+    <div class="quote">———— 转发的邮件 ————<br>发件人：王五　　主题：Q4 评审材料<br>各位好，Q4 评审的终稿见附件。预算部分有两处调整：市场投放下调 4%，研发设备上调 6%，总额不变。</div>
+    <span class="chip"><i></i>Q4 评审终稿.pdf<small>2.4 MB</small></span>
+  </div>
+  <div class="rim" id="rimC"></div>
+
+  <div class="edge" id="edge"><b></b><u></u></div><div class="edge" id="edgeW"><b></b><u></u></div>
+
+  <div id="wash"></div><div id="warm"></div>
+  <div class="ripple" id="rp0"></div><div class="ripple" id="rp1"></div><div class="ripple" id="rp2"></div><div class="ripple" id="rp3"></div>
+
+  <svg class="ghost" id="g4" width="34" height="34" viewBox="0 0 34 34"><use href="#arrow"/></svg>
+  <svg class="ghost" id="g3" width="34" height="34" viewBox="0 0 34 34"><use href="#arrow"/></svg>
+  <svg class="ghost" id="g2" width="34" height="34" viewBox="0 0 34 34"><use href="#arrow"/></svg>
+  <svg class="ghost" id="g1" width="34" height="34" viewBox="0 0 34 34"><use href="#arrow"/></svg>
+  <svg id="cur" width="34" height="34" viewBox="0 0 34 34" style="opacity:0"><use href="#arrow"/></svg>
+
+  <div class="halo" id="halo"></div><div class="halo" id="haloW"></div>
+  <div id="cap">
+    <div class="layer fixed" id="L-idle"><svg width="25" height="25" viewBox="0 0 34 34" style="filter:drop-shadow(0 2px 3px rgba(20,96,120,.3))"><use href="#arrow"/></svg></div>
+    <div class="layer fixed" id="L-ask"><span class="bead" id="askbead"></span><span style="flex:1"><span id="asktxt"></span><span class="ph" id="askph">想让我做什么？</span><span id="caret"></span></span>
+      <svg width="22" height="22" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="#17333C" stroke-width="1.9"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3" fill="none" stroke="#17333C" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <span class="gbtn tint" id="askgo"><svg width="17" height="17" viewBox="0 0 18 18"><path d="M9 14.5V4M4.5 8.2L9 3.6l4.5 4.6" fill="none" stroke="#0D4A46" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="layer fixed" id="L-status"><span class="bead"></span><span class="stxt"><span>正在转发邮件</span><span>正在填写收件人</span><span>正在填写抄送</span><span>准备发送</span><span>正在发送</span></span>
+      <span class="gbtn"><i style="width:11px;height:11px;border-radius:3px;background:#17333C;display:block"></i></span></div>
+    <div class="layer fixed" id="L-card"><h3>要发送这封邮件吗？</h3><div class="sub">发出后无法撤回，所以先问你一声。</div>
+      <div class="facts"><span><b>收件人</b>张三</span><br><span><b>抄送</b>李四</span><br><span><b>主题</b>转发：Q4 评审材料</span></div>
+      <div class="rowb"><span class="pbtn go" id="yes">发送<kbd>↩</kbd></span><span class="pbtn">不发送<kbd>esc</kbd></span></div>
+      <div class="hint"><span>不选的话我不会发送</span><span class="drain"><i id="drain"></i></span></div></div>
+    <div class="layer fixed" id="L-done"><span class="check"><svg width="13" height="13" viewBox="0 0 14 14"><path id="tick" d="M2.6 7.4l3 3L11.4 4" fill="none" stroke="#0D4A46" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></span><span id="donetxt">已发送给张三，抄送李四</span></div>
+    <div id="sheen"></div>
+  </div>
+
+  <svg id="user" width="17" height="24" viewBox="0 0 19 26"><path d="M2 2v18.5l5-4.6 3.3 7.6 3-1.3-3.3-7.5H17z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+</div></div>
+
+<div id="ctl"><button id="play" class="on">暂停</button><input id="scrub" type="range" min="0" max="16" step="0.01" value="0" aria-label="时间"><button id="slow">慢放</button></div>
+
+<script>
+const Q = new URLSearchParams(location.search)
+const $ = (id) => document.getElementById(id)
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
+const seg = (t, a, b) => clamp((t - a) / (b - a))
+const lerp = (a, b, u) => a + (b - a) * u
+const eo = (u) => 1 - Math.pow(1 - u, 3)
+const eio = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2)
+const mj = (u) => u * u * u * (10 + u * (-15 + 6 * u))            // 最小加加速度：像手一样起步和收尾
+const win = (t, a, b, fi = 0.4, fo = 0.4) => seg(t, a, a + fi) * (1 - seg(t, b, b + fo))
+function spring(u, bounce = 0.14) {                                // 0→1，带一点回弹
+  if (u <= 0) return 0
+  if (u >= 1) return 1
+  const z = 1 - bounce * 2.2, w = 10
+  return 1 - Math.exp(-z * w * u) * Math.cos(w * Math.sqrt(Math.max(0, 1 - z * z)) * u)
+}
+const LOOP = 16
+const CX = 640, CAPTOP = 46
+
+// ── 适配窗口；?z=倍数&cx=&cy= 可以放大到某一点看细节 ──
+let SC = 1
+function fit() {
+  const z = parseFloat(Q.get('z') || '1'), cx = parseFloat(Q.get('cx') || '640'), cy = parseFloat(Q.get('cy') || '400')
+  SC = Math.min(innerWidth / 1280, innerHeight / 800) * z
+  const f = $('fit').style
+  f.transform = `translate(${innerWidth / 2 - cx * SC}px,${innerHeight / 2 - cy * SC}px) scale(${SC})`
+}
+addEventListener('resize', fit); fit()
+function box(el) {
+  const s = $('stage').getBoundingClientRect(), r = el.getBoundingClientRect()
+  return { x: (r.left - s.left) / SC, y: (r.top - s.top) / SC, w: r.width / SC, h: r.height / SC }
+}
+
+// ── 量出各个目标的位置和胶囊各形态的大小 ──
+const R = {}
+R.mail = box($('mail')); R.compose = box($('compose'))
+R.fwd = box($('b-fwd')); R.to = box($('f-to')); R.cc = box($('f-cc')); R.send = box($('b-send'))
+{ const y = box($('yes')), c = box($('L-card')); R.yes = { x: CX - 216 + (y.x - c.x), y: CAPTOP + (y.y - c.y), w: y.w, h: y.h } }   // 卡片在胶囊里居中，按卡片内的相对位置换算
+const stSpans = [...document.querySelectorAll('.stxt span')]
+const STW = stSpans.map((s) => 11 + 24 + 10 + s.offsetWidth + 16 + 34 + 6)
+const SH = {
+  idle: () => ({ w: 66, h: 44 }),
+  ask: () => ({ w: 600, h: 60 }),
+  status: (t) => ({ w: statusW(t), h: 46 }),
+  card: () => ({ w: 432, h: $('L-card').offsetHeight }),
+  done: () => ({ w: 11 + 24 + 10 + $('donetxt').offsetWidth + 20, h: 46 }),
+}
+const CAPS = [[0, 'idle'], [0.9, 'ask'], [3.75, 'status'], [9.0, 'card'], [11.2, 'status'], [12.6, 'done'], [15.0, 'idle']]
+const STATUS = [[3.75, 0], [5.1, 1], [7.0, 2], [8.4, 3], [11.2, 4]]
+const ASK = '把这封邮件转发给张三，抄送李四'
+function statusAt(t) { let k = 0; for (let i = 0; i < STATUS.length; i++) if (t >= STATUS[i][0]) k = i; return k }
+function statusW(t) {
+  const k = statusAt(t), cur = STW[STATUS[k][1]], prev = k > 0 ? STW[STATUS[k - 1][1]] : cur
+  return lerp(prev, cur, spring(seg(t, STATUS[k][0], STATUS[k][0] + 0.55), 0.12))
+}
+
+// ── 虚拟鼠标的路线 ──
+const HOME = [CX, CAPTOP + 23]
+const P = {
+  fwd: [R.fwd.x + R.fwd.w * 0.56, R.fwd.y + R.fwd.h * 0.6],
+  to: [R.to.x + 38, R.to.y + R.to.h * 0.58],
+  cc: [R.cc.x + 38, R.cc.y + R.cc.h * 0.58],
+  send: [R.send.x + R.send.w * 0.8, R.send.y + R.send.h * 0.78],
+}
+const LEGS = [
+  { a: 4.05, b: 4.85, from: HOME, to: P.fwd },
+  { a: 5.5, b: 6.1, from: P.fwd, to: P.to },
+  { a: 7.0, b: 7.5, from: P.to, to: P.cc },
+  { a: 8.4, b: 9.0, from: P.cc, to: P.send },
+  { a: 12.5, b: 13.2, from: P.send, to: HOME },
+]
+const CLICKS = [{ at: 4.92, r: R.fwd, rad: 9, wash: 1 }, { at: 6.16, r: R.to }, { at: 7.56, r: R.cc }, { at: 11.72, r: R.send, rad: 9, wash: 1 }]
+
+function curAt(t) {
+  let pos = HOME, ang = 0, moving = 0
+  for (const L of LEGS) {
+    if (t < L.a) break
+    const raw = seg(t, L.a, L.b), u = mj(raw)
+    const [x0, y0] = L.from, [x1, y1] = L.to
+    const dx = x1 - x0, dy = y1 - y0, d = Math.hypot(dx, dy) || 1
+    const bow = Math.min(54, d * 0.15)                               // 路线带一点弧度，不走死直线
+    const cx = (x0 + x1) / 2 - (dy / d) * bow, cy = (y0 + y1) / 2 + (dx / d) * bow
+    const q = (p0, p1, p2) => (1 - u) * (1 - u) * p0 + 2 * (1 - u) * u * p1 + u * u * p2
+    pos = [q(x0, cx, x1), q(y0, cy, y1)]
+    moving = raw > 0 && raw < 1 ? Math.sin(raw * Math.PI) : 0
+    ang = moving * clamp(dx / 260, -1, 1) * 8                        // 飞行时顺着方向微微倾斜
+  }
+  return { pos, ang, moving }
+}
+
+function render(t) {
+  t = ((t % LOOP) + LOOP) % LOOP
+  const breathe = 0.5 + 0.5 * Math.sin((t / 3.2) * Math.PI * 2)
+  $('stage').style.setProperty('--a', ((t * 67.5 + 150 * eo(seg(t, 3.75, 4.9))) % 360) + 'deg')
+
+  // ── 胶囊：形态之间用弹簧过渡 ──
+  let k = 0
+  for (let i = 0; i < CAPS.length; i++) if (t >= CAPS[i][0]) k = i
+  const t0 = CAPS[k][0], name = CAPS[k][1], prevName = CAPS[Math.max(0, k - 1)][1]
+  const cur = SH[name](t), prev = SH[prevName](t)
+  const p = k === 0 ? 1 : spring(seg(t, t0, t0 + 0.7), 0.13)
+  const W = lerp(prev.w, cur.w, p), H = lerp(prev.h, cur.h, p)
+  const rad = lerp(Math.min(prev.h / 2, 30), Math.min(cur.h / 2, 30), clamp(p))
+  for (const id of ['cap', 'halo', 'haloW']) { const s = $(id).style; s.width = W + 'px'; s.height = H + 'px'; s.borderRadius = rad + 'px' }
+  const idleBob = name === 'idle' ? 1 + 0.014 * Math.sin((t / 3.6) * Math.PI * 2) : 1
+  $('cap').style.transform = `translateX(-50%) scale(${idleBob})`
+  // 每次变形，一道高光从左到右扫过玻璃
+  const sq = k === 0 ? 0 : seg(t, t0 + 0.06, t0 + 0.86)
+  $('sheen').style.opacity = Math.sin(sq * Math.PI) * 0.55
+  $('sheen').style.transform = `translateX(${lerp(-110, W + 20, eio(sq))}px) skewX(-16deg)`
+  // 胶囊背后的光
+  const cool = Math.max(win(t, 1.0, 8.95), win(t, 11.2, 13.5, 0.4, 1.1))
+  const warmK = win(t, 9.0, 11.15, 0.5, 0.35)
+  const bloom = Math.sin(seg(t, 3.75, 4.85) * Math.PI) + Math.sin(seg(t, 12.6, 13.9) * Math.PI)
+  $('halo').style.opacity = cool * (0.3 + 0.12 * breathe) + bloom * 0.3
+  $('haloW').style.opacity = warmK * (0.42 + 0.14 * breathe)
+
+  // ── 胶囊里的内容：旧的上浮淡出，新的落下淡入，带一点虚化 ──
+  for (const n of ['idle', 'ask', 'status', 'card', 'done']) {
+    let o = 0, dir = 1
+    if (name === n) o = k === 0 ? 1 : seg(t, t0 + 0.1, t0 + 0.44)
+    else if (k > 0 && prevName === n) { o = 1 - seg(t, t0, t0 + 0.18); dir = -1 }
+    const el = $('L-' + n), y = (1 - eo(o)) * 7 * dir
+    if (n === 'idle' || n === 'status' || n === 'done') { const sh = SH[n](t); el.style.width = sh.w + 'px'; el.style.height = sh.h + 'px' }
+    el.style.opacity = o
+    el.style.filter = o < 1 ? `blur(${(1 - o) * 5}px)` : 'none'
+    el.style.transform = `translate(-50%,${y}px)`
+  }
+  // 输入
+  const typed = Math.floor(seg(t, 1.5, 3.4) * ASK.length)
+  $('asktxt').textContent = ASK.slice(0, typed)
+  $('askph').style.display = typed ? 'none' : 'inline'
+  $('caret').style.opacity = t < 3.6 ? 0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.cos(t * 5.2), 0.6) : 0
+  $('askbead').style.transform = `scale(${1 + 0.07 * Math.sin(t * 7.5) * win(t, 1.5, 3.4, 0.2, 0.2)})`
+  $('askgo').style.transform = `scale(${1 - 0.13 * Math.sin(seg(t, 3.5, 3.78) * Math.PI)})`
+  // 状态文字
+  const sk = statusAt(t)
+  stSpans.forEach((el, i) => {
+    let o = 0, y = 9
+    if (i === STATUS[sk][1]) { const u = eo(seg(t, STATUS[sk][0] + 0.1, STATUS[sk][0] + 0.42)); o = u; y = (1 - u) * 9 }
+    else if (sk > 0 && i === STATUS[sk - 1][1]) { const u = seg(t, STATUS[sk][0], STATUS[sk][0] + 0.2); o = 1 - u; y = -u * 9 }
+    el.style.opacity = o; el.style.transform = `translateY(${y}px)`; el.style.filter = o < 1 ? `blur(${(1 - o) * 3}px)` : 'none'
+  })
+  // 确认卡
+  $('drain').style.transform = `scaleX(${1 - seg(t, 9.5, 13.5)})`
+  $('yes').style.transform = `scale(${1 - 0.07 * Math.sin(seg(t, 10.93, 11.2) * Math.PI)})`
+  $('tick').style.strokeDashoffset = 1 - eo(seg(t, 12.85, 13.15))
+
+  // ── 流光：屏幕边缘（远）、正在操作的窗口（中） ──
+  const active = win(t, 3.75, 13.3, 0.6, 1.3)
+  $('edge').style.opacity = active * (1 - warmK) * (0.5 + 0.16 * breathe) + bloom * 0.35
+  $('edgeW').style.opacity = warmK * (0.5 + 0.16 * breathe)
+  const rm = win(t, 3.95, 5.0, 0.45, 0.4), rc = win(t, 5.3, 8.9, 0.45, 0.4) + win(t, 11.2, 11.86, 0.3, 0.25)
+  place('rimM', R.mail, 1.5, rm); place('rimMg', R.mail, 8, rm * (0.42 + 0.16 * breathe))
+  place('rimC', R.compose, 1.5, rc); place('rimCg', R.compose, 8, rc * (0.42 + 0.16 * breathe))
+
+  // ── 写邮件的窗口：弹出、填写、发走 ──
+  const inn = spring(seg(t, 5.02, 5.6), 0.12), out = eio(seg(t, 12.0, 12.42))
+  const cs = $('compose').style
+  cs.opacity = clamp(seg(t, 5.02, 5.2)) * (1 - out)
+  cs.transform = `translateY(${(1 - inn) * 18 - out * 54}px) scale(${lerp(0.94, 1, inn) * (1 - out * 0.1)})`
+  field('to', '张三', t, 6.3, 6.9); field('cc', '李四', t, 7.7, 8.2)
+
+  // ── 点击反馈：一圈涟漪，目标轻轻亮一下 ──
+  let wo = 0
+  CLICKS.forEach((c, i) => {
+    const u = seg(t, c.at, c.at + 0.6), el = $('rp' + i), at = curAt(c.at).pos, r = 5 + eo(u) * 27
+    Object.assign(el.style, { left: at[0] - r + 'px', top: at[1] - r + 'px', width: r * 2 + 'px', height: r * 2 + 'px', opacity: u > 0 && u < 1 ? Math.pow(1 - u, 1.4) : 0 })
+    const w = seg(t, c.at, c.at + 0.32)
+    if (c.wash && w > 0 && w < 1) { wo = Math.sin(w * Math.PI) * 0.9; rectTo('wash', c.r, 3, c.rad + 3) }
+  })
+  $('wash').style.opacity = wo
+  rectTo('warm', R.send, 5, 14)
+  $('warm').style.opacity = win(t, 8.95, 11.7, 0.4, 0.25) * (0.7 + 0.3 * breathe)
+
+  // ── 虚拟鼠标：从胶囊里出来，做完回到胶囊 ──
+  const C = curAt(t)
+  const vis = seg(t, 3.9, 4.08) * (1 - seg(t, 13.08, 13.26))
+  let tap = 0
+  for (const c of CLICKS) tap = Math.max(tap, Math.sin(seg(t, c.at - 0.07, c.at + 0.2) * Math.PI))
+  const waitBob = win(t, 9.1, 11.5, 0.4, 0.2) * Math.sin(t * 2.6) * 1.6
+  const sc = lerp(0.55, 1, eo(seg(t, 3.95, 4.5))) * lerp(1, 0.55, eio(seg(t, 12.86, 13.2))) * (1 - 0.14 * tap) * (1 + 0.05 * C.moving)
+  $('cur').style.opacity = vis
+  $('cur').style.transform = `translate(${C.pos[0] - 6}px,${C.pos[1] - 5 + waitBob}px) rotate(${C.ang}deg) scale(${sc})`
+  ;[1, 2, 3, 4].forEach((n) => {
+    const G = curAt(t - n * 0.02), el = $('g' + n)
+    el.style.opacity = vis * C.moving * (0.3 - n * 0.06)
+    el.style.transform = `translate(${G.pos[0] - 6}px,${G.pos[1] - 5}px) rotate(${G.ang}deg) scale(${sc})`
+  })
+
+  // ── 你自己的鼠标：一直是你的。这里演示你亲手点了“发送” ──
+  const rest = [1196, 742], btn = [R.yes.x + R.yes.w * 0.55, R.yes.y + R.yes.h * 0.6]
+  const go = mj(seg(t, 10.0, 10.85)), back = mj(seg(t, 11.45, 12.35))
+  const ux = lerp(lerp(rest[0], btn[0], go), rest[0], back), uy = lerp(lerp(rest[1], btn[1], go), rest[1], back) - Math.sin(go * Math.PI) * 26 * (1 - back)
+  $('user').style.transform = `translate(${ux - 2}px,${uy - 2}px)`
+}
+function place(id, r, pad, o) {
+  Object.assign($(id).style, { left: r.x - pad + 'px', top: r.y - pad + 'px', width: r.w + pad * 2 + 'px', height: r.h + pad * 2 + 'px', opacity: o })
+}
+function rectTo(id, r, pad, rad) {
+  Object.assign($(id).style, { left: r.x - pad + 'px', top: r.y - pad + 'px', width: r.w + pad * 2 + 'px', height: r.h + pad * 2 + 'px', borderRadius: rad + 'px' })
+}
+function field(id, text, t, a, b) {
+  const doneAt = b + 0.06, live = t >= 5.0 && t < 12.4
+  const n = t >= a ? Math.min(text.length, Math.floor(seg(t, a, b) * text.length + 0.5)) : 0
+  $(id + '-typing').textContent = live && t < doneAt ? text.slice(0, n) : ''
+  const tok = $(id + '-tok'), shown = live && t >= doneAt
+  tok.style.display = shown ? 'inline-flex' : 'none'
+  tok.style.transform = `scale(${lerp(0.72, 1, spring(seg(t, doneAt, doneAt + 0.38), 0.2))})`
+  $(id + '-caret').style.display = live && t >= a - 0.12 && t < doneAt + 0.55 ? 'inline-block' : 'none'
+}
+
+// ── 播放；?t=秒 定格在某一时刻（出图用） ──
+window.render = render
+if (Q.has('t')) { document.body.classList.add('still'); render(parseFloat(Q.get('t'))) }
+else {
+  let playing = true, rate = 1, t = 0, last = performance.now()
+  const scrub = $('scrub')
+  function frame(now) {
+    const dt = Math.min(0.1, (now - last) / 1000); last = now
+    if (playing) { t = (t + dt * rate) % LOOP; scrub.value = t }
+    render(t); requestAnimationFrame(frame)
+  }
+  requestAnimationFrame(frame)
+  $('play').onclick = () => { playing = !playing; $('play').textContent = playing ? '暂停' : '播放'; $('play').classList.toggle('on', playing) }
+  $('slow').onclick = () => { rate = rate === 1 ? 0.3 : 1; $('slow').classList.toggle('on', rate !== 1) }
+  scrub.oninput = () => { t = parseFloat(scrub.value); playing = false; $('play').textContent = '播放'; $('play').classList.remove('on') }
+}
+</script>
+</body>
+</html>

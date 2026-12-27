@@ -1,0 +1,217 @@
+{
+ "name": "dept",
+ "say": [
+  "帮我把市场部的三个人都勾上。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 2560,
+ "lastMs": 2560,
+ "events": [
+  [
+   337,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2035,
+   "user_text",
+   {
+    "text": "帮我",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   2515,
+   "user_text",
+   {
+    "text": "帮我把市场",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   3019,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   3041,
+   "user_text",
+   {
+    "text": "帮我把市场部的",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   3135,
+   "user_text",
+   {
+    "text": "帮我把市场部的三个人都勾上。",
+    "final": true,
+    "turnId": "1"
+   }
+  ],
+  [
+   3445,
+   "user_turn",
+   {
+    "text": "帮我把市场部的三个人都勾上。",
+    "addressed": true,
+    "turnId": "1"
+   }
+  ],
+  [
+   4417,
+   "delegate",
+   {
+    "request": "帮用户把市场部的三个人都勾上。",
+    "mode": "act",
+    "turnId": "1"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   860,
+   {
+    "n": 0,
+    "text": "帮",
+    "final": false,
+    "silenceMs": 16
+   }
+  ],
+  [
+   860,
+   {
+    "n": 0,
+    "text": "帮我",
+    "final": false,
+    "silenceMs": 16
+   }
+  ],
+  [
+   1751,
+   {
+    "n": 0,
+    "text": "帮我把",
+    "final": false,
+    "silenceMs": 10
+   }
+  ],
+  [
+   1754,
+   {
+    "n": 0,
+    "text": "帮我把市",
+    "final": false,
+    "silenceMs": 12
+   }
+  ],
+  [
+   1756,
+   {
+    "n": 0,
+    "text": "帮我把市场",
+    "final": false,
+    "silenceMs": 15
+   }
+  ],
+  [
+   1759,
+   {
+    "n": 0,
+    "text": "帮我把市场部",
+    "final": false,
+    "silenceMs": 18
+   }
+  ],
+  [
+   1762,
+   {
+    "n": 0,
+    "text": "帮我把市场部的",
+    "final": false,
+    "silenceMs": 3
+   }
+  ],
+  [
+   1764,
+   {
+    "n": 0,
+    "text": "帮我把市场部的三",
+    "final": false,
+    "silenceMs": 5
+   }
+  ],
+  [
+   2714,
+   {
+    "n": 0,
+    "text": "帮我把市场部的三个",
+    "final": false,
+    "silenceMs": 153
+   }
+  ],
+  [
+   2714,
+   {
+    "n": 0,
+    "text": "帮我把市场部的三个人",
+    "final": false,
+    "silenceMs": 153
+   }
+  ],
+  [
+   2715,
+   {
+    "n": 0,
+    "text": "帮我把市场部的三个人都",
+    "final": false,
+    "silenceMs": 155
+   }
+  ],
+  [
+   2726,
+   {
+    "n": 0,
+    "text": "帮我把市场部的三个人都勾",
+    "final": false,
+    "silenceMs": 166
+   }
+  ],
+  [
+   2766,
+   {
+    "n": 0,
+    "text": "帮我把市场部的三个人都勾上",
+    "final": false,
+    "silenceMs": 207
+   }
+  ],
+  [
+   2772,
+   {
+    "n": 0,
+    "text": "帮我把市场部的三个人都勾上。",
+    "final": false,
+    "silenceMs": 213
+   }
+  ],
+  [
+   2791,
+   {
+    "n": 0,
+    "text": "帮我把市场部的三个人都勾上。",
+    "final": true,
+    "silenceMs": 232
+   }
+  ]
+ ]
+}

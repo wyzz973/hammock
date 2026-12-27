@@ -1,0 +1,40 @@
+{
+  "id": "stepaudio-3-realtime",
+  "label": "阶跃 StepAudio 3",
+  "vendor": "stepfun",
+  "provider": "stepfun",
+  "connector": "openai-realtime",
+  "model": "stepaudio-3-realtime",
+  "audio": { "inputRate": 24000, "outputRate": 24000 },
+  "capabilities": {
+    "fullDuplex": false,
+    "delegation": "tool",
+    "truncate": false,
+    "serverAec": false
+  },
+  "session": {
+    "voice": "elegantgentle-female",
+    "language": "zh",
+    "maxMinutes": 30,
+    "errors": { "project_credit_limit_exceeded": "no_money", "member_project_credit_limit_exceeded": "no_money" }
+  },
+  "tier": "untested",
+  "verified": null,
+  "_evidence": {
+    "docs": "2026-12-21 查看：开发指南“实时对话” https://platform.stepfun.com/docs/zh/guides/developer/realtime ；接口参考（全部客户端和服务器事件）https://platform.stepfun.com/docs/zh/api-reference/realtime/chat.md ；国际站参考 https://platform.stepfun.ai/docs/en/api-reference/realtime/chat.md ；模型页 https://platform.stepfun.com/docs/zh/guides/models/stepaudio-3-realtime ；发布公告 https://platform.stepfun.com/docs/zh/announcements/stepaudio-3-release.md ；价格 https://platform.stepfun.com/docs/zh/guides/pricing/details.md",
+    "endpoint": "wss://api.stepfun.com/v1/realtime?model=stepaudio-3-realtime，Authorization: Bearer（国际站 api.stepfun.ai，用 STEPFUN_BASE_URL 改）。和 stepaudio-2.5-realtime、step-audio-2 同一个地址、同一套事件；2026-12-18 转正式版，预览版的名字 2026-12-31 停用",
+    "session": "旧版 beta 的平铺形态：modalities 文档说固定 ['text','audio']，input_audio_format / output_audio_format 只有 'pcm16'，tools 套一层 { type:'function', function:{...} }（还有内置的 web_search、retrieval，这里不用）；没有 tool_choice、language、转写开关；voice 第一次出声之后就不能改",
+    "audio": "采样率文档没写。输出：开发指南里的网页播放器写死 24000 Hz 单声道 16 位。输入 24000 是推断：官方示例工程 Step-Realtime-Console 是从 OpenAI 的 realtime console 改的（那边录音是 24 kHz），协议也照搬 OpenAI 旧版。第一次真机试时先确认这一项",
+    "voice": "实时接口没有缺省音色和专门的列表；开发指南列了 qingchunshaonv、wenrounansheng、elegantgentle-female、livelybreezy-female（带“等”），国际站参考列了 soft-spoken-gentleman、elegantgentle-female 等；elegantgentle-female 两处都有，所以用它",
+    "turnDetection": "只有 server_vad（prefix_padding_ms 缺省 500、silence_duration_ms 缺省 100、energy_awakeness_threshold 0–5000 缺省 2500），没有语义式；缺省开还是关两份文档说法相反，所以连接器总是显式写上（静音判停设 600 毫秒，100 毫秒太容易把一句话切开）",
+    "transcription": "只有 conversation.item.input_audio_transcription.completed（transcript），没有增量，也没有失败事件；和回应异步，谁先到都可能",
+    "functions": "function_call_arguments.delta / done 只在开发指南里有，增量的字段叫 arguments 不叫 delta，没有 item_id（连接器等 done 拿完整参数）；结果用 function_call_output，然后必须 response.create；文档建议它先说的那句垫话放完再 response.create",
+    "capabilities.fullDuplex": "模型页说是全双工（能识别附和、真被打断才停），但接口只给 server_vad 和 speech_started（文档说“通常用于打断”），没有服务器判定打断的专门事件，所以按回合制处理：语音前台一听到人声就清掉声音",
+    "truncate": "没有 conversation.item.truncate，只能 response.cancel",
+    "price": "0.65 元/会话分钟（39 元/小时；国际站 0.125 美元/分钟），按会话时长计费、精确到秒，从 2026-11-23 起；没有另外的 token 费",
+    "limits": "单次会话最长 30 分钟（到时的事件文档没写）；空闲超时没写；并发按账户档位 5 到 130",
+    "errors": "没钱的两个代号，和 stepfun-ear.json 的一样：https://platform.stepfun.com/docs/zh/api-reference/error-codes.md",
+    "pitfalls": "response.done 里没有用量；response.cancel 说会回 response.cancelled，但服务器事件列表里没有这个事件（连接器两种都认）；参考里有几处样例写错了 type",
+    "unconfirmed": "没有用真实密钥跑过；输入采样率、打断时服务器会不会自己取消回应、30 分钟到时的表现，都要真机确认"
+  }
+}

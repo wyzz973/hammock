@@ -1,0 +1,31 @@
+{
+  "id": "deepgram-ear",
+  "label": "Deepgram 语音识别（不出声）",
+  "vendor": "deepgram",
+  "provider": "deepgram",
+  "connector": "cloud-ear",
+  "model": "nova-3",
+  "audio": { "inputRate": 16000, "outputRate": 24000 },
+  "capabilities": { "fullDuplex": false, "delegation": "tool", "truncate": false, "serverAec": false, "speaks": false, "vision": "none" },
+  "session": {
+    "name": "Deepgram",
+    "upload": {
+      "endpoint": "listen",
+      "headers": { "Authorization": "Token $key", "Content-Type": "audio/wav" },
+      "query": { "model": "$model", "language": "$language", "smart_format": "true", "mip_opt_out": "true", "redact_usage": "true", "keyterm": "$terms" },
+      "raw": true,
+      "terms": { "max": 20, "wideChars": 12 },
+      "text": "results.channels.0.alternatives.0.transcript"
+    }
+  },
+  "tier": "untested",
+  "verified": null,
+  "_evidence": {
+    "docs": "https://developers.deepgram.com/reference/speech-to-text/listen-pre-recorded 、 https://developers.deepgram.com/docs/keyterm",
+    "perHour": { "unit": "$", "upload": 0.34 },
+    "pricing": "带热词的价，不带是 $0.26",
+    "terms": "加起来最多 500 个 token，超了整个请求不收：一个汉字按最多两个算，带汉字的只要 12 个字以内的",
+    "query": "不写 language 就当英文；mip_opt_out 是声音不给它拿去改进模型；redact_usage 是热词不留在用量记录里",
+    "unconfirmed": "没用真密钥试过：快不快、准不准；热词对中文管不管用"
+  }
+}

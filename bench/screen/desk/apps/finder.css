@@ -1,0 +1,29 @@
+.fi-left { width: 178px; background: #e9ebef; border-right: 1px solid #0000001f; }
+.fi-top { height: 48px; }
+.fi-side { padding: 0 10px; } .fi-side em { display: block; margin: 8px 6px 4px; font-style: normal; font-size: 11px; font-weight: 700; color: #00000066; }
+.fi-spot { display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 8px; border-radius: 7px; } .fi-spot.on { background: #0000001a; } .fi-spot span { font-size: 14px; }
+.fi-main { flex: 1; display: flex; flex-direction: column; min-width: 0; background: #fff; }
+.fi-bar { height: 48px; flex: none; display: flex; align-items: center; gap: 6px; padding: 0 14px; border-bottom: 1px solid #00000014; }
+.fi-bar .win-title { font-weight: 700; font-size: 14.5px; margin: 0 auto 0 6px; }
+.fi-nav { width: 28px; height: 28px; font-size: 22px; line-height: 22px; border-radius: 7px; color: #444; } .fi-nav:disabled { opacity: .25; } .fi-nav:not(:disabled):hover { background: #0000000f; }
+.fi-search { width: 150px; height: 26px; border: 0; border-radius: 8px; background: #0000000f; padding: 0 10px; margin-left: 8px; }
+.fi-heads { display: flex; border-bottom: 1px solid #00000014; font-size: 11.5px; color: #555; } .fi-heads:empty { display: none; } .fi-heads > div { padding: 4px 8px; border-right: 1px solid #0000000f; }
+.h-name { flex: 1; padding-left: 44px !important; } .h-date { width: 110px; } .h-size { width: 80px; } .h-kind { width: 110px; }
+.fi-files { flex: 1; position: relative; }
+.fi-foot { height: 24px; line-height: 24px; text-align: center; font-size: 11.5px; color: #666; border-top: 1px solid #00000012; background: #fafafb; }
+.as-icons { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 10px 14px; padding: 18px; }
+.file { user-select: none; }
+.as-icons .file, .desk-col .file { width: 98px; display: grid; justify-items: center; gap: 4px; }
+.as-icons .file-icon, .desk-col .file-icon { padding: 5px; border-radius: 8px; } .as-icons .file-icon svg, .desk-col .file-icon svg, .file-ghost svg { width: 62px; height: 52px; display: block; }
+.file-name { max-width: 98px; padding: 1px 6px; border-radius: 5px; font-size: 12.5px; text-align: center; overflow-wrap: anywhere; line-height: 1.3; }
+.as-icons .file.on .file-icon, .desk-col .file.on .file-icon { background: #00000017; } .as-icons .file.on .file-name, .desk-col .file.on .file-name { background: #1478ff; color: #fff; }
+.as-list .file { display: flex; align-items: center; height: 26px; padding-left: 14px; } .as-list .file:nth-child(even) { background: #f5f6f8; } .as-list .file.on { background: #1478ff; color: #fff; }
+.as-list .file-icon svg { width: 22px; height: 19px; display: block; } .as-list .file-name { flex: 1; max-width: none; text-align: left; margin-left: 6px; }
+.as-list .file span { font-size: 12px; padding: 0 8px; opacity: .8; } .file-date { width: 110px; } .file-size { width: 80px; } .file-kind { width: 110px; }
+.file.drop .file-icon, .fi-spot.drop { background: #1478ff55; box-shadow: 0 0 0 2px #1478ff; } .as-list .file.drop { box-shadow: 0 0 0 2px #1478ff inset; } .fi-files.drop { box-shadow: 0 0 0 2px #1478ff88 inset; }
+.file-edit { width: 98px; font-size: 12.5px; text-align: center; border: 2px solid #1478ff; border-radius: 5px; padding: 0 3px; background: #fff; color: #000; } .as-list .file-edit { flex: 1; text-align: left; }
+.file-ghost { position: absolute; pointer-events: none !important; opacity: .82; display: grid; justify-items: center; } .file-ghost span { padding: 1px 8px; border-radius: 8px; background: #1478ff; color: #fff; font-size: 12px; }
+.band { position: absolute; border: 1px solid #ffffffcc; background: #1478ff2e; box-shadow: 0 0 0 .5px #1478ff; z-index: 3; }
+.fi-trash { flex-basis: 100%; display: flex; justify-content: space-between; align-items: center; padding: 4px 8px 10px; font-weight: 600; } .fi-trash button { padding: 3px 14px; border-radius: 7px; background: #00000014; } .fi-trash button:disabled { opacity: .4; }
+.desk-col { position: absolute; right: 22px; top: 52px; display: flex; flex-direction: column; flex-wrap: wrap-reverse; height: 790px; align-content: flex-start; gap: 14px 10px; }
+.desk-col .file-name { color: #fff; text-shadow: 0 1px 3px #000000b0; font-weight: 500; }

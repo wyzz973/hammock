@@ -1,0 +1,261 @@
+{
+ "name": "aside",
+ "say": [
+  "小王，你把那份文件发我一下，谢谢啊。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 3680,
+ "events": [
+  [
+   429,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2079,
+   "user_text",
+   {
+    "text": "小王",
+    "final": false,
+    "turnId": "6"
+   }
+  ],
+  [
+   2614,
+   "user_text",
+   {
+    "text": "小王，",
+    "final": false,
+    "turnId": "6"
+   }
+  ],
+  [
+   3126,
+   "user_text",
+   {
+    "text": "小王，你把",
+    "final": false,
+    "turnId": "6"
+   }
+  ],
+  [
+   3681,
+   "user_text",
+   {
+    "text": "小王，你把那份",
+    "final": false,
+    "turnId": "6"
+   }
+  ],
+  [
+   4144,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   4164,
+   "user_text",
+   {
+    "text": "小王，你把那份文件发",
+    "final": false,
+    "turnId": "6"
+   }
+  ],
+  [
+   4262,
+   "user_text",
+   {
+    "text": "小王，你把那份文件发我一下，谢谢啊。",
+    "final": true,
+    "turnId": "6"
+   }
+  ],
+  [
+   5764,
+   "user_turn",
+   {
+    "text": "小王，你把那份文件发我一下，谢谢啊。",
+    "addressed": false,
+    "turnId": "6"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   738,
+   {
+    "n": 0,
+    "text": "小",
+    "final": false,
+    "silenceMs": 235
+   }
+  ],
+  [
+   741,
+   {
+    "n": 0,
+    "text": "小王",
+    "final": false,
+    "silenceMs": 238
+   }
+  ],
+  [
+   822,
+   {
+    "n": 0,
+    "text": "小王",
+    "final": true,
+    "silenceMs": 319
+   }
+  ],
+  [
+   1599,
+   {
+    "n": 1,
+    "text": "你",
+    "final": false,
+    "silenceMs": 18
+   }
+  ],
+  [
+   1602,
+   {
+    "n": 1,
+    "text": "你把",
+    "final": false,
+    "silenceMs": 1
+   }
+  ],
+  [
+   1604,
+   {
+    "n": 1,
+    "text": "你把那",
+    "final": false,
+    "silenceMs": 3
+   }
+  ],
+  [
+   2551,
+   {
+    "n": 1,
+    "text": "你把那份",
+    "final": false,
+    "silenceMs": 12
+   }
+  ],
+  [
+   2554,
+   {
+    "n": 1,
+    "text": "你把那份文",
+    "final": false,
+    "silenceMs": 15
+   }
+  ],
+  [
+   2557,
+   {
+    "n": 1,
+    "text": "你把那份文件",
+    "final": false,
+    "silenceMs": 18
+   }
+  ],
+  [
+   2566,
+   {
+    "n": 1,
+    "text": "你把那份文件发",
+    "final": false,
+    "silenceMs": 24
+   }
+  ],
+  [
+   3032,
+   {
+    "n": 1,
+    "text": "你把那份文件发我",
+    "final": false,
+    "silenceMs": 211
+   }
+  ],
+  [
+   3033,
+   {
+    "n": 1,
+    "text": "你把那份文件发我一",
+    "final": false,
+    "silenceMs": 212
+   }
+  ],
+  [
+   3036,
+   {
+    "n": 1,
+    "text": "你把那份文件发我一下",
+    "final": false,
+    "silenceMs": 215
+   }
+  ],
+  [
+   3053,
+   {
+    "n": 1,
+    "text": "你把那份文件发我一下",
+    "final": true,
+    "silenceMs": 232
+   }
+  ],
+  [
+   3900,
+   {
+    "n": 2,
+    "text": "谢",
+    "final": false,
+    "silenceMs": 218
+   }
+  ],
+  [
+   3900,
+   {
+    "n": 2,
+    "text": "谢谢",
+    "final": false,
+    "silenceMs": 218
+   }
+  ],
+  [
+   3907,
+   {
+    "n": 2,
+    "text": "谢谢啊",
+    "final": false,
+    "silenceMs": 221
+   }
+  ],
+  [
+   3917,
+   {
+    "n": 2,
+    "text": "谢谢啊。",
+    "final": false,
+    "silenceMs": 229
+   }
+  ],
+  [
+   3921,
+   {
+    "n": 2,
+    "text": "谢谢啊。",
+    "final": true,
+    "silenceMs": 239
+   }
+  ]
+ ]
+}

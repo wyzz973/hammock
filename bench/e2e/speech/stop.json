@@ -1,0 +1,315 @@
+{
+ "name": "stop",
+ "say": [
+  "把状态筛选切到待审批，勾选赵桂英和郭明，停。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 5080,
+ "events": [
+  [
+   328,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2519,
+   "user_text",
+   {
+    "text": "把状态",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   3017,
+   "user_text",
+   {
+    "text": "把状态筛选",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   4094,
+   "user_text",
+   {
+    "text": "把状态筛选切到待审批",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   4619,
+   "user_text",
+   {
+    "text": "把状态筛选切到待审批，勾",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   5092,
+   "user_text",
+   {
+    "text": "把状态筛选切到待审批，勾选赵桂",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   5522,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   5726,
+   "user_text",
+   {
+    "text": "把状态筛选切到待审批，勾选赵桂英和郭明，停。",
+    "final": true,
+    "turnId": "2"
+   }
+  ],
+  [
+   6008,
+   "user_turn",
+   {
+    "text": "把状态筛选切到待审批，勾选赵桂英和郭明，停。",
+    "addressed": true,
+    "turnId": "2"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   798,
+   {
+    "n": 0,
+    "text": "把",
+    "final": false,
+    "silenceMs": 18
+   }
+  ],
+  [
+   802,
+   {
+    "n": 0,
+    "text": "把状",
+    "final": false,
+    "silenceMs": 4
+   }
+  ],
+  [
+   1749,
+   {
+    "n": 0,
+    "text": "把状态",
+    "final": false,
+    "silenceMs": 7
+   }
+  ],
+  [
+   1752,
+   {
+    "n": 0,
+    "text": "把状态筛",
+    "final": false,
+    "silenceMs": 11
+   }
+  ],
+  [
+   1754,
+   {
+    "n": 0,
+    "text": "把状态筛选",
+    "final": false,
+    "silenceMs": 13
+   }
+  ],
+  [
+   1759,
+   {
+    "n": 0,
+    "text": "把状态筛选切",
+    "final": false,
+    "silenceMs": 18
+   }
+  ],
+  [
+   2568,
+   {
+    "n": 0,
+    "text": "把状态筛选切到",
+    "final": false,
+    "silenceMs": 208
+   }
+  ],
+  [
+   2574,
+   {
+    "n": 0,
+    "text": "把状态筛选切到带",
+    "final": false,
+    "silenceMs": 213
+   }
+  ],
+  [
+   2577,
+   {
+    "n": 0,
+    "text": "把状态筛选切到带审",
+    "final": false,
+    "silenceMs": 217
+   }
+  ],
+  [
+   2582,
+   {
+    "n": 0,
+    "text": "把状态筛选切到带审批",
+    "final": false,
+    "silenceMs": 220
+   }
+  ],
+  [
+   2586,
+   {
+    "n": 0,
+    "text": "把状态筛选切到带审批。",
+    "final": false,
+    "silenceMs": 226
+   }
+  ],
+  [
+   2604,
+   {
+    "n": 0,
+    "text": "把状态筛选切到带审批。",
+    "final": true,
+    "silenceMs": 244
+   }
+  ],
+  [
+   3451,
+   {
+    "n": 1,
+    "text": "勾",
+    "final": false,
+    "silenceMs": 6
+   }
+  ],
+  [
+   3451,
+   {
+    "n": 1,
+    "text": "勾选",
+    "final": false,
+    "silenceMs": 7
+   }
+  ],
+  [
+   4388,
+   {
+    "n": 1,
+    "text": "勾选赵",
+    "final": false,
+    "silenceMs": 8
+   }
+  ],
+  [
+   4390,
+   {
+    "n": 1,
+    "text": "勾选赵贵",
+    "final": false,
+    "silenceMs": 11
+   }
+  ],
+  [
+   4396,
+   {
+    "n": 1,
+    "text": "勾选赵贵英",
+    "final": false,
+    "silenceMs": 16
+   }
+  ],
+  [
+   4397,
+   {
+    "n": 1,
+    "text": "勾选赵贵英和",
+    "final": false,
+    "silenceMs": 18
+   }
+  ],
+  [
+   4691,
+   {
+    "n": 1,
+    "text": "勾选赵贵英和郭",
+    "final": false,
+    "silenceMs": 204
+   }
+  ],
+  [
+   4694,
+   {
+    "n": 1,
+    "text": "勾选赵贵英和郭明",
+    "final": false,
+    "silenceMs": 207
+   }
+  ],
+  [
+   4703,
+   {
+    "n": 1,
+    "text": "勾选赵贵英和郭明。",
+    "final": false,
+    "silenceMs": 215
+   }
+  ],
+  [
+   4716,
+   {
+    "n": 1,
+    "text": "勾选赵贵英和郭明。",
+    "final": true,
+    "silenceMs": 229
+   }
+  ],
+  [
+   5310,
+   {
+    "n": 2,
+    "text": "停",
+    "final": false,
+    "silenceMs": 228
+   }
+  ],
+  [
+   5321,
+   {
+    "n": 2,
+    "text": "停。",
+    "final": false,
+    "silenceMs": 238
+   }
+  ],
+  [
+   5328,
+   {
+    "n": 2,
+    "text": "停。",
+    "final": true,
+    "silenceMs": 248
+   }
+  ]
+ ]
+}

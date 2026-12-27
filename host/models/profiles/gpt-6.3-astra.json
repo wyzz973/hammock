@@ -1,0 +1,28 @@
+{
+  "id": "gpt-6.3-astra",
+  "label": "GPT-6.3 Astra",
+  "vendor": "openai",
+  "provider": "proxy-openai",
+  "connector": "openai-responses",
+  "model": "gpt-6.3-astra",
+  "capabilities": {
+    "vision": true,
+    "thinking": "always",
+    "coordSpace": "view-px"
+  },
+  "tuning": {
+    "thinking": "low"
+  },
+  "alternatives": [{ "provider": "openai", "tier": "untested", "tuning": { "thinkTokens": 2000 } }],
+  "tier": "runs",
+  "_evidence": {
+    "connector": "同 gpt-6.1-terra：反代 /responses 实测可用",
+    "capabilities.vision": "实测：840×1056 截图，5/5 次 click #5；不说单位时答 260,294",
+    "capabilities.thinking": "实测：reasoning.effort=none 与 minimal 都返回 400（\"use low, medium, high, xhigh or max\"），最低只能 low；文档同",
+    "capabilities.coordSpace": "实测：不说单位时答 260,294（截图像素）；没有元素列表时给 [260,294]",
+    "tuning.thinking": "low 是这个模型允许的最低档",
+    "alternatives": "官方直连没有实测。关不掉思考的，官方把思考也算进输出上限，单独问一个位置平常只给 60，另外给它留",
+    "tier": "能跑通，未调优"
+  },
+  "_measured": "2026-12-21，观察包是离屏渲染的样例应用窗口（真实桌面锁屏，未能真实采集）"
+}

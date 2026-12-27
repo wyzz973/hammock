@@ -1,0 +1,306 @@
+{
+ "name": "tidy",
+ "say": [
+  "把设计组那封归档，再把人事部那封标成未读。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 4220,
+ "events": [
+  [
+   344,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2011,
+   "user_text",
+   {
+    "text": "把",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   2538,
+   "user_text",
+   {
+    "text": "把设计组",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   3047,
+   "user_text",
+   {
+    "text": "把设计组那封归",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   3586,
+   "user_text",
+   {
+    "text": "把设计组那封归档，",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   4105,
+   "user_text",
+   {
+    "text": "把设计组那封归档，再把",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   4620,
+   "user_text",
+   {
+    "text": "把设计组那封归档，再把人事部",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   4694,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   4786,
+   "user_text",
+   {
+    "text": "把设计组那封归档，再把人事部那封标成未读。",
+    "final": true,
+    "turnId": "1"
+   }
+  ],
+  [
+   5030,
+   "user_turn",
+   {
+    "text": "把设计组那封归档，再把人事部那封标成未读。",
+    "addressed": true,
+    "turnId": "1"
+   }
+  ],
+  [
+   6790,
+   "delegate",
+   {
+    "request": "把邮件里设计组那封归档，再把人事部那封标成未读。",
+    "mode": "act",
+    "turnId": "1"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   805,
+   {
+    "n": 0,
+    "text": "把",
+    "final": false,
+    "silenceMs": 2
+   }
+  ],
+  [
+   807,
+   {
+    "n": 0,
+    "text": "把设",
+    "final": false,
+    "silenceMs": 3
+   }
+  ],
+  [
+   1757,
+   {
+    "n": 0,
+    "text": "把设计",
+    "final": false,
+    "silenceMs": 139
+   }
+  ],
+  [
+   1757,
+   {
+    "n": 0,
+    "text": "把设计阻",
+    "final": false,
+    "silenceMs": 140
+   }
+  ],
+  [
+   1757,
+   {
+    "n": 0,
+    "text": "把设计阻纳",
+    "final": false,
+    "silenceMs": 141
+   }
+  ],
+  [
+   1760,
+   {
+    "n": 0,
+    "text": "把设计阻纳封",
+    "final": false,
+    "silenceMs": 144
+   }
+  ],
+  [
+   1769,
+   {
+    "n": 0,
+    "text": "把设计阻纳封归",
+    "final": false,
+    "silenceMs": 150
+   }
+  ],
+  [
+   1823,
+   {
+    "n": 0,
+    "text": "把设计阻纳封归党",
+    "final": false,
+    "silenceMs": 206
+   }
+  ],
+  [
+   1846,
+   {
+    "n": 0,
+    "text": "把设计阻纳封归党",
+    "final": true,
+    "silenceMs": 230
+   }
+  ],
+  [
+   2720,
+   {
+    "n": 1,
+    "text": "再",
+    "final": false,
+    "silenceMs": 37
+   }
+  ],
+  [
+   2724,
+   {
+    "n": 1,
+    "text": "再把",
+    "final": false,
+    "silenceMs": 41
+   }
+  ],
+  [
+   3667,
+   {
+    "n": 1,
+    "text": "再把人",
+    "final": false,
+    "silenceMs": 7
+   }
+  ],
+  [
+   3673,
+   {
+    "n": 1,
+    "text": "再把人事",
+    "final": false,
+    "silenceMs": 12
+   }
+  ],
+  [
+   3673,
+   {
+    "n": 1,
+    "text": "再把人事部",
+    "final": false,
+    "silenceMs": 13
+   }
+  ],
+  [
+   3675,
+   {
+    "n": 1,
+    "text": "再把人事部那",
+    "final": false,
+    "silenceMs": 16
+   }
+  ],
+  [
+   3679,
+   {
+    "n": 1,
+    "text": "再把人事部那封",
+    "final": false,
+    "silenceMs": 1
+   }
+  ],
+  [
+   4413,
+   {
+    "n": 1,
+    "text": "再把人事部那封标",
+    "final": false,
+    "silenceMs": 216
+   }
+  ],
+  [
+   4418,
+   {
+    "n": 1,
+    "text": "再把人事部那封标程",
+    "final": false,
+    "silenceMs": 222
+   }
+  ],
+  [
+   4423,
+   {
+    "n": 1,
+    "text": "再把人事部那封标程未",
+    "final": false,
+    "silenceMs": 227
+   }
+  ],
+  [
+   4428,
+   {
+    "n": 1,
+    "text": "再把人事部那封标程未读",
+    "final": false,
+    "silenceMs": 231
+   }
+  ],
+  [
+   4441,
+   {
+    "n": 1,
+    "text": "再把人事部那封标程未读。",
+    "final": false,
+    "silenceMs": 244
+   }
+  ],
+  [
+   4465,
+   {
+    "n": 1,
+    "text": "再把人事部那封标程未读。",
+    "final": true,
+    "silenceMs": 266
+   }
+  ]
+ ]
+}

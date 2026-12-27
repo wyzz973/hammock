@@ -1,0 +1,153 @@
+{
+ "name": "ask",
+ "say": [
+  "现在筛选的是什么状态？"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 2020,
+ "events": [
+  [
+   369,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2491,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   2542,
+   "user_text",
+   {
+    "text": "现在",
+    "final": false,
+    "turnId": "5"
+   }
+  ],
+  [
+   2637,
+   "user_text",
+   {
+    "text": "现在筛选的是什么状态？",
+    "final": true,
+    "turnId": "5"
+   }
+  ],
+  [
+   2943,
+   "user_turn",
+   {
+    "text": "现在筛选的是什么状态？",
+    "addressed": true,
+    "turnId": "5"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   808,
+   {
+    "n": 0,
+    "text": "现",
+    "final": false,
+    "silenceMs": 5
+   }
+  ],
+  [
+   810,
+   {
+    "n": 0,
+    "text": "现在",
+    "final": false,
+    "silenceMs": 7
+   }
+  ],
+  [
+   1759,
+   {
+    "n": 0,
+    "text": "现在筛",
+    "final": false,
+    "silenceMs": 14
+   }
+  ],
+  [
+   1759,
+   {
+    "n": 0,
+    "text": "现在筛选",
+    "final": false,
+    "silenceMs": 15
+   }
+  ],
+  [
+   1765,
+   {
+    "n": 0,
+    "text": "现在筛选的",
+    "final": false,
+    "silenceMs": 20
+   }
+  ],
+  [
+   1765,
+   {
+    "n": 0,
+    "text": "现在筛选的是",
+    "final": false,
+    "silenceMs": 20
+   }
+  ],
+  [
+   1767,
+   {
+    "n": 0,
+    "text": "现在筛选的是什",
+    "final": false,
+    "silenceMs": 2
+   }
+  ],
+  [
+   1769,
+   {
+    "n": 0,
+    "text": "现在筛选的是什么",
+    "final": false,
+    "silenceMs": 4
+   }
+  ],
+  [
+   2232,
+   {
+    "n": 0,
+    "text": "现在筛选的是什么状",
+    "final": false,
+    "silenceMs": 210
+   }
+  ],
+  [
+   2235,
+   {
+    "n": 0,
+    "text": "现在筛选的是什么状态",
+    "final": false,
+    "silenceMs": 213
+   }
+  ],
+  [
+   2261,
+   {
+    "n": 0,
+    "text": "现在筛选的是什么状态",
+    "final": true,
+    "silenceMs": 239
+   }
+  ]
+ ]
+}

@@ -1,0 +1,16 @@
+.ch-left { width: 268px; background: #eef7f3; border-right: 1px solid #0b5a3f1f; display: flex; flex-direction: column; }
+.ch-top { height: 40px; flex: none; } .ch-findbox { padding: 0 12px 8px; }
+.ch-find { width: 100%; height: 28px; border: 0; border-radius: 9px; background: #0b5a3f14; padding: 0 12px; }
+.ch-list { flex: 1; padding: 0 8px; }
+.ch-row { display: flex; align-items: center; gap: 10px; height: 62px; padding: 0 9px; border-radius: 12px; } .ch-row.on { background: #2fbf83; color: #fff; }
+.ch-face { flex: none; width: 42px; height: 42px; line-height: 42px; border-radius: 21px; text-align: center; font-style: normal; font-size: 18px; color: #fff; }
+.ch-mid { flex: 1; min-width: 0; display: grid; } .ch-mid span { font-size: 12px; opacity: .7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ch-mid b { font-size: 14px; }
+.ch-end { display: grid; justify-items: end; gap: 4px; align-self: start; padding-top: 10px; } .ch-end small { font-size: 11px; opacity: .6; } .ch-end em { min-width: 18px; height: 18px; line-height: 18px; padding: 0 5px; border-radius: 9px; background: #ff4d3f; color: #fff; font-style: normal; font-size: 11px; text-align: center; } .ch-end em.quiet { background: #a9b5b0; }
+.ch-main { flex: 1; display: flex; flex-direction: column; background: #fff; min-width: 0; }
+.ch-bar { height: 50px; flex: none; display: flex; align-items: center; padding: 0 20px; border-bottom: 1px solid #00000012; } .ch-to { color: #8a8f8c; } .ch-who { font-weight: 700; font-size: 14.5px; }
+.ch-flow { flex: 1; padding: 14px 20px; display: flex; flex-direction: column; gap: 7px; }
+.ch-msg { display: flex; flex-direction: column; align-items: flex-start; } .ch-msg.me { align-items: flex-end; } .ch-msg small { align-self: center; color: #9aa19d; font-size: 11px; margin: 6px 0; } .ch-msg u { text-decoration: none; font-size: 11.5px; color: #7d8581; margin: 0 0 2px 12px; }
+.ch-msg p { position: relative; margin: 0; max-width: 340px; padding: 8px 14px; border-radius: 18px; background: #e9ecea; font-size: 14.5px; user-select: text; white-space: pre-wrap; } .ch-msg.me p { background: #2fbf83; color: #fff; } .ch-msg sup { position: absolute; right: -8px; top: -10px; }
+.ch-write { display: flex; gap: 10px; align-items: center; padding: 11px 16px; border-top: 1px solid #00000010; }
+.ch-input { flex: 1; height: 36px; padding: 7px 16px; border: 1px solid #00000026; border-radius: 18px; resize: none; font-size: 14.5px; line-height: 20px; } .ch-input:focus { border-color: #2fbf83; }
+.ch-send { height: 34px; padding: 0 18px; border-radius: 17px; background: #2fbf83; color: #fff; font-weight: 600; }

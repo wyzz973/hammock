@@ -1,0 +1,27 @@
+{
+  "id": "stepfun-ear",
+  "label": "阶跃星辰语音识别（不出声）",
+  "vendor": "stepfun",
+  "provider": "stepfun",
+  "connector": "cloud-ear",
+  "model": "stepaudio-3-asr",
+  "audio": { "inputRate": 16000, "outputRate": 24000 },
+  "capabilities": { "fullDuplex": false, "delegation": "tool", "truncate": false, "serverAec": false, "speaks": false, "vision": "none" },
+  "session": {
+    "name": "阶跃星辰",
+    "upload": {
+      "endpoint": "audio/asr/sse",
+      "headers": { "Authorization": "Bearer $key", "Accept": "text/event-stream" },
+      "json": { "audio": { "data": "$audio", "input": { "transcription": { "model": "$model", "language": "$language", "hotwords": "$terms" }, "format": { "type": "wav" } } } },
+      "terms": { "max": 20 }
+    },
+    "errors": { "project_credit_limit_exceeded": "no_money", "member_project_credit_limit_exceeded": "no_money" }
+  },
+  "tier": "untested",
+  "verified": null,
+  "_evidence": {
+    "docs": "https://platform.stepfun.com/docs/zh/api-reference/audio/asr-sse 、 https://platform.stepfun.com/docs/zh/api-reference/error-codes.md",
+    "perHour": { "unit": "¥", "upload": 0.35 },
+    "unconfirmed": "没用真密钥试过：快不快、准不准"
+  }
+}

@@ -1,0 +1,298 @@
+{
+ "name": "butnot",
+ "say": [
+  "勾上杨杰、吴敏、马建国，算了，吴敏不要。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 4240,
+ "lastMs": 4240,
+ "events": [
+  [
+   372,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2152,
+   "user_text",
+   {
+    "text": "钩上",
+    "final": false,
+    "turnId": "7"
+   }
+  ],
+  [
+   2572,
+   "user_text",
+   {
+    "text": "钩上杨",
+    "final": false,
+    "turnId": "7"
+   }
+  ],
+  [
+   3182,
+   "user_text",
+   {
+    "text": "钩上杨杰、吴",
+    "final": false,
+    "turnId": "7"
+   }
+  ],
+  [
+   4252,
+   "user_text",
+   {
+    "text": "钩上杨杰、吴敏、",
+    "final": false,
+    "turnId": "7"
+   }
+  ],
+  [
+   4651,
+   "user_text",
+   {
+    "text": "钩上杨杰、吴敏、马建国，",
+    "final": false,
+    "turnId": "7"
+   }
+  ],
+  [
+   4699,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   4898,
+   "user_text",
+   {
+    "text": "钩上杨杰、吴敏、马建国，算了，吴敏不要。",
+    "final": true,
+    "turnId": "7"
+   }
+  ],
+  [
+   5138,
+   "user_turn",
+   {
+    "text": "钩上杨杰、吴敏、马建国，算了，吴敏不要。",
+    "addressed": true,
+    "turnId": "7"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   800,
+   {
+    "n": 0,
+    "text": "勾",
+    "final": false,
+    "silenceMs": 2
+   }
+  ],
+  [
+   803,
+   {
+    "n": 0,
+    "text": "勾上",
+    "final": false,
+    "silenceMs": 5
+   }
+  ],
+  [
+   1091,
+   {
+    "n": 0,
+    "text": "勾上杨",
+    "final": false,
+    "silenceMs": 214
+   }
+  ],
+  [
+   1097,
+   {
+    "n": 0,
+    "text": "勾上杨洁",
+    "final": false,
+    "silenceMs": 218
+   }
+  ],
+  [
+   1112,
+   {
+    "n": 0,
+    "text": "勾上杨洁",
+    "final": true,
+    "silenceMs": 235
+   }
+  ],
+  [
+   1798,
+   {
+    "n": 1,
+    "text": "吴",
+    "final": false,
+    "silenceMs": 219
+   }
+  ],
+  [
+   1802,
+   {
+    "n": 1,
+    "text": "吴敏",
+    "final": false,
+    "silenceMs": 224
+   }
+  ],
+  [
+   1806,
+   {
+    "n": 1,
+    "text": "吴敏。",
+    "final": false,
+    "silenceMs": 227
+   }
+  ],
+  [
+   1816,
+   {
+    "n": 1,
+    "text": "吴敏。",
+    "final": true,
+    "silenceMs": 238
+   }
+  ],
+  [
+   2661,
+   {
+    "n": 2,
+    "text": "马",
+    "final": false,
+    "silenceMs": 200
+   }
+  ],
+  [
+   2666,
+   {
+    "n": 2,
+    "text": "马建",
+    "final": false,
+    "silenceMs": 205
+   }
+  ],
+  [
+   2671,
+   {
+    "n": 2,
+    "text": "马建国",
+    "final": false,
+    "silenceMs": 208
+   }
+  ],
+  [
+   2686,
+   {
+    "n": 2,
+    "text": "马建国。",
+    "final": false,
+    "silenceMs": 220
+   }
+  ],
+  [
+   2698,
+   {
+    "n": 2,
+    "text": "马建国。",
+    "final": true,
+    "silenceMs": 232
+   }
+  ],
+  [
+   3442,
+   {
+    "n": 3,
+    "text": "算",
+    "final": false,
+    "silenceMs": 218
+   }
+  ],
+  [
+   3446,
+   {
+    "n": 3,
+    "text": "算了",
+    "final": false,
+    "silenceMs": 223
+   }
+  ],
+  [
+   3448,
+   {
+    "n": 3,
+    "text": "算了。",
+    "final": false,
+    "silenceMs": 228
+   }
+  ],
+  [
+   3459,
+   {
+    "n": 3,
+    "text": "算了。",
+    "final": true,
+    "silenceMs": 240
+   }
+  ],
+  [
+   4276,
+   {
+    "n": 4,
+    "text": "无",
+    "final": false,
+    "silenceMs": 56
+   }
+  ],
+  [
+   4281,
+   {
+    "n": 4,
+    "text": "无敏",
+    "final": false,
+    "silenceMs": 61
+   }
+  ],
+  [
+   4286,
+   {
+    "n": 4,
+    "text": "无名不",
+    "final": false,
+    "silenceMs": 65
+   }
+  ],
+  [
+   4429,
+   {
+    "n": 4,
+    "text": "无名不要",
+    "final": false,
+    "silenceMs": 207
+   }
+  ],
+  [
+   4442,
+   {
+    "n": 4,
+    "text": "无敏不要",
+    "final": true,
+    "silenceMs": 221
+   }
+  ]
+ ]
+}

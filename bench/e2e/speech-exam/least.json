@@ -1,0 +1,253 @@
+{
+ "name": "least",
+ "say": [
+  "金额最小的那笔勾上，再点批量通过。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 3400,
+ "lastMs": 3400,
+ "events": [
+  [
+   319,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2015,
+   "user_text",
+   {
+    "text": "金额",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   2492,
+   "user_text",
+   {
+    "text": "金额最小的那",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   3049,
+   "user_text",
+   {
+    "text": "金额最小的那笔",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   3514,
+   "user_text",
+   {
+    "text": "金额最小的那笔勾上，再",
+    "final": false,
+    "turnId": "1"
+   }
+  ],
+  [
+   3871,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   4049,
+   "user_text",
+   {
+    "text": "金额最小的那笔勾上，再点批量通过。",
+    "final": true,
+    "turnId": "1"
+   }
+  ],
+  [
+   4296,
+   "user_turn",
+   {
+    "text": "金额最小的那笔勾上，再点批量通过。",
+    "addressed": true,
+    "turnId": "1"
+   }
+  ],
+  [
+   5346,
+   "delegate",
+   {
+    "request": "在当前页面上找到金额最小的那一笔记录，勾选它，然后点击批量通过按钮。",
+    "mode": "act",
+    "turnId": "1"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   863,
+   {
+    "n": 0,
+    "text": "金",
+    "final": false,
+    "silenceMs": 17
+   }
+  ],
+  [
+   863,
+   {
+    "n": 0,
+    "text": "金额",
+    "final": false,
+    "silenceMs": 18
+   }
+  ],
+  [
+   1750,
+   {
+    "n": 0,
+    "text": "金额最",
+    "final": false,
+    "silenceMs": 8
+   }
+  ],
+  [
+   1753,
+   {
+    "n": 0,
+    "text": "金额最小",
+    "final": false,
+    "silenceMs": 11
+   }
+  ],
+  [
+   1755,
+   {
+    "n": 0,
+    "text": "金额最小的",
+    "final": false,
+    "silenceMs": 13
+   }
+  ],
+  [
+   1757,
+   {
+    "n": 0,
+    "text": "金额最小的那",
+    "final": false,
+    "silenceMs": 15
+   }
+  ],
+  [
+   1760,
+   {
+    "n": 0,
+    "text": "金额最小的那笔",
+    "final": false,
+    "silenceMs": 18
+   }
+  ],
+  [
+   2010,
+   {
+    "n": 0,
+    "text": "金额最小的那笔勾",
+    "final": false,
+    "silenceMs": 207
+   }
+  ],
+  [
+   2013,
+   {
+    "n": 0,
+    "text": "金额最小的那笔钩上",
+    "final": false,
+    "silenceMs": 209
+   }
+  ],
+  [
+   2038,
+   {
+    "n": 0,
+    "text": "金额最小的那笔勾上",
+    "final": true,
+    "silenceMs": 234
+   }
+  ],
+  [
+   2900,
+   {
+    "n": 1,
+    "text": "再",
+    "final": false,
+    "silenceMs": 0
+   }
+  ],
+  [
+   2905,
+   {
+    "n": 1,
+    "text": "在点",
+    "final": false,
+    "silenceMs": 5
+   }
+  ],
+  [
+   3608,
+   {
+    "n": 1,
+    "text": "再点批",
+    "final": false,
+    "silenceMs": 206
+   }
+  ],
+  [
+   3611,
+   {
+    "n": 1,
+    "text": "再点批量",
+    "final": false,
+    "silenceMs": 209
+   }
+  ],
+  [
+   3616,
+   {
+    "n": 1,
+    "text": "再点批量通",
+    "final": false,
+    "silenceMs": 214
+   }
+  ],
+  [
+   3621,
+   {
+    "n": 1,
+    "text": "再点批量通过",
+    "final": false,
+    "silenceMs": 219
+   }
+  ],
+  [
+   3624,
+   {
+    "n": 1,
+    "text": "再点批量通过。",
+    "final": false,
+    "silenceMs": 222
+   }
+  ],
+  [
+   3638,
+   {
+    "n": 1,
+    "text": "再点批量通过。",
+    "final": true,
+    "silenceMs": 236
+   }
+  ]
+ ]
+}

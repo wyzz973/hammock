@@ -1,0 +1,226 @@
+{
+ "name": "surname",
+ "say": [
+  "只看已驳回的，把里面姓郑的勾上。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 3040,
+ "lastMs": 3040,
+ "events": [
+  [
+   345,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2221,
+   "user_text",
+   {
+    "text": "知判",
+    "final": false,
+    "turnId": "5"
+   }
+  ],
+  [
+   2528,
+   "user_text",
+   {
+    "text": "知判已驳回",
+    "final": false,
+    "turnId": "5"
+   }
+  ],
+  [
+   3141,
+   "user_text",
+   {
+    "text": "知判已驳回的",
+    "final": false,
+    "turnId": "5"
+   }
+  ],
+  [
+   3575,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   3607,
+   "user_text",
+   {
+    "text": "知判已驳回的，把里面姓",
+    "final": false,
+    "turnId": "5"
+   }
+  ],
+  [
+   3863,
+   "user_text",
+   {
+    "text": "知判已驳回的，把里面姓郑的勾上。",
+    "final": true,
+    "turnId": "5"
+   }
+  ],
+  [
+   4263,
+   "user_turn",
+   {
+    "text": "知判已驳回的，把里面姓郑的勾上。",
+    "addressed": true,
+    "turnId": "5"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   793,
+   {
+    "n": 0,
+    "text": "只",
+    "final": false,
+    "silenceMs": 17
+   }
+  ],
+  [
+   797,
+   {
+    "n": 0,
+    "text": "只看",
+    "final": false,
+    "silenceMs": 21
+   }
+  ],
+  [
+   1328,
+   {
+    "n": 0,
+    "text": "只看已",
+    "final": false,
+    "silenceMs": 207
+   }
+  ],
+  [
+   1331,
+   {
+    "n": 0,
+    "text": "只看已驳",
+    "final": false,
+    "silenceMs": 210
+   }
+  ],
+  [
+   1333,
+   {
+    "n": 0,
+    "text": "只看已驳回",
+    "final": false,
+    "silenceMs": 212
+   }
+  ],
+  [
+   1337,
+   {
+    "n": 0,
+    "text": "只看已驳回的",
+    "final": false,
+    "silenceMs": 217
+   }
+  ],
+  [
+   1356,
+   {
+    "n": 0,
+    "text": "只看已驳回的",
+    "final": true,
+    "silenceMs": 235
+   }
+  ],
+  [
+   2200,
+   {
+    "n": 1,
+    "text": "把",
+    "final": false,
+    "silenceMs": 1
+   }
+  ],
+  [
+   2204,
+   {
+    "n": 1,
+    "text": "把里",
+    "final": false,
+    "silenceMs": 5
+   }
+  ],
+  [
+   3144,
+   {
+    "n": 1,
+    "text": "把里面",
+    "final": false,
+    "silenceMs": 125
+   }
+  ],
+  [
+   3147,
+   {
+    "n": 1,
+    "text": "把里面姓",
+    "final": false,
+    "silenceMs": 128
+   }
+  ],
+  [
+   3150,
+   {
+    "n": 1,
+    "text": "把里面姓郑",
+    "final": false,
+    "silenceMs": 131
+   }
+  ],
+  [
+   3155,
+   {
+    "n": 1,
+    "text": "把里面姓郑的",
+    "final": false,
+    "silenceMs": 134
+   }
+  ],
+  [
+   3158,
+   {
+    "n": 1,
+    "text": "把里面姓郑的高",
+    "final": false,
+    "silenceMs": 138
+   }
+  ],
+  [
+   3225,
+   {
+    "n": 1,
+    "text": "把里面姓郑的钩上",
+    "final": false,
+    "silenceMs": 205
+   }
+  ],
+  [
+   3241,
+   {
+    "n": 1,
+    "text": "把里面姓郑的勾上",
+    "final": true,
+    "silenceMs": 221
+   }
+  ]
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "name": "one",
+ "say": [
+  "把冯洋的金额改成九十九。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 2280,
+ "events": [
+  [
+   335,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   1993,
+   "user_text",
+   {
+    "text": "把冯",
+    "final": false,
+    "turnId": "3"
+   }
+  ],
+  [
+   2532,
+   "user_text",
+   {
+    "text": "把冯阳",
+    "final": false,
+    "turnId": "3"
+   }
+  ],
+  [
+   2729,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   2825,
+   "user_text",
+   {
+    "text": "把冯阳的金额改成九十九。",
+    "final": true,
+    "turnId": "3"
+   }
+  ],
+  [
+   3106,
+   "user_turn",
+   {
+    "text": "把冯阳的金额改成九十九。",
+    "addressed": true,
+    "turnId": "3"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   800,
+   {
+    "n": 0,
+    "text": "把",
+    "final": false,
+    "silenceMs": 2
+   }
+  ],
+  [
+   802,
+   {
+    "n": 0,
+    "text": "把冯",
+    "final": false,
+    "silenceMs": 4
+   }
+  ],
+  [
+   1747,
+   {
+    "n": 0,
+    "text": "把冯阳",
+    "final": false,
+    "silenceMs": 8
+   }
+  ],
+  [
+   1749,
+   {
+    "n": 0,
+    "text": "把冯阳的",
+    "final": false,
+    "silenceMs": 11
+   }
+  ],
+  [
+   1753,
+   {
+    "n": 0,
+    "text": "把冯阳的金",
+    "final": false,
+    "silenceMs": 13
+   }
+  ],
+  [
+   1755,
+   {
+    "n": 0,
+    "text": "把冯阳的金额",
+    "final": false,
+    "silenceMs": 16
+   }
+  ],
+  [
+   1758,
+   {
+    "n": 0,
+    "text": "把冯阳的金额改",
+    "final": false,
+    "silenceMs": 1
+   }
+  ],
+  [
+   2463,
+   {
+    "n": 0,
+    "text": "把冯洋的金额改成",
+    "final": false,
+    "silenceMs": 209
+   }
+  ],
+  [
+   2465,
+   {
+    "n": 0,
+    "text": "把冯洋的金额改成 9",
+    "final": false,
+    "silenceMs": 211
+   }
+  ],
+  [
+   2470,
+   {
+    "n": 0,
+    "text": "把冯洋的金额改成 99",
+    "final": false,
+    "silenceMs": 215
+   }
+  ],
+  [
+   2492,
+   {
+    "n": 0,
+    "text": "把冯阳的金额改成 99",
+    "final": true,
+    "silenceMs": 238
+   }
+  ]
+ ]
+}

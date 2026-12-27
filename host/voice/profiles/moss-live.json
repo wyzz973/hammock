@@ -1,0 +1,50 @@
+{
+  "id": "moss-live",
+  "label": "MOSS Live",
+  "vendor": "moss",
+  "provider": "moss",
+  "connector": "moss-live",
+  "model": "moss-live-1.1",
+  "audio": { "inputRate": 16000, "outputRate": 24000 },
+  "dispatch": "transcript",
+  "capabilities": {
+    "fullDuplex": true,
+    "delegation": "tool",
+    "truncate": false,
+    "serverAec": false,
+    "verbatim": true,
+    "vision": "screen"
+  },
+  "session": {
+    "endpoint": "/v1/realtime",
+    "standby": { "idleSeconds": 20 },
+    "errors": { "403": "bad_key" },
+    "quirks": {
+      "playback": "server",
+      "scenario": "normal",
+      "toolNames": { "delegate": "computer_task", "stop": "stop_task" }
+    }
+  },
+  "tier": "runs",
+  "verified": null,
+  "place": 1,
+  "_evidence": {
+    "docs": "2026-12-22 读取：场景指南 https://platform.moss.cn/docs/scenarios/moss-live ；WebSocket 接口参考 https://platform.moss.cn/docs/reference/moss-live ；模型页 https://platform.moss.cn/docs/models/moss-live-1.1 ；价格 https://platform.moss.cn/pricing",
+    "tested": "2026-12-22 用真实密钥测过（合成的普通话录音，不开麦克风、不出声；八次连接共 210.2 秒），详细时间线和结论见 host/voice/connectors/moss-live.README.md：握手与三条配置回执；函数调用模式全流程（computer_task 到达、立即回 function_call_output 不引出第二遍应答、说“停”调用 stop_task）；session.thinking.append、不跟 response.create 的 conversation.item.create、session.instructions.append 三条都不出声；response.create 的 speech 一字不差、instructions 照意思说；插话（response.audio.stop reason barge-in）与附和（不停）；本机打断 response.cancel；待机与唤醒；client 回执；委托通道；接话积极度 eager 与 normal 的抢答对比；经 createVoiceSession 的完整一遍（定稿的连接器又走了一遍，加上 setContext 的删旧建新和拆成两条）。“一步一步用同步工具操作”和屏幕画面是同一天另外用真实连接测的",
+    "onlyDocs": "没用真实连接测过、只对照了文档：input.transcript.revised、response.function_call.cancel_requested、session.closing、60 分钟上限的收尾、change_voice、wake_policy、reply_language、prompt 的 cancelCurrent 在语音前台里的实际效果（另外测过直接发 response.cancel 再发 instructions）",
+    "auth": "Authorization: Bearer <MOSS_API_KEY>，只放在握手请求头里；provider moss 的地址缺省 https://api.mosi.cn（MOSS_API_ORIGIN 覆盖），这一家的地址不带 /v1，所以 session.endpoint 写 /v1/realtime",
+    "model": "query 的 model 用稳定 ID moss-live-1.1；session_attached 回的 actual_model_id 是快照 moss-live-1.1-2026-12-03",
+    "audio": "上行 16 kHz PCM16 单声道（pcm16 上行只能 16 kHz）；下行缺省 48 kHz，media.configure 配成 24 kHz；发过 media.mode tagged-v1 后上行每帧前面加 0x00，下行不带前缀",
+    "capabilities.fullDuplex": "实测：它说话时用户插话，约 1.2 秒后服务器自己叫停（response.audio.stop，reason barge-in）；用户只“嗯，对”一声时不停，input.completed 为 no_response",
+    "capabilities.delegation": "tool：三个函数都是 async_effect。函数名 delegate 是保留字（会话配置被拒），所以叫 computer_task；stop 叫 stop_task。不用它的委托通道：交出来比函数调用慢（实测委托 5.0、6.6 秒；函数调用 2.4–3.6 秒）",
+    "capabilities.truncate": "false：缺省用 playback server，服务器按实时速度代为确认播放，客户端不用报放到哪儿（实测插话时服务器给的“用户听到的文字”和按实时速度推算的一致）。改用 session.quirks.playback client 时应改成 true",
+    "note": "session.thinking.append 实测不出声（会话级、带委托编号都试过）。注意：待机时它会把会话唤醒（session.resumed reason client）",
+    "capabilities.verbatim": "response.create 的 speech：实测 50 毫秒内 response.created、约 110 毫秒开始出声，转写和原文一字不差（含引号、文件名、数字、英文单位）。转写是服务器给的文字，不是对声音的独立识别",
+    "capabilities.vision": "WebSocket 才能发画面（WebRTC 不行）；屏幕源 0x06；服务器把上传长边和码率压到 standard 预设的上限 960、1200 kbit/s；开着画面按视听活跃计费",
+    "dispatch": "transcript：话说完约 0.4 秒转写定稿、0.6–1.1 秒 input.completed（带是否回应），而 computer_task 要 2.4–3.6 秒（五次）、委托要 5–6.6 秒才到",
+    "price": "语音活跃 ¥0.25/分钟，视听活跃 ¥0.40/分钟，语音待机 ¥0.05/分钟（两成），视听待机 ¥0.08/分钟；从 session_attached 起计时，收到 session.close 停表；每次建连先预占 3 分钟语音活跃费用（¥0.75），余额不够握手直接 402",
+    "limits": "同一账号最多同时 3 条连接（多了握手 429）；单次连接最长 60 分钟；会话指令累计最多 16000 字；speech 最多 2000 字；append 每条最多 2000 字；消息文本最多 8000 字；异步任务每会话最多 128 个、同时执行最多 4 个、单次最长 120 秒",
+    "standby": "session.standby.idleSeconds 缺省 20（5–60，0 关闭）。实测：只设 idle_timeout_s 时会话开始是活跃的，没有动静约 idle 秒后 session.paused；待机期间照常送音频，开口说话时转写照常、首字不丢，session.resumed 和 response.created 同时到，应答延迟和活跃时一样；response.create 和 thinking.append 都会唤醒；待机时长计入 standby_audio_duration_ms",
+    "pitfalls": "session.updated 的 data.error 非空时整次配置都没生效（连说明文字），连接器当成 VOICE_PROTOCOL；input.completed 会单独来一条没有 turn 的 no_response（没有有效转写），要忽略；scenario 用 eager 时会把一句话在停顿处切成两句，用语音前台现在的说明时还会抢答结果、而且没交出去（normal 下四次都没抢答；eager 下加一条更硬的规矩后不抢答了），所以用 normal；异步函数调用的 task_id 开头是引出它的回复的 run_id（文档说按不透明值处理）；异步函数调用之后，它那句应声有时被服务器以 reason server 收尾（response.audio.stop + response.interrupted，声音其实已经放完）；回了工具结果之后立刻叠一条 response.create 的 instructions 会石沉大海（实测），所以连接器自己发起的回应一律等当前回应结束再发"
+  }
+}

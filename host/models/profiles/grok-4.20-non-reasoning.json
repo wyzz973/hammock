@@ -1,0 +1,28 @@
+{
+  "id": "grok-4.20-non-reasoning",
+  "label": "Grok 4.20 非推理",
+  "vendor": "xai",
+  "provider": "proxy-xai",
+  "connector": "openai-chat",
+  "model": "grok-4.20-non-reasoning",
+  "capabilities": {
+    "vision": true,
+    "thinking": "none",
+    "coordSpace": "view-px"
+  },
+  "tuning": {
+    "thinking": "default"
+  },
+  "alternatives": [{ "provider": "xai", "tier": "untested" }],
+  "tier": "runs",
+  "_evidence": {
+    "connector": "实测：chat 的隐藏前缀约 190 token，responses 约 1850 token，chat 更快；函数调用整块到达",
+    "capabilities.vision": "实测：5/5 次 click #5。图片面积必须 ≥512 像素（8×8、16×16 返回 400，16×32、8×64 正常，与 xAI 文档一致）",
+    "capabilities.thinking": "非推理模型，没有可开关的思考：reasoning_tokens 恒为 0，reasoning_effort=low 被接受但不起作用",
+    "capabilities.coordSpace": "实测：说明用截图像素后给出 [420,280]，落在按钮内；不说单位时回答 260,130（y 偏离），所以靠元素编号为主",
+    "tuning.thinking": "default：没有思考可调",
+    "alternatives": "官方直连没有实测。文档：这个名字是 grok-4.20-0309-non-reasoning 的别名，能直接用",
+    "tier": "能跑通，未调优"
+  },
+  "_measured": "2026-12-21，观察包是离屏渲染的样例应用窗口（真实桌面锁屏，未能真实采集）"
+}

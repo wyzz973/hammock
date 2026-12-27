@@ -1,0 +1,42 @@
+{
+  "id": "qwen-audio-3.1-realtime-flash",
+  "label": "千问 Realtime Flash",
+  "vendor": "dashscope",
+  "provider": "dashscope",
+  "connector": "openai-realtime",
+  "model": "qwen-audio-3.1-realtime-flash",
+  "audio": { "inputRate": 16000, "outputRate": 24000 },
+  "capabilities": {
+    "fullDuplex": true,
+    "delegation": "tool",
+    "truncate": false,
+    "serverAec": false,
+    "textOnly": true
+  },
+  "session": {
+    "voice": "longanqian_v3.1",
+    "language": "zh",
+    "endpoint": "/api-ws/v1/realtime",
+    "errors": { "AllocationQuota.FreeTierOnly": "no_money", "insufficient_quota": "busy", "ModelNotFound": "no_model" }
+  },
+  "tier": "untested",
+  "verified": null,
+  "_evidence": {
+    "capabilities.textOnly": "session.modalities 写成 ['text'] 就只回文字，不生成声音。照文档写的，没用真实密钥试过",
+    "docs": "2026-12-21 查看：客户端事件 https://help.aliyun.com/zh/model-studio/fun-audiochat-client-events （英文镜像 2026-11-18 更新）；服务器事件 https://help.aliyun.com/zh/model-studio/qwen-audio-realtime-server-events （英文镜像 2026-12-07 更新）；WebSocket 接入 https://help.aliyun.com/zh/model-studio/qwen-audio-realtime-websocket-api ；使用说明 https://help.aliyun.com/zh/model-studio/fun-audiochat-realtime ；模型页 https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-realtime-flash",
+    "endpoint": "wss://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api-ws/v1/realtime?model=qwen-audio-3.1-realtime-flash，请求头 Authorization: Bearer（新加坡把 cn-beijing 换成 ap-southeast-1，密钥不通用）。地址由 provider dashscope 按 DASHSCOPE_WORKSPACE_ID 拼出主机，这里的 endpoint 只给路径。旧域名 dashscope.aliyuncs.com 对 3.1 能不能用没查到；model 参数重复会报 1007 Model not found",
+    "session": "旧版 beta 的平铺形态：modalities ['text','audio']、voice、input_audio_format / output_audio_format 都是 'pcm'、input_audio_transcription.language（3.1 才有）、turn_detection、tools（套一层 { type:'function', function:{ name, description, parameters } }）。voice 只在第一次 session.update 生效；没有 tool_choice、create_response、interrupt_response",
+    "audio": "输入 PCM 16 kHz 16 位单声道，输出 PCM 24 kHz；建议 20–40 毫秒送一次",
+    "turnDetection": "smart_turn_v2（文档推荐：声学加语义，多人场景结合上下文）；还有 server_vad（缺省，silence_duration_ms 缺省 800）、smart_turn。smart_turn 模式下“嗯”“啊”一类不打断它，走 conversation.item.ambient_audio_transcription.* 并且不进上下文；speech_stopped 的 reason 为 turn_invalid 表示这句不回应——连接器据此发 addressed 为 false 的 user_turn",
+    "capabilities.fullDuplex": "阿里的发布记录把它叫“全双工”；协议上是服务器判轮次：用户真开口时服务器取消回应（response.done 的 status cancelled、reason turn_detected），附和声不打断。写 true 是为了让语音前台只在服务器判定打断（interrupted）时才清掉声音，而不是一听到人声就清（那样“嗯”一声就把它掐断了）。这是推断，要真机确认",
+    "transcription": "用户转写的增量是 { text, stash }：text 是已经确定的部分，stash 是还没确定的尾巴；连接器显示 text + stash。text 是累计还是增量文档没写清，按累计处理（推断）；定稿是 .completed 的 transcript",
+    "events": "旧版命名：response.audio.delta、response.audio_transcript.delta / done、response.text.delta；没有 response.output_audio.*、rate_limits.updated、output_audio_buffer.*",
+    "truncate": "客户端事件里没有 conversation.item.truncate，所以 truncate 为 false：打断时只能 response.cancel，服务器不知道用户听到哪儿",
+    "functions": "调用照 OpenAI：function_call_arguments.delta / done，结果用 function_call_output（output 必须是 JSON 字符串），然后必须发 response.create；smart_turn 模式下从 speech_started 到 response.done 之间不许 response.create（连接器的排队本来就等用户说完、回应结束）",
+    "price": "北京：每百万 token 文字输入 1.5、音频输入 6、文字输出 4.5、音频输出 12 元（新加坡约贵 13%）；输出既有文字又有音频时只按音频计",
+    "limits": "60 RPM（按建连接算）、10 万 TPM；上下文 262144；音频历史最多 50 轮 / 300 秒；单次会话时长上限文档没写（空闲太久服务器会断开，没给数字）",
+    "errors": "和 qwen-ear.json 的一样：insufficient_quota 在它那儿只是限流。没有这个型号的，从事件里来时没有状态码，要认代号。错误码表 https://help.aliyun.com/zh/model-studio/error-code",
+    "pitfalls": "地址必须是业务空间的域名（DASHSCOPE_WORKSPACE_ID）；invalid_request_error 不断连接，server_error 会断开；WebSocket 没有回声消除",
+    "unconfirmed": "没有用真实密钥跑过；stash 的拼法、smart_turn 下附和声是否也发 speech_started、fullDuplex 的判断，都要真机确认"
+  }
+}

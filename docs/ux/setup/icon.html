@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><title>应用图标</title>
+<!-- 1024 画布，图形 824，四边各留 100：和系统图标的比例一致。导出成 icon.png，打包时再生成 AppIcon.icns。
+     一张吊床，光标躺在里面：你躺着说一句，它来动手。 -->
+<style>html,body{margin:0;background:transparent}
+.i{position:absolute;left:100px;top:100px;width:824px;height:824px;border-radius:186px;overflow:hidden;box-shadow:0 14px 26px rgba(20,70,90,.28);background:
+radial-gradient(62% 58% at 10% 8%,#B4F8E2 0,transparent 72%),radial-gradient(72% 66% at 96% 14%,#9AD1FF 0,transparent 74%),radial-gradient(80% 60% at 30% 106%,#C6C5FF 0,transparent 74%),#B0E7F2}
+.i:after{content:"";position:absolute;inset:0;border-radius:186px;box-shadow:inset 0 0 0 4px rgba(255,255,255,.55),inset 0 26px 40px -22px #fff}
+svg{position:absolute;inset:0;width:824px;height:824px}</style>
+<div class="i"><svg viewBox="0 0 824 824" fill="none" stroke-linecap="round" stroke-linejoin="round"><defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2FDDB4"/><stop offset=".55" stop-color="#35B4EC"/><stop offset="1" stop-color="#5F90FF"/></linearGradient>
+<linearGradient id="f" x1="92" y1="0" x2="732" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2CC9A4"/><stop offset=".36" stop-color="#3AAFEA"/><stop offset=".7" stop-color="#8794F7"/><stop offset="1" stop-color="#FFB99A"/></linearGradient>
+<linearGradient id="s" x1="0" y1="420" x2="0" y2="690" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0C4F86" stop-opacity=".16"/></linearGradient>
+<filter id="d" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#175A86" flood-opacity=".34"/></filter>
+<filter id="e" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="13" flood-color="#145078" flood-opacity=".36"/></filter></defs>
+<!-- 绳子 -->
+<g stroke="#fff" stroke-width="15"><path d="M-20 306 L92 418M844 306 L732 418"/></g>
+<!-- 里面那一侧的布 -->
+<path d="M92 418 C 226 512, 598 512, 732 418 C 640 620, 184 620, 92 418Z" fill="#fff" fill-opacity=".88"/>
+<!-- 躺着的光标 -->
+<g filter="url(#e)"><path transform="translate(214 176) rotate(-6) scale(14.2)" d="M7.600 5.200l20 8.300c1.600.7 1.500 3-.2 3.500l-7.700 2.300-3.300 7.400c-.7 1.600-3 1.400-3.500-.3L5 7.800C4.500 6.100 6 4.600 7.600 5.200z" fill="url(#g)" stroke="#fff" stroke-width="2.100"/></g>
+<!-- 外面那一侧的布 -->
+<g filter="url(#d)"><path d="M92 418 C 210 588, 614 588, 732 418 C 676 762, 148 762, 92 418Z" fill="url(#f)" stroke="#fff" stroke-width="16"/></g>
+<path d="M92 418 C 210 588, 614 588, 732 418 C 676 762, 148 762, 92 418Z" fill="url(#s)"/>
+<g fill="#fff"><circle cx="92" cy="418" r="21"/><circle cx="732" cy="418" r="21"/></g>
+</svg></div>

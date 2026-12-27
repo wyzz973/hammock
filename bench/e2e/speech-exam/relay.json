@@ -1,0 +1,262 @@
+{
+ "name": "relay",
+ "say": [
+  "把发布窗口那封转给韩梅和李雷，先别发。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 4060,
+ "lastMs": 4060,
+ "events": [
+  [
+   344,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2545,
+   "user_text",
+   {
+    "text": "把发布窗口",
+    "final": false,
+    "turnId": "13"
+   }
+  ],
+  [
+   3153,
+   "user_text",
+   {
+    "text": "把发布窗口那封",
+    "final": false,
+    "turnId": "13"
+   }
+  ],
+  [
+   3558,
+   "user_text",
+   {
+    "text": "把发布窗口那封转给韩",
+    "final": false,
+    "turnId": "13"
+   }
+  ],
+  [
+   4508,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   4624,
+   "user_text",
+   {
+    "text": "把发布窗口那封转给韩梅和李雷",
+    "final": false,
+    "turnId": "13"
+   }
+  ],
+  [
+   4717,
+   "user_text",
+   {
+    "text": "把发布窗口那封转给韩梅和李雷，先别发。",
+    "final": true,
+    "turnId": "13"
+   }
+  ],
+  [
+   5113,
+   "user_turn",
+   {
+    "text": "把发布窗口那封转给韩梅和李雷，先别发。",
+    "addressed": false,
+    "turnId": "13"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   795,
+   {
+    "n": 0,
+    "text": "把",
+    "final": false,
+    "silenceMs": 18
+   }
+  ],
+  [
+   801,
+   {
+    "n": 0,
+    "text": "把发",
+    "final": false,
+    "silenceMs": 5
+   }
+  ],
+  [
+   1745,
+   {
+    "n": 0,
+    "text": "把发布",
+    "final": false,
+    "silenceMs": 8
+   }
+  ],
+  [
+   1748,
+   {
+    "n": 0,
+    "text": "把发布窗",
+    "final": false,
+    "silenceMs": 11
+   }
+  ],
+  [
+   1755,
+   {
+    "n": 0,
+    "text": "把发布窗口",
+    "final": false,
+    "silenceMs": 16
+   }
+  ],
+  [
+   1758,
+   {
+    "n": 0,
+    "text": "把发布窗口那",
+    "final": false,
+    "silenceMs": 18
+   }
+  ],
+  [
+   1762,
+   {
+    "n": 0,
+    "text": "把发布窗口那封",
+    "final": false,
+    "silenceMs": 22
+   }
+  ],
+  [
+   2706,
+   {
+    "n": 0,
+    "text": "把发布窗口那封转",
+    "final": false,
+    "silenceMs": 10
+   }
+  ],
+  [
+   2706,
+   {
+    "n": 0,
+    "text": "把发布窗口那封转给",
+    "final": false,
+    "silenceMs": 11
+   }
+  ],
+  [
+   2712,
+   {
+    "n": 0,
+    "text": "把发布窗口那封转给韩",
+    "final": false,
+    "silenceMs": 15
+   }
+  ],
+  [
+   2717,
+   {
+    "n": 0,
+    "text": "把发布窗口那封转给韩梅",
+    "final": false,
+    "silenceMs": 19
+   }
+  ],
+  [
+   3243,
+   {
+    "n": 0,
+    "text": "把发布窗口那封转给韩梅和",
+    "final": false,
+    "silenceMs": 208
+   }
+  ],
+  [
+   3247,
+   {
+    "n": 0,
+    "text": "把发布窗口那封转给韩梅和李",
+    "final": false,
+    "silenceMs": 211
+   }
+  ],
+  [
+   3249,
+   {
+    "n": 0,
+    "text": "把发布窗口那封转给韩梅和李雷",
+    "final": false,
+    "silenceMs": 213
+   }
+  ],
+  [
+   3275,
+   {
+    "n": 0,
+    "text": "把发布窗口那封转给韩梅和李雷",
+    "final": true,
+    "silenceMs": 240
+   }
+  ],
+  [
+   4111,
+   {
+    "n": 1,
+    "text": "先",
+    "final": false,
+    "silenceMs": 73
+   }
+  ],
+  [
+   4115,
+   {
+    "n": 1,
+    "text": "先别",
+    "final": false,
+    "silenceMs": 77
+   }
+  ],
+  [
+   4293,
+   {
+    "n": 1,
+    "text": "先别发",
+    "final": false,
+    "silenceMs": 242
+   }
+  ],
+  [
+   4293,
+   {
+    "n": 1,
+    "text": "先别发。",
+    "final": false,
+    "silenceMs": 242
+   }
+  ],
+  [
+   4297,
+   {
+    "n": 1,
+    "text": "先别发。",
+    "final": true,
+    "silenceMs": 251
+   }
+  ]
+ ]
+}

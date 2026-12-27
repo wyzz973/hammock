@@ -1,0 +1,40 @@
+{
+  "id": "grok-voice-3",
+  "label": "Grok Voice",
+  "vendor": "xai",
+  "provider": "xai-voice",
+  "connector": "openai-realtime",
+  "model": "grok-voice-3.0",
+  "audio": { "inputRate": 24000, "outputRate": 24000 },
+  "capabilities": {
+    "fullDuplex": false,
+    "delegation": "tool",
+    "truncate": true,
+    "serverAec": false,
+    "verbatim": true
+  },
+  "session": {
+    "voice": "eve",
+    "language": "zh",
+    "maxMinutes": 120
+  },
+  "tier": "untested",
+  "verified": null,
+  "_evidence": {
+    "docs": "2026-12-21 查看（docs.x.ai 已 301 跳到 docs.grok.com）：语音对语音 https://docs.grok.com/developers/model-capabilities/audio/speech-to-speech ；接口参考 https://docs.grok.com/developers/rest-api-reference/inference/voice ；模型卡 https://docs.grok.com/developers/models/voice-agent-api ；价格 https://docs.grok.com/developers/pricing ；限额 https://docs.grok.com/developers/rate-limits 。参考里链接的机读结构 /voice-realtime.ws.json 是 404，很多字段名只能照 OpenAI 的写",
+    "endpoint": "文档写的是 wss://api.grok.com/v1/realtime?model=…（Authorization: Bearer）；旧的 api.x.ai 还能不能用没查到，所以目录里另立了 xai-voice。用 XAI_BASE_URL 换了地址的，语音跟着换：那把密钥不能发到官方那儿去",
+    "model": "grok-voice-3.0（grok-voice-latest 是它的别名；grok-voice-2.0 已弃用，同价）。2026-10-14 前后发布（只有二手来源）",
+    "session": "Grok 自己的形态：voice、instructions、turn_detection、tools 平铺在 session 下，音频格式嵌套在 audio.input.format / audio.output.format（{type:'audio/pcm', rate}）；文档里没有 session.type。要不要带、带了会不会被拒，文档没写",
+    "audio": "PCM16 支持 8000–48000 Hz，输入输出可以不同；缺省 24000，文档建议两边都 24 kHz 免得重采样",
+    "turnDetection": "只有 server_vad（或 null 手动）；没有语义式",
+    "transcription": "audio.input.transcription.model 设成 grok-transcribe 才有边说边出的转写，事件叫 conversation.item.input_audio_transcription.updated，给的是累计文本（可能改正前面的字），不是增量；它的字段名文档没写，连接器认 transcript / text / delta。language_hint 用 BCP-47，中文是 zh",
+    "functions": "和 OpenAI 一样：function_call_output 之后发 response.create；并行调用要全部回完才能 response.create。文档建议等上一轮的声音放完再 response.create，否则会叠音——连接器的 say 本来就等估计放完再请求回应",
+    "verbatim": "force_message：conversation.item.create 的条目类型，服务器直接合成这句话，本身就是一轮，不再发 response.create（文档原话：the force_message IS the turn）。所以 capabilities.verbatim 为 true（没有真机验证过）",
+    "truncate": "文档列了 conversation.item.truncate 和 response.cancel；truncate 的字段文档没写，按 OpenAI 的 item_id / content_index / audio_end_ms 发",
+    "noteRole": "say / note 的消息用 user 角色：文档没说 Grok 收不收 system 角色的条目",
+    "price": "0.08 美元/分钟（4.80 美元/小时），另加每条客户端文字输入 0.004 美元（function_call_output 不收）；server_vad 模式按会话时长计费，按键说话只按收发的音频计费",
+    "limits": "单次会话最长 120 分钟（到时的报错文档没写；非官方：max_duration 错误）；区域 us-east-1；并发按档位 10 到 200；可以开 resumption 断线重连（30 分钟不活动丢历史）",
+    "pitfalls": "不支持 output_audio_buffer.clear、conversation.item.retrieve；不发 conversation.item.done、rate_limits.updated、转写失败事件；文字增量两种名字都可能出现（response.text.delta / response.output_text.delta），音频也可能出现旧名 response.audio.delta——连接器都认。WebSocket 没有回声消除",
+    "unconfirmed": "没有用真实密钥跑过；api.x.ai 是否还能用、session.type 会不会被拒、truncate 的字段、转写 updated 事件的字段名，都要真机确认"
+  }
+}

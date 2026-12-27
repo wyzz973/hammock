@@ -1,0 +1,25 @@
+{
+  "id": "openrouter-ear",
+  "label": "OpenRouter 语音识别（不出声）",
+  "vendor": "openrouter",
+  "provider": "openrouter",
+  "connector": "cloud-ear",
+  "model": "openai/whisper-large-v3",
+  "audio": { "inputRate": 16000, "outputRate": 24000 },
+  "capabilities": { "fullDuplex": false, "delegation": "tool", "truncate": false, "serverAec": false, "speaks": false, "vision": "none" },
+  "session": {
+    "name": "OpenRouter",
+    "upload": {
+      "endpoint": "audio/transcriptions",
+      "form": { "model": "$model", "language": "$language", "file": "$audio" }
+    }
+  },
+  "tier": "untested",
+  "verified": null,
+  "_evidence": {
+    "docs": "https://openrouter.ai/docs/guides/overview/multimodal/stt",
+    "pricing": "看型号",
+    "terms": "keyterms[] 只有一部分型号收，不收的整个请求回 400：先不带",
+    "unconfirmed": "没用真密钥试过：快不快、准不准"
+  }
+}

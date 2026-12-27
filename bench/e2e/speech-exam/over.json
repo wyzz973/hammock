@@ -1,0 +1,325 @@
+{
+ "name": "over",
+ "say": [
+  "把两千块以上的待审批都勾上，然后批量通过。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 4380,
+ "lastMs": 4380,
+ "events": [
+  [
+   324,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2504,
+   "user_text",
+   {
+    "text": "把两千",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   3036,
+   "user_text",
+   {
+    "text": "把两千块",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   3554,
+   "user_text",
+   {
+    "text": "把两千块以上的待",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   4066,
+   "user_text",
+   {
+    "text": "把两千块以上的待审批都",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   4598,
+   "user_text",
+   {
+    "text": "把两千块以上的待审批都勾",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   4911,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   5076,
+   "user_text",
+   {
+    "text": "把两千块以上的待审批都勾上，然后批量通过。",
+    "final": true,
+    "turnId": "2"
+   }
+  ],
+  [
+   5244,
+   "user_turn",
+   {
+    "text": "把两千块以上的待审批都勾上，然后批量通过。",
+    "addressed": true,
+    "turnId": "2"
+   }
+  ],
+  [
+   6265,
+   "delegate",
+   {
+    "request": "在当前页面上把所有金额两千块以上的待审批记录都勾选上，然后点击批量通过按钮。",
+    "mode": "act",
+    "turnId": "2"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   863,
+   {
+    "n": 0,
+    "text": "把",
+    "final": false,
+    "silenceMs": 18
+   }
+  ],
+  [
+   863,
+   {
+    "n": 0,
+    "text": "把 2",
+    "final": false,
+    "silenceMs": 20
+   }
+  ],
+  [
+   865,
+   {
+    "n": 0,
+    "text": "把 20",
+    "final": false,
+    "silenceMs": 2
+   }
+  ],
+  [
+   1752,
+   {
+    "n": 0,
+    "text": "把 200",
+    "final": false,
+    "silenceMs": 10
+   }
+  ],
+  [
+   1754,
+   {
+    "n": 0,
+    "text": "把 2000",
+    "final": false,
+    "silenceMs": 12
+   }
+  ],
+  [
+   1755,
+   {
+    "n": 0,
+    "text": "把 2000块",
+    "final": false,
+    "silenceMs": 14
+   }
+  ],
+  [
+   1759,
+   {
+    "n": 0,
+    "text": "把 2000块以",
+    "final": false,
+    "silenceMs": 18
+   }
+  ],
+  [
+   1762,
+   {
+    "n": 0,
+    "text": "把 2000块以上",
+    "final": false,
+    "silenceMs": 20
+   }
+  ],
+  [
+   1765,
+   {
+    "n": 0,
+    "text": "把 2000块以上的",
+    "final": false,
+    "silenceMs": 3
+   }
+  ],
+  [
+   2719,
+   {
+    "n": 0,
+    "text": "把 2000块以上的贷",
+    "final": false,
+    "silenceMs": 10
+   }
+  ],
+  [
+   2728,
+   {
+    "n": 0,
+    "text": "把 2000块以上的代审",
+    "final": false,
+    "silenceMs": 7
+   }
+  ],
+  [
+   2728,
+   {
+    "n": 0,
+    "text": "把 2000块以上的贷审批",
+    "final": false,
+    "silenceMs": 7
+   }
+  ],
+  [
+   2731,
+   {
+    "n": 0,
+    "text": "把 2000块以上的代审批都",
+    "final": false,
+    "silenceMs": 11
+   }
+  ],
+  [
+   2992,
+   {
+    "n": 0,
+    "text": "把 2000块以上的代审批都勾",
+    "final": false,
+    "silenceMs": 211
+   }
+  ],
+  [
+   2994,
+   {
+    "n": 0,
+    "text": "把 2000块以上的代审批都勾上",
+    "final": false,
+    "silenceMs": 212
+   }
+  ],
+  [
+   2998,
+   {
+    "n": 0,
+    "text": "把 2000块以上的代审批都勾上。",
+    "final": false,
+    "silenceMs": 217
+   }
+  ],
+  [
+   3018,
+   {
+    "n": 0,
+    "text": "把 2000块以上的代审批都勾上。",
+    "final": true,
+    "silenceMs": 236
+   }
+  ],
+  [
+   3859,
+   {
+    "n": 1,
+    "text": "然",
+    "final": false,
+    "silenceMs": 17
+   }
+  ],
+  [
+   3859,
+   {
+    "n": 1,
+    "text": "然后",
+    "final": false,
+    "silenceMs": 20
+   }
+  ],
+  [
+   4593,
+   {
+    "n": 1,
+    "text": "然后批",
+    "final": false,
+    "silenceMs": 208
+   }
+  ],
+  [
+   4595,
+   {
+    "n": 1,
+    "text": "然后批量",
+    "final": false,
+    "silenceMs": 210
+   }
+  ],
+  [
+   4601,
+   {
+    "n": 1,
+    "text": "然后批量通",
+    "final": false,
+    "silenceMs": 215
+   }
+  ],
+  [
+   4605,
+   {
+    "n": 1,
+    "text": "然后批量通过",
+    "final": false,
+    "silenceMs": 218
+   }
+  ],
+  [
+   4608,
+   {
+    "n": 1,
+    "text": "然后批量通过。",
+    "final": false,
+    "silenceMs": 223
+   }
+  ],
+  [
+   4622,
+   {
+    "n": 1,
+    "text": "然后批量通过。",
+    "final": true,
+    "silenceMs": 237
+   }
+  ]
+ ]
+}

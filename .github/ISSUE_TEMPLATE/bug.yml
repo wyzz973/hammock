@@ -1,0 +1,43 @@
+name: 故障 / Bug
+description: 报告不正常的地方
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: 提交前请检查截图和日志，不要包含 API 密钥或私人内容。
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 说出或输入的指令、预期结果、实际结果
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 重现步骤
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Hammock 版本
+      description: 在“设置 › 关于”中查看
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: macOS 版本和机型
+    validations:
+      required: true
+  - type: input
+    id: models
+    attributes:
+      label: 使用的模型和语音服务商
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志
+      description: 在“设置 › 关于”中打开
+      render: text

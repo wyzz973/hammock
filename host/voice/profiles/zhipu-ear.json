@@ -1,0 +1,28 @@
+{
+  "id": "zhipu-ear",
+  "label": "智谱语音识别（不出声）",
+  "vendor": "zhipu",
+  "provider": "zhipu",
+  "connector": "cloud-ear",
+  "model": "glm-asr-2512",
+  "audio": { "inputRate": 16000, "outputRate": 24000 },
+  "capabilities": { "fullDuplex": false, "delegation": "tool", "truncate": false, "serverAec": false, "speaks": false, "vision": "none" },
+  "session": {
+    "name": "智谱",
+    "upload": {
+      "endpoint": "audio/transcriptions",
+      "form": { "model": "$model", "file": "$audio" },
+      "maxSeconds": 30
+    },
+    "errors": { "1113": "no_money", "1211": "no_model" }
+  },
+  "tier": "untested",
+  "verified": null,
+  "_evidence": {
+    "docs": "https://docs.bigmodel.cn/api-reference/模型-api/语音转文本 、 https://docs.bigmodel.cn/cn/api/api-code",
+    "perHour": { "unit": "¥", "upload": 0.72 },
+    "limits": "一次最多 30 秒，更长的一句用本机的",
+    "terms": "hotwords 是数组，放进表单时是一格一个还是一段 JSON，文档没写：先不带，名字靠本机按读音换",
+    "unconfirmed": "没用真密钥试过：快不快、准不准"
+  }
+}

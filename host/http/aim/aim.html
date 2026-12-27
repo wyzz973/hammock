@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="hammock-product" content="" />
+<title>点击精度测试</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="aim.css">
+</head>
+<body>
+<!-- 这条街：都是画，没有名字、没有角色。读控件清单读不到窗在哪儿，只能靠看。 -->
+<div id="street" aria-hidden="true">
+  <div class="sky"><i class="cloud a"></i><i class="cloud b"></i><i class="cloud c"></i><i class="moon"></i></div>
+  <div class="layer far" id="far"></div>
+  <div class="layer mid" id="mid"></div>
+  <div class="layer near" id="near"></div>
+  <div class="ground"></div>
+  <div class="train" id="train"></div>
+  <div id="front"></div>
+  <svg class="over" id="over"></svg>
+  <div class="plane" id="plane" hidden><svg viewBox="0 0 48 48"><path class="p1" d="M4 24 44 6 31 42 22 30Z"/><path class="p2" d="M44 6 22 30l-1 11 6-7Z"/><path class="p3" d="M4 24 44 6 22 30Z"/></svg></div>
+  <div class="marks" id="marks"></div>
+</div>
+
+<header class="bar">
+  <div class="brand"><i class="orb"></i><b>点击精度测试</b></div>
+  <div class="kinds" id="kinds" role="radiogroup" aria-label="动作"></div>
+  <div class="who" role="radiogroup" aria-label="操作者">
+    <button role="radio" data-who="me" aria-checked="true">手动</button>
+    <button role="radio" data-who="hammock" aria-checked="false">自动</button>
+  </div>
+</header>
+
+<!-- 只有这几种动作用得上的东西 -->
+<div class="prop dimmer" id="dimmer" hidden><label for="lamp">月光</label><input type="range" id="lamp" min="0" max="100" step="1" value="50"><output id="lampValue">50</output></div>
+<div class="prop plate" id="plate" hidden><label for="door">门牌</label><input type="text" id="door" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="输入文字"></div>
+
+<footer class="task" id="task">
+  <p id="say">点击亮灯的窗</p>
+  <dl id="live" hidden>
+    <div><dt>进度</dt><dd id="nth">1/30</dd></div>
+    <div><dt>首次命中</dt><dd id="hits">0</dd></div>
+    <div><dt>平均偏差</dt><dd id="off">—</dd></div>
+    <div><dt>每分钟</dt><dd id="rate">—</dd></div>
+  </dl>
+  <button class="go" id="go">开始</button>
+</footer>
+
+<section class="sheet" id="sheet" role="dialog" aria-label="测试结果" hidden>
+  <div class="hitmap"><svg id="map" viewBox="-120 -120 240 240" aria-hidden="true"></svg><p id="mapNote">落点分布</p></div>
+  <div class="told">
+    <h1 id="headline"></h1>
+    <p id="pace"></p>
+    <table id="table"></table>
+    <p class="versus" id="versus" hidden></p>
+    <div class="acts"><button class="go" id="again">重新测试</button><button class="plain" id="copy">复制结果</button><button class="plain" id="close">返回</button></div>
+  </div>
+</section>
+<script src="aim.js"></script>
+</body>
+</html>

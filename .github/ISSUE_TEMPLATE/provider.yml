@@ -1,0 +1,28 @@
+name: 服务商测试 / Provider report
+description: 反馈用真实密钥测试某个服务商的结果
+body:
+  - type: input
+    id: provider
+    attributes:
+      label: 服务商和模型
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 用途
+      options: [模型, 语音识别, 实时语音]
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: 结果
+      options: [正常, 可以连接但效果不佳, 无法连接]
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 详细情况
+      description: 错误提示、执行过的指令。不要包含 API 密钥

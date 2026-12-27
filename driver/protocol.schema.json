@@ -1,0 +1,1326 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "与 Sources/HammockDriver/Service/NativeProtocol.generated.swift 一起手工维护；tests/swift/ProtocolSchemaTests.swift 校验两者一致。最初由 DSH 的共享操作定义生成。",
+  "title": "hammock-driver native request",
+  "description": "坐标是全局屏幕点：主屏左上角是原点，往右往下为正。",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string",
+          "const": "permissionStatus"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "fresh": {
+              "type": "boolean",
+              "description": "让新起的短命进程来答：录屏那一项，开着的进程一直拿到旧答案。"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string",
+          "const": "requestPermission"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "permission": {
+              "type": "string",
+              "enum": [
+                "accessibility",
+                "screenRecording"
+              ]
+            },
+            "settingsMessage": {
+              "type": "string",
+              "minLength": 1
+            },
+            "instruction": {
+              "type": "string",
+              "minLength": 1
+            },
+            "backLabel": {
+              "type": "string",
+              "minLength": 1
+            },
+            "finderLabel": {
+              "type": "string",
+              "minLength": 1
+            },
+            "unavailableMessage": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pollIntervalMs": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "permission",
+            "settingsMessage",
+            "instruction",
+            "backLabel",
+            "finderLabel",
+            "unavailableMessage",
+            "pollIntervalMs"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string",
+          "const": "openPermissionSettings"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "permission": {
+              "type": "string",
+              "enum": [
+                "accessibility",
+                "screenRecording"
+              ]
+            },
+            "settingsMessage": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "permission",
+            "settingsMessage"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string",
+          "const": "startScreenStream"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "description": "画面从哪来。screen 是真实的屏幕采集（需要屏幕录制权限，没有时报 PERMISSION_DENIED，不弹授权）；test-pattern 是合成的测试图案，只在调试构建里有（发布构建报 UNSUPPORTED）。缺省 screen。",
+              "type": "string",
+              "enum": [
+                "screen",
+                "test-pattern"
+              ]
+            },
+            "display": {
+              "description": "采哪块显示器：main 是主显示器，cursor 是此刻鼠标所在的那块，数字是显示器编号。缺省 main。不能和 windowId 同时给。",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "main",
+                    "cursor"
+                  ]
+                },
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                }
+              ]
+            },
+            "windowId": {
+              "description": "只采这一个窗口（测试用样例窗口时这样用）。",
+              "type": "string",
+              "minLength": 1
+            },
+            "fps": {
+              "description": "帧率上限。",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30
+            },
+            "maxLongSide": {
+              "description": "输出长边上限，像素；等比缩小，不放大，宽高取偶数。",
+              "type": "integer",
+              "minimum": 64,
+              "maximum": 4096
+            },
+            "bitrateKbps": {
+              "description": "目标码率；任意 1 秒内不超过它的 1.5 倍。",
+              "type": "integer",
+              "minimum": 50,
+              "maximum": 20000
+            },
+            "keyframeIntervalMs": {
+              "description": "关键帧间隔。",
+              "type": "integer",
+              "minimum": 200,
+              "maximum": 60000
+            },
+            "excludeWindowIds": {
+              "type": "array",
+              "maxItems": 256,
+              "items": {
+                "type": "string",
+                "pattern": "^[1-9][0-9]*$"
+              },
+              "description": "不进画面的窗口（外壳的胶囊、气泡、虚拟鼠标）。这些窗口所在进程的其他窗口，包括之后新建的，也一并不进画面。"
+            },
+            "pauseForBundleIds": {
+              "description": "这些应用在最前面时不发新帧（screen.state 为 paused，reason 为 app）。系统处于安全输入状态（正在输密码）时总是暂停（reason 为 secure_input）。",
+              "type": "array",
+              "maxItems": 256,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "fps",
+            "maxLongSide",
+            "bitrateKbps",
+            "keyframeIntervalMs"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false,
+      "description": "开一路屏幕流：H.264（Annex B，每帧以 AUD 开头，关键帧带 SPS/PPS，Constrained Baseline，没有 B 帧），画面里有用户真实的鼠标指针。回复 { streamId, width, height, fps, codec: 'h264', state, reason? }。之后 helper 向这条连接推送 type 为 event 的帧：screen.frame { streamId, seq, keyframe, captureMs（采集时刻，墙上时钟毫秒）, data（base64 的一整帧） } 和 screen.state { streamId, state: live|paused|ended, reason? }。画面没变时每秒至少补发一帧；暂停结束后的第一帧是关键帧。流属于这条连接，连接断了就停；每条连接最多一路。"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string",
+          "const": "stopScreenStream"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "streamId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "streamId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false,
+      "description": "停掉本连接的一路屏幕流。回复 { stopped, stats? }。"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string",
+          "const": "requestScreenKeyframe"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "streamId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "streamId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false,
+      "description": "让本连接的屏幕流下一帧出关键帧（画面不变时马上用最近一帧出一个）。回复 { requested }。"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string",
+          "const": "lookScreen"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "display": {
+              "description": "看哪块屏：front 是最前面那个窗口所在的屏（没有窗口就是鼠标所在的），cursor 是鼠标所在的屏，main 是主屏，数字是显示器编号。缺省 front。",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "front",
+                    "cursor",
+                    "main"
+                  ]
+                },
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                }
+              ]
+            },
+            "image": {
+              "description": "要不要图，要多大。false 不要图；缺省长边 1600、质量 0.6 的 JPEG，不放大。",
+              "oneOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "maxLongSide": {
+                      "description": "长边最多这么多像素。",
+                      "type": "integer",
+                      "minimum": 16,
+                      "maximum": 8192
+                    },
+                    "quality": {
+                      "description": "JPEG 质量。",
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 1
+                    },
+                    "region": {
+                      "description": "只要这一块 [x, y, w, h]，全局屏幕点。从原始像素里裁，出了屏幕的部分裁掉，全在外面报 INVALID_PARAMS。",
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 4,
+                      "maxItems": 4
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "after": {
+              "description": "要这一刻（墙上时钟毫秒）之后的样子。",
+              "type": "number"
+            },
+            "quietMs": {
+              "description": "再等画面连续这么久没有明显变化。",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60000
+            },
+            "timeoutMs": {
+              "description": "after 和 quietMs 一共最多等多久。缺省 0，马上回手头最新的。",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60000
+            },
+            "since": {
+              "description": "和这个编号的那一张比，给出变了哪儿。",
+              "type": "integer",
+              "minimum": 0
+            },
+            "trail": {
+              "description": "since 之后画面明显动过的，按先后挑几张小图，不含最后这一张。缺省长边 640、质量 0.5。",
+              "type": "object",
+              "properties": {
+                "max": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "maxLongSide": {
+                  "type": "integer",
+                  "minimum": 16,
+                  "maximum": 8192
+                },
+                "quality": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 1
+                }
+              },
+              "additionalProperties": false
+            },
+            "excludeWindowIds": {
+              "description": "不进画面的窗口，连同它们所在的进程（外壳自己）。",
+              "type": "array",
+              "maxItems": 256,
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[1-9][0-9]*$"
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  }
+                ]
+              }
+            },
+            "excludeBundleIds": {
+              "description": "不进画面的应用（密码管理器）。它们的窗口仍在 windows 里，标题留空，hidden 为 true。",
+              "type": "array",
+              "maxItems": 256,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "text": {
+              "description": "顺便在后台把这一眼里的字全认起来，不耽误这一次回复；等会儿 screenText、shapesAt 来要就是现成的。缺省 false。",
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false,
+      "description": "看一眼整块屏，不和别的请求排队。第一次调用开始采集，60 秒没人看就停。回复 { seq, at, fresh, quiet, display, displays, image, changed: { share, box, parts } | null, trail, cursor, front, windows }；changed.parts 是变了的分成几处，大的在前，最多 6 处。没有屏幕录制权限时报 PERMISSION_DENIED，不弹授权。画面只在内存里，不落盘。"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string",
+          "const": "stopScreen"
+        },
+        "params": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false,
+      "description": "马上停掉整屏采集，丢掉留着的画面。回复 { stopped }。"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string",
+          "const": "frontElements"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "maxElements": {
+              "description": "控件最多几个。缺省 250。",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2000
+            },
+            "maxTexts": {
+              "description": "文字最多几段。缺省 120。",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000
+            },
+            "timeoutMs": {
+              "description": "最多读多久，到时间就把读到的先回来。缺省 250。",
+              "type": "integer",
+              "minimum": 20,
+              "maximum": 10000
+            },
+            "excludeBundleIds": {
+              "description": "这些应用在最前面时不读，加在上一次 lookScreen 给的那份上。第一眼之前就要读的，靠这一项。",
+              "type": "array",
+              "maxItems": 256,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false,
+      "description": "最前面那个窗口里看得见的控件和文字，连同开着的菜单、弹出框、面板。回复 { pid, windowId, title, tookMs, truncated, loading?, elements, texts }，bounds 是全局屏幕点 [x, y, w, h]，已按窗口和滚动区域裁过；滑块带 min、max；loading 是窗口里的网页还没出来；不进画面的应用只说是谁，带 hidden。没有句柄，id 只在这一次回复里有意义。"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string",
+          "const": "elementAt"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "description": "全局屏幕点。",
+              "type": "number"
+            },
+            "y": {
+              "description": "全局屏幕点。",
+              "type": "number"
+            },
+            "timeoutMs": {
+              "description": "最多等多久。缺省 80。",
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 5000
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false,
+      "description": "屏幕上这一点最上面的控件，哪个应用的都行，不算外壳自己的。回复 { element | null, pid, bundleId, name, windowId }，滑块带 min、max。"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string",
+          "const": "locateText"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "description": "要找的字。比的时候去掉空白和标点，不分大小写、全半角。",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            },
+            "x": {
+              "description": "在这一点附近找。x、y 要一起给；不给就在最前面那个窗口里找。",
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "radius": {
+              "description": "找多大一块：以这一点为中心、边长两倍于它的方框。缺省 180。",
+              "type": "number",
+              "minimum": 8,
+              "maximum": 2000
+            },
+            "timeoutMs": {
+              "description": "最多找多久，到时间回空。缺省 250。",
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 10000
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false,
+      "description": "几个字在屏幕上占的地方，跨行的一行一块，好几处时取最近的。先问控件，读不到的在这一帧画面里认字。回复 { rects: [[x, y, w, h]], via: ax | ocr | null, tookMs }；找不到是空的，不报错。"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string",
+          "const": "screenText"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "display": {
+              "description": "看哪块屏：front 是最前面那个窗口所在的屏（没有窗口就是鼠标所在的），cursor 是鼠标所在的屏，main 是主屏，数字是显示器编号。缺省 front。",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "front",
+                    "cursor",
+                    "main"
+                  ]
+                },
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                }
+              ]
+            },
+            "region": {
+              "description": "只要这一块 [x, y, w, h]，全局屏幕点；骑在边上的行给整行。出了屏幕的部分不算，全在外面报 INVALID_PARAMS。",
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "timeoutMs": {
+              "description": "最多等多久。到时间有多少给多少（complete 是 false），剩下的在后台接着认，下次来就有。0 是先准备着，马上就回。缺省 600。",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5000
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false,
+      "description": "一块屏上的字全认出来，从上到下、从左到右。没变过的地方用上次认的，只重认变了的。回复 { seq, at, display, complete, tookMs, lines: [{ text, bounds: [x, y, w, h], confidence, words?: [{ text, bounds }] }] }；一行里有空白隔开的几段才带 words，隔得比字高还宽的直接是两行。"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string",
+          "const": "shapesAt"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "radius": {
+              "description": "找多远以内的，点。缺省 40。",
+              "type": "number",
+              "minimum": 8,
+              "maximum": 200
+            },
+            "timeoutMs": {
+              "description": "这一带的字还没认过时，最多等它认多久。缺省 60。",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5000
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false,
+      "description": "这一点附近的图形，从近到远，最多 12 个：glyph 是图标、勾选框、开关、色块这样一个紧凑的小东西，box 是有边框或者有底色的一整块（按钮、输入框、格子）。认出来的字里的笔画不算。回复 { seq, at, textKnown, tookMs, shapes: [{ kind: glyph | box, bounds: [x, y, w, h], distance }] }；点在里面 distance 是 0，textKnown 是 false 说明字还没认全，里面可能混着字。"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string",
+          "const": "findLike"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "sample": {
+              "description": "照着谁找：编号是 seq 的那张画面里的一块（全局屏幕点；框得松一点不要紧，会收到东西的边上），或者学过的一个样子的编号。",
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "seq": {
+                      "type": "integer"
+                    },
+                    "rect": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 4,
+                      "maxItems": 4
+                    }
+                  },
+                  "required": [
+                    "seq",
+                    "rect"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "region": {
+              "description": "只在这一块里找 [x, y, w, h]，全局屏幕点；正中间落在里面的才算。缺省是整块屏：学样子的那块。",
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "near": {
+              "description": "[x, y]，全局屏幕点。给了就从近到远排，每一个多带 distance。",
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "radius": {
+              "description": "只要离 near 这么远以内的，点。",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "max": {
+              "description": "最多给几个。缺省 40。",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "timeoutMs": {
+              "description": "到这么久还没找完，就把找到的先给出来（complete 是 false）。缺省 80。",
+              "type": "number",
+              "minimum": 20,
+              "maximum": 5000
+            }
+          },
+          "required": [
+            "sample"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false,
+      "description": "照样子找：现在这一帧里，和 sample 长得一样的都在哪儿。大小、底色、旁边是什么都不要紧；颜色不一样的不算（亮着的和灭了的、勾上的和没勾的分得开）。回复 { sample: 样子的编号, seq, at, complete, tookMs, found: [{ bounds: [x, y, w, h], score: 0..1, distance? }] }，像的在前。编号下次可以直接用，每条连接记最近 32 个，stopScreen、断线就清掉。认不得 seq 或 id 报 LOOK_CHANGED，details.what 说是哪一样；框里没有成形的东西报 INVALID_ARGUMENT。"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string",
+          "const": "screenInput"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "do": {
+              "description": "做什么。",
+              "type": "string",
+              "enum": [
+                "move",
+                "click",
+                "down",
+                "up",
+                "drag",
+                "scroll",
+                "key",
+                "type"
+              ]
+            },
+            "x": {
+              "description": "全局屏幕点。x、y 要一起给；不给就在鼠标现在的地方。",
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "button": {
+              "description": "缺省 left。",
+              "type": "string",
+              "enum": [
+                "left",
+                "right",
+                "middle"
+              ]
+            },
+            "count": {
+              "description": "连点几下。",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3
+            },
+            "modifiers": {
+              "description": "一起按着的修饰键。",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "shift",
+                  "control",
+                  "ctrl",
+                  "option",
+                  "alt",
+                  "command",
+                  "win",
+                  "fn"
+                ]
+              }
+            },
+            "path": {
+              "description": "drag 走的路：按下、沿着走、松开。",
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 512,
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            },
+            "durationMs": {
+              "description": "move、drag 走多久。move 缺省 0，drag 缺省 160。",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "dx": {
+              "description": "scroll 的像素，正数往右看。",
+              "type": "number"
+            },
+            "dy": {
+              "description": "scroll 的像素，正数往下看。",
+              "type": "number"
+            },
+            "key": {
+              "description": "键名；另外还有媒体键 playpause、next、previous、volumeup、volumedown、mute、brightnessup、brightnessdown，它们不带修饰键，expect 和 onlyBundleIds 管不着。",
+              "type": "string",
+              "minLength": 1
+            },
+            "holdMs": {
+              "description": "按住多久。drag 是按下之后、开始走之前，缺省 25。",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "cornerMs": {
+              "description": "drag 经过拐角（25 度以上）时停多久，到了终点至少也停这么久再松开。缺省不停。",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "text": {
+              "description": "type 要打的字，直接打进有焦点的地方，不经过输入法。",
+              "type": "string",
+              "minLength": 1
+            },
+            "expect": {
+              "description": "落点周围和那一张里不一样了，就什么都不发，报 LOOK_CHANGED。",
+              "type": "object",
+              "properties": {
+                "seq": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "radius": {
+                  "description": "缺省 28。",
+                  "type": "number",
+                  "minimum": 2,
+                  "maximum": 400
+                },
+                "tolerance": {
+                  "description": "缺省 0.25。",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": [
+                "seq"
+              ],
+              "additionalProperties": false
+            },
+            "onlyBundleIds": {
+              "description": "指针：落点上最上面的窗口；键盘：最前面的应用。不在里面就什么都不发，报 APP_NOT_ALLOWED。",
+              "type": "array",
+              "maxItems": 256,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "do"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false,
+      "description": "真的键鼠，发到系统。按到的先后一个一个做，不和别的请求排队。回复 { ok, from, at, cursor }：from 是第一个起作用的事件发出的时刻，at 是最后一个。被带外停止、被取消、连接断了：按着的键马上松开，走到一半的拖动先回到按下的地方。"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string",
+          "const": "reflex"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "sample": {
+              "description": "照着谁找：编号是 seq 的那张画面里的一块（全局屏幕点；框得松一点不要紧，会收到东西的边上），或者学过的一个样子的编号。",
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "seq": {
+                      "type": "integer"
+                    },
+                    "rect": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 4,
+                      "maxItems": 4
+                    }
+                  },
+                  "required": [
+                    "seq",
+                    "rect"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "act": {
+              "description": "看见了怎么点。缺省左键点一下。",
+              "type": "object",
+              "properties": {
+                "button": {
+                  "description": "缺省 left。",
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right",
+                    "middle"
+                  ]
+                },
+                "count": {
+                  "description": "1 单击，2 双击，3 三击。缺省 1。",
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 3
+                },
+                "modifiers": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "alt",
+                      "command",
+                      "control",
+                      "ctrl",
+                      "fn",
+                      "option",
+                      "shift",
+                      "win"
+                    ]
+                  }
+                },
+                "holdMs": {
+                  "description": "按住这么久再松。",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 10000
+                }
+              },
+              "additionalProperties": false
+            },
+            "region": {
+              "description": "只在这一块里找 [x, y, w, h]，全局屏幕点。缺省是 windowId 那个窗口；没给窗口就是整块屏。",
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "windowId": {
+              "description": "只在这个窗口还是最前面那个时才点（十进制字符串）：每次按下去之前都看一眼，换了窗口、关了、上面冒出对话框或菜单，就停手。",
+              "type": "string"
+            },
+            "same": {
+              "description": "同一处（正中间差不到 4 点）这一回里最多点几次，不管中间点没点过别处。缺省 1。",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 99
+            },
+            "max": {
+              "description": "最多点几次。缺省 1000。",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "idleMs": {
+              "description": "这么久没有新的可点，就算完了。缺省 2500。",
+              "type": "number",
+              "minimum": 50,
+              "maximum": 60000
+            },
+            "totalMs": {
+              "description": "最多做这么久。缺省 60000。",
+              "type": "number",
+              "minimum": 100,
+              "maximum": 60000
+            },
+            "gapMs": {
+              "description": "点完一个，隔这么久再点下一个。缺省 0。",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "onlyBundleIds": {
+              "description": "只点这些应用，和 screenInput 的一样。",
+              "type": "array",
+              "maxItems": 256,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "sample"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false,
+      "description": "本机自己盯着做：每来一张新画面就照样子找，看见一个点一个的正中间，不用再问模型。点过的要没了、又冒出来才算新的；点了没反应的跳过；同时有几个，从离鼠标近的点起；外壳挡着的不点。和 screenInput 同一条队、同一套规矩。每点一下发事件 { type: event, event: reflex.did, id: 这次请求的编号, x, y, at }。回复 { sample, seq, ended, done: [{ x, y, at, seenAt }], left: [[x, y, w, h]] }：at 是按下去的时刻，seenAt 是最先看见它的那一帧的时刻，left 是停下来时画面上还和样子一样的。ended：idle 这么久没有新的，max 点够了数，time 到时间了，user 用户自己动了键鼠，window 最前面不是 windowId 了，again 剩下的都是点够 same 次又冒出来的。被停止、取消时照旧报错；做到一半出别的错，details.done 是已经点了的。"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string",
+          "const": "openForward"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "app": {
+              "description": "用户嘴里的名字、英文名或 bundle id。",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "url": {
+              "description": "只收 http、https；用 app 或者缺省浏览器打开。",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192
+            },
+            "onlyBundleIds": {
+              "description": "要打开的应用（给 url 时是要用的那个浏览器）不在里面就什么都不做，报 APP_NOT_ALLOWED。",
+              "type": "array",
+              "maxItems": 256,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false,
+      "description": "打开一个应用或网址，拿到最前面，最多等 2.5 秒。回复 { pid, bundleId, name, launched, front }。找不到报 APP_NOT_FOUND，details.candidates 是几个最像的 [{ name, bundleId }]。"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string",
+          "const": "raiseWindow"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "windowId": {
+              "description": "lookScreen 的 windows 里的编号。",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "windowId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false,
+      "description": "把一个窗口拿到最前面。回复 { ok, front }。"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string",
+          "const": "systemVolume"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "set": {
+              "description": "调到多少。",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "step": {
+              "description": "在现在的上面加多少，负数是减；结果夹在 0 到 1。和 set 只给一个。",
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "muted": {
+              "description": "静音开还是关。不给的话，set、step 会顺带取消静音。",
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false,
+      "description": "系统缺省输出设备的音量，三样都不给就是只读。不要权限，不走鼠标键盘。回复 { volume, muted }，volume 是设备真正停在的地方。调不了音量的设备报 UNSUPPORTED。"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string",
+          "const": "watchInput"
+        },
+        "params": {
+          "type": "object",
+          "properties": {
+            "on": {
+              "description": "开还是关。",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "on"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false,
+      "description": "用户自己动了键鼠就告诉这条连接：推送 type 为 event 的 user.input { kind: move | click | scroll | key, at }。带我们标记的不算，从不报按了哪个键，每 200 毫秒最多一条。回复 { on }。"
+    }
+  ]
+}

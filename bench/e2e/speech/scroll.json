@@ -1,0 +1,108 @@
+{
+ "name": "scroll",
+ "say": [
+  "往下滚一点。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 1080,
+ "events": [
+  [
+   344,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   1548,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   1641,
+   "user_text",
+   {
+    "text": "往下滚一点。",
+    "final": true,
+    "turnId": "4"
+   }
+  ],
+  [
+   1902,
+   "user_turn",
+   {
+    "text": "往下滚一点。",
+    "addressed": true,
+    "turnId": "4"
+   }
+  ],
+  [
+   3282,
+   "delegate",
+   {
+    "request": "在当前页面上把页面往下滚动一点。",
+    "mode": "act",
+    "turnId": "4"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   814,
+   {
+    "n": 0,
+    "text": "往",
+    "final": false,
+    "silenceMs": 24
+   }
+  ],
+  [
+   814,
+   {
+    "n": 0,
+    "text": "往下",
+    "final": false,
+    "silenceMs": 26
+   }
+  ],
+  [
+   1288,
+   {
+    "n": 0,
+    "text": "往下滚",
+    "final": false,
+    "silenceMs": 203
+   }
+  ],
+  [
+   1290,
+   {
+    "n": 0,
+    "text": "往下滚一",
+    "final": false,
+    "silenceMs": 206
+   }
+  ],
+  [
+   1295,
+   {
+    "n": 0,
+    "text": "往下滚一点",
+    "final": false,
+    "silenceMs": 210
+   }
+  ],
+  [
+   1318,
+   {
+    "n": 0,
+    "text": "往下滚一点",
+    "final": true,
+    "silenceMs": 233
+   }
+  ]
+ ]
+}

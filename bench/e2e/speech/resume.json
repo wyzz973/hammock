@@ -1,0 +1,484 @@
+{
+ "name": "resume",
+ "say": [
+  "把状态筛选切到待审批，勾选赵桂英和郭明，点批量通过，停一下。",
+  "继续。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 10440,
+ "lastMs": 420,
+ "events": [
+  [
+   349,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2515,
+   "user_text",
+   {
+    "text": "把状态",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   3024,
+   "user_text",
+   {
+    "text": "把状态筛选",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   4079,
+   "user_text",
+   {
+    "text": "把状态筛选切到待审批",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   4616,
+   "user_text",
+   {
+    "text": "把状态筛选切到待审批，勾",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   5102,
+   "user_text",
+   {
+    "text": "把状态筛选切到待审批，勾选赵桂",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   6148,
+   "user_text",
+   {
+    "text": "把状态筛选切到待审批，勾选赵桂英和郭",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   6658,
+   "user_text",
+   {
+    "text": "把状态筛选切到待审批，勾选赵桂英和郭明",
+    "final": false,
+    "turnId": "2"
+   }
+  ],
+  [
+   7286,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   7374,
+   "user_text",
+   {
+    "text": "把状态筛选切到待审批，勾选赵桂英和郭明，点批量通过。停一下。",
+    "final": true,
+    "turnId": "2"
+   }
+  ],
+  [
+   7639,
+   "user_turn",
+   {
+    "text": "把状态筛选切到待审批，勾选赵桂英和郭明，点批量通过。停一下。",
+    "addressed": true,
+    "turnId": "2"
+   }
+  ],
+  [
+   10421,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   10895,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   11062,
+   "user_text",
+   {
+    "text": "继续。",
+    "final": true,
+    "turnId": "3"
+   }
+  ],
+  [
+   11382,
+   "user_turn",
+   {
+    "text": "继续。",
+    "addressed": true,
+    "turnId": "3"
+   }
+  ],
+  [
+   12192,
+   "delegate",
+   {
+    "request": "把状态筛选切到待审批，勾选赵桂英和郭明两条记录，然后点击批量通过按钮。",
+    "mode": "act",
+    "turnId": "3"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   802,
+   {
+    "n": 0,
+    "text": "把",
+    "final": false,
+    "silenceMs": 5
+   }
+  ],
+  [
+   806,
+   {
+    "n": 0,
+    "text": "把状",
+    "final": false,
+    "silenceMs": 9
+   }
+  ],
+  [
+   1747,
+   {
+    "n": 0,
+    "text": "把状态",
+    "final": false,
+    "silenceMs": 8
+   }
+  ],
+  [
+   1750,
+   {
+    "n": 0,
+    "text": "把状态筛",
+    "final": false,
+    "silenceMs": 12
+   }
+  ],
+  [
+   1755,
+   {
+    "n": 0,
+    "text": "把状态筛选",
+    "final": false,
+    "silenceMs": 16
+   }
+  ],
+  [
+   1759,
+   {
+    "n": 0,
+    "text": "把状态筛选切",
+    "final": false,
+    "silenceMs": 0
+   }
+  ],
+  [
+   2581,
+   {
+    "n": 0,
+    "text": "把状态筛选切到",
+    "final": false,
+    "silenceMs": 221
+   }
+  ],
+  [
+   2581,
+   {
+    "n": 0,
+    "text": "把状态筛选切到带",
+    "final": false,
+    "silenceMs": 222
+   }
+  ],
+  [
+   2587,
+   {
+    "n": 0,
+    "text": "把状态筛选切到带审",
+    "final": false,
+    "silenceMs": 228
+   }
+  ],
+  [
+   2591,
+   {
+    "n": 0,
+    "text": "把状态筛选切到带审批",
+    "final": false,
+    "silenceMs": 233
+   }
+  ],
+  [
+   2595,
+   {
+    "n": 0,
+    "text": "把状态筛选切到带审批。",
+    "final": false,
+    "silenceMs": 237
+   }
+  ],
+  [
+   2612,
+   {
+    "n": 0,
+    "text": "把状态筛选切到带审批。",
+    "final": true,
+    "silenceMs": 255
+   }
+  ],
+  [
+   3438,
+   {
+    "n": 1,
+    "text": "勾",
+    "final": false,
+    "silenceMs": 18
+   }
+  ],
+  [
+   3441,
+   {
+    "n": 1,
+    "text": "勾选",
+    "final": false,
+    "silenceMs": 2
+   }
+  ],
+  [
+   4386,
+   {
+    "n": 1,
+    "text": "勾选赵",
+    "final": false,
+    "silenceMs": 8
+   }
+  ],
+  [
+   4390,
+   {
+    "n": 1,
+    "text": "勾选赵贵",
+    "final": false,
+    "silenceMs": 12
+   }
+  ],
+  [
+   4395,
+   {
+    "n": 1,
+    "text": "勾选赵贵英",
+    "final": false,
+    "silenceMs": 17
+   }
+  ],
+  [
+   4398,
+   {
+    "n": 1,
+    "text": "勾选赵贵英和",
+    "final": false,
+    "silenceMs": 1
+   }
+  ],
+  [
+   4688,
+   {
+    "n": 1,
+    "text": "勾选赵贵英和郭",
+    "final": false,
+    "silenceMs": 201
+   }
+  ],
+  [
+   4691,
+   {
+    "n": 1,
+    "text": "勾选赵贵英和郭明",
+    "final": false,
+    "silenceMs": 204
+   }
+  ],
+  [
+   4695,
+   {
+    "n": 1,
+    "text": "勾选赵贵英和郭明。",
+    "final": false,
+    "silenceMs": 208
+   }
+  ],
+  [
+   4709,
+   {
+    "n": 1,
+    "text": "勾选赵贵英和郭明。",
+    "final": true,
+    "silenceMs": 222
+   }
+  ],
+  [
+   5565,
+   {
+    "n": 2,
+    "text": "点",
+    "final": false,
+    "silenceMs": 99
+   }
+  ],
+  [
+   5566,
+   {
+    "n": 2,
+    "text": "点批",
+    "final": false,
+    "silenceMs": 3
+   }
+  ],
+  [
+   6106,
+   {
+    "n": 2,
+    "text": "点批量",
+    "final": false,
+    "silenceMs": 206
+   }
+  ],
+  [
+   6110,
+   {
+    "n": 2,
+    "text": "点批量通",
+    "final": false,
+    "silenceMs": 210
+   }
+  ],
+  [
+   6112,
+   {
+    "n": 2,
+    "text": "点批量通过",
+    "final": false,
+    "silenceMs": 213
+   }
+  ],
+  [
+   6133,
+   {
+    "n": 2,
+    "text": "点批量通过",
+    "final": true,
+    "silenceMs": 231
+   }
+  ],
+  [
+   6985,
+   {
+    "n": 3,
+    "text": "停",
+    "final": false,
+    "silenceMs": 162
+   }
+  ],
+  [
+   6992,
+   {
+    "n": 3,
+    "text": "停一",
+    "final": false,
+    "silenceMs": 172
+   }
+  ],
+  [
+   7027,
+   {
+    "n": 3,
+    "text": "停一下",
+    "final": false,
+    "silenceMs": 207
+   }
+  ],
+  [
+   7032,
+   {
+    "n": 3,
+    "text": "停一下。",
+    "final": false,
+    "silenceMs": 211
+   }
+  ],
+  [
+   7043,
+   {
+    "n": 3,
+    "text": "停一下。",
+    "final": true,
+    "silenceMs": 222
+   }
+  ],
+  [
+   10662,
+   {
+    "n": 4,
+    "text": "继",
+    "final": false,
+    "silenceMs": 218
+   }
+  ],
+  [
+   10664,
+   {
+    "n": 4,
+    "text": "继续",
+    "final": false,
+    "silenceMs": 221
+   }
+  ],
+  [
+   10670,
+   {
+    "n": 4,
+    "text": "继续。",
+    "final": false,
+    "silenceMs": 229
+   }
+  ],
+  [
+   10685,
+   {
+    "n": 4,
+    "text": "继续。",
+    "final": true,
+    "silenceMs": 243
+   }
+  ]
+ ]
+}

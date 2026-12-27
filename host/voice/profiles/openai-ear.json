@@ -1,0 +1,43 @@
+{
+  "id": "openai-ear",
+  "label": "OpenAI 语音识别（不出声）",
+  "vendor": "openai",
+  "provider": "openai",
+  "connector": "cloud-ear",
+  "model": "gpt-live-transcribe",
+  "audio": { "inputRate": 24000, "outputRate": 24000 },
+  "capabilities": { "fullDuplex": false, "delegation": "tool", "truncate": false, "serverAec": false, "speaks": false, "vision": "none" },
+  "session": {
+    "name": "OpenAI",
+    "live": {
+      "via": "commit",
+      "dialect": "openai",
+      "endpoint": "realtime?intent=transcription",
+      "setup": {
+        "type": "transcription",
+        "audio": { "input": {
+          "format": { "type": "audio/pcm", "rate": "$rate" },
+          "turn_detection": null,
+          "transcription": { "model": "$model", "languages": ["$language"], "keywords": "$terms" }
+        } }
+      },
+      "terms": { "max": 20, "without": "<>" }
+    },
+    "upload": {
+      "model": "gpt-transcribe",
+      "endpoint": "audio/transcriptions",
+      "form": { "model": "$model", "response_format": "json", "languages[]": "$language", "keywords[]": "$terms", "file": "$audio" },
+      "terms": { "max": 20, "without": "<>" }
+    }
+  },
+  "tier": "untested",
+  "verified": null,
+  "place": 2,
+  "_evidence": {
+    "docs": "2026-12-26 看的：https://developers.openai.com/api/docs/guides/realtime-transcription 、 https://developers.openai.com/api/reference/resources/realtime/client-events 、 https://developers.openai.com/api/docs/guides/speech-to-text",
+    "audio": "实时的只收 24 kHz 的 PCM",
+    "terms": "热词里有尖括号、换行的，整份配置（整个请求）都不收",
+    "perHour": { "unit": "$", "live": 1.02, "upload": 0.27 },
+    "unconfirmed": "没用真密钥试过：快不快、中文准不准、能不能比说话快地收、中途换的热词对正在说的这句管不管用"
+  }
+}

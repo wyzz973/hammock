@@ -1,0 +1,29 @@
+{
+  "id": "tencent-ear",
+  "label": "腾讯云语音识别（不出声）",
+  "vendor": "tencent",
+  "provider": "tencent",
+  "connector": "cloud-ear",
+  "model": "hy-asr-3.0",
+  "audio": { "inputRate": 16000, "outputRate": 24000 },
+  "capabilities": { "fullDuplex": false, "delegation": "tool", "truncate": false, "serverAec": false, "speaks": false, "vision": "none" },
+  "session": {
+    "name": "腾讯云",
+    "upload": {
+      "endpoint": "tenlai/asrproxy/hy/sentence_recognition",
+      "json": { "model": "$model", "source_type": 1, "data": "$audio", "data_len": "$bytes", "voice_encode_format": "wav" },
+      "text": "output.text",
+      "maxSeconds": 60
+    },
+    "errors": { "401007": "no_money", "401008": "no_money", "403004": "no_money", "400004": "no_model" }
+  },
+  "tier": "untested",
+  "verified": null,
+  "_evidence": {
+    "docs": "https://cloud.tencent.com/document/product/1823/141837 、 https://cloud.tencent.com/document/product/1823/131595",
+    "perHour": { "unit": "¥", "upload": 0.79 },
+    "limits": "一次最多 60 秒",
+    "json": "没有热词，不能指定语言",
+    "unconfirmed": "没用真密钥试过：快不快、准不准"
+  }
+}

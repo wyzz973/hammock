@@ -1,0 +1,352 @@
+{
+ "name": "depends",
+ "say": [
+  "要是曹华已经通过了就不用管，没通过的话把他勾上。"
+ ],
+ "voice": "Tingting",
+ "profile": "moss-live",
+ "speechMs": 4760,
+ "lastMs": 4760,
+ "events": [
+  [
+   353,
+   "user_speech",
+   {
+    "phase": "start"
+   }
+  ],
+  [
+   2541,
+   "user_text",
+   {
+    "text": "要是曹",
+    "final": false,
+    "turnId": "4"
+   }
+  ],
+  [
+   3057,
+   "user_text",
+   {
+    "text": "要是曹华已经通过",
+    "final": false,
+    "turnId": "4"
+   }
+  ],
+  [
+   3580,
+   "user_text",
+   {
+    "text": "要是曹华已经通过了",
+    "final": false,
+    "turnId": "4"
+   }
+  ],
+  [
+   4102,
+   "user_text",
+   {
+    "text": "要是曹华已经通过了，就不用",
+    "final": false,
+    "turnId": "4"
+   }
+  ],
+  [
+   4688,
+   "user_text",
+   {
+    "text": "要是曹华已经通过了，就不用管",
+    "final": false,
+    "turnId": "4"
+   }
+  ],
+  [
+   5140,
+   "user_text",
+   {
+    "text": "要是曹华已经通过了，就不用管；没",
+    "final": false,
+    "turnId": "4"
+   }
+  ],
+  [
+   5214,
+   "user_speech",
+   {
+    "phase": "stop"
+   }
+  ],
+  [
+   5307,
+   "user_text",
+   {
+    "text": "要是曹华已经通过了，就不用管；没通过的话，把他勾上。",
+    "final": true,
+    "turnId": "4"
+   }
+  ],
+  [
+   5575,
+   "user_turn",
+   {
+    "text": "要是曹华已经通过了，就不用管；没通过的话，把他勾上。",
+    "addressed": true,
+    "turnId": "4"
+   }
+  ],
+  [
+   6917,
+   "delegate",
+   {
+    "request": "在待审批名单中查看曹华的状态：如果曹华已经通过了，就不做任何操作；如果曹华还没通过，就把曹华勾上。",
+    "mode": "act",
+    "turnId": "4"
+   }
+  ]
+ ],
+ "heard": [
+  [
+   796,
+   {
+    "n": 0,
+    "text": "要",
+    "final": false,
+    "silenceMs": 20
+   }
+  ],
+  [
+   798,
+   {
+    "n": 0,
+    "text": "要是",
+    "final": false,
+    "silenceMs": 2
+   }
+  ],
+  [
+   1749,
+   {
+    "n": 0,
+    "text": "要是曹",
+    "final": false,
+    "silenceMs": 9
+   }
+  ],
+  [
+   1750,
+   {
+    "n": 0,
+    "text": "要是曹华",
+    "final": false,
+    "silenceMs": 12
+   }
+  ],
+  [
+   1752,
+   {
+    "n": 0,
+    "text": "要是曹华已",
+    "final": false,
+    "silenceMs": 15
+   }
+  ],
+  [
+   1755,
+   {
+    "n": 0,
+    "text": "要是曹华已经",
+    "final": false,
+    "silenceMs": 17
+   }
+  ],
+  [
+   1761,
+   {
+    "n": 0,
+    "text": "要是曹华已经通",
+    "final": false,
+    "silenceMs": 4
+   }
+  ],
+  [
+   2707,
+   {
+    "n": 0,
+    "text": "要是曹华已经通过",
+    "final": false,
+    "silenceMs": 29
+   }
+  ],
+  [
+   2709,
+   {
+    "n": 0,
+    "text": "要是曹华已经通过了",
+    "final": false,
+    "silenceMs": 32
+   }
+  ],
+  [
+   2711,
+   {
+    "n": 0,
+    "text": "要是曹华已经通过了 ，",
+    "final": false,
+    "silenceMs": 33
+   }
+  ],
+  [
+   2713,
+   {
+    "n": 0,
+    "text": "要是曹华已经通过了 ，就",
+    "final": false,
+    "silenceMs": 36
+   }
+  ],
+  [
+   2716,
+   {
+    "n": 0,
+    "text": "要是曹华已经通过了 ，就不",
+    "final": false,
+    "silenceMs": 38
+   }
+  ],
+  [
+   2719,
+   {
+    "n": 0,
+    "text": "要是曹华已经通过了 ，就不用",
+    "final": false,
+    "silenceMs": 41
+   }
+  ],
+  [
+   2887,
+   {
+    "n": 0,
+    "text": "要是曹华已经通过了 ，就不用管",
+    "final": false,
+    "silenceMs": 209
+   }
+  ],
+  [
+   2892,
+   {
+    "n": 0,
+    "text": "要是曹华已经通过了 ，就不用管。",
+    "final": false,
+    "silenceMs": 214
+   }
+  ],
+  [
+   2911,
+   {
+    "n": 0,
+    "text": "要是曹华已经通过了 ，就不用管。",
+    "final": true,
+    "silenceMs": 233
+   }
+  ],
+  [
+   3753,
+   {
+    "n": 1,
+    "text": "没",
+    "final": false,
+    "silenceMs": 18
+   }
+  ],
+  [
+   3756,
+   {
+    "n": 1,
+    "text": "没通",
+    "final": false,
+    "silenceMs": 21
+   }
+  ],
+  [
+   3760,
+   {
+    "n": 1,
+    "text": "没通过",
+    "final": false,
+    "silenceMs": 3
+   }
+  ],
+  [
+   4702,
+   {
+    "n": 1,
+    "text": "没通过的",
+    "final": false,
+    "silenceMs": 8
+   }
+  ],
+  [
+   4705,
+   {
+    "n": 1,
+    "text": "没通过的画",
+    "final": false,
+    "silenceMs": 11
+   }
+  ],
+  [
+   4710,
+   {
+    "n": 1,
+    "text": "没通过的画把",
+    "final": false,
+    "silenceMs": 15
+   }
+  ],
+  [
+   4714,
+   {
+    "n": 1,
+    "text": "没通过的画把他",
+    "final": false,
+    "silenceMs": 20
+   }
+  ],
+  [
+   4964,
+   {
+    "n": 1,
+    "text": "没通过的画把他勾",
+    "final": false,
+    "silenceMs": 208
+   }
+  ],
+  [
+   4966,
+   {
+    "n": 1,
+    "text": "没通过的画把他勾上",
+    "final": false,
+    "silenceMs": 210
+   }
+  ],
+  [
+   4973,
+   {
+    "n": 1,
+    "text": "没通过的画把他勾上。",
+    "final": false,
+    "silenceMs": 218
+   }
+  ],
+  [
+   4987,
+   {
+    "n": 1,
+    "text": "没通过的画把他勾上。",
+    "final": true,
+    "silenceMs": 231
+   }
+  ]
+ ]
+}

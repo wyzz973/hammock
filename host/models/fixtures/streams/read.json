@@ -1,0 +1,112 @@
+{
+  "deepseek-flash-chat-json.sse": {
+    "text": "{\"say\":\"输入 hello 并点击计数按钮\",\"actions\":[{\"do\":\"type\",\"target\":3,\"text\":\"hello\"},{\"do\":\"click\",\"target\":5}]}",
+    "thinking": "",
+    "finishReason": "stop",
+    "usage": {
+      "inputTokens": 1623,
+      "outputTokens": 36,
+      "cachedInputTokens": 256,
+      "reasoningTokens": null
+    }
+  },
+  "deepseek-flash-tools-thinking.1.sse": {
+    "text": "",
+    "thinking": "",
+    "finishReason": "tool_calls",
+    "usage": {
+      "inputTokens": 3071,
+      "outputTokens": 37,
+      "cachedInputTokens": 2816,
+      "reasoningTokens": 0
+    }
+  },
+  "deepseek-flash-tools-thinking.2.sse": {
+    "text": "",
+    "thinking": "The click already happened once, count is 1. Task complete. But wait—was the initial count 0? The progress shows click #5 done, count: 1. So done.",
+    "finishReason": "tool_calls",
+    "usage": {
+      "inputTokens": 3204,
+      "outputTokens": 112,
+      "cachedInputTokens": 3070,
+      "reasoningTokens": 40
+    }
+  },
+  "gpt-6.1-terra-chat-tools.sse": {
+    "text": "",
+    "thinking": "",
+    "finishReason": "tool_calls",
+    "usage": {
+      "inputTokens": 2677,
+      "outputTokens": 17,
+      "cachedInputTokens": null,
+      "reasoningTokens": null
+    }
+  },
+  "gpt-6.1-terra-responses-tools.sse": {
+    "text": "",
+    "thinking": "",
+    "finishReason": "completed",
+    "usage": {
+      "inputTokens": 2689,
+      "outputTokens": 22,
+      "cachedInputTokens": 0,
+      "reasoningTokens": 0
+    }
+  },
+  "grok-4.20-chat-lines.sse": {
+    "text": "set 3 \"hello\"\nclick 5\ndone \"Text set to hello and count incremented\" evidence \"Count: 1\" \"hello\"",
+    "thinking": "",
+    "finishReason": "stop",
+    "usage": {
+      "inputTokens": 2118,
+      "outputTokens": 30,
+      "cachedInputTokens": 128,
+      "reasoningTokens": 0
+    }
+  },
+  "grok-4.20-chat-tools.sse": {
+    "text": "",
+    "thinking": "",
+    "finishReason": "tool_calls",
+    "usage": {
+      "inputTokens": 3362,
+      "outputTokens": 9,
+      "cachedInputTokens": 128,
+      "reasoningTokens": 0
+    }
+  },
+  "grok-4.7-chat-tools.sse": {
+    "text": "我来把文本框内容改成 hello。",
+    "thinking": "",
+    "finishReason": "tool_calls",
+    "usage": {
+      "inputTokens": 4475,
+      "outputTokens": 25,
+      "cachedInputTokens": 1152,
+      "reasoningTokens": 38
+    }
+  },
+  "grok-4.7-responses-tools.1.sse": {
+    "text": "我来点一次 Increment primary 按钮。",
+    "thinking": "",
+    "finishReason": "completed",
+    "usage": {
+      "inputTokens": 4477,
+      "outputTokens": 37,
+      "cachedInputTokens": 1152,
+      "reasoningTokens": 19
+    }
+  },
+  "grok-4.7-responses-tools.2.sse": {
+    "text": "计数已变为 1，说明按钮已点过一次。",
+    "thinking": "",
+    "finishReason": "completed",
+    "usage": {
+      "inputTokens": 4612,
+      "outputTokens": 67,
+      "cachedInputTokens": 1152,
+      "reasoningTokens": 29
+    }
+  }
+}
