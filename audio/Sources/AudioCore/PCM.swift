@@ -31,7 +31,7 @@ public enum PCM {
         let count = bytes.count / 2
         guard count > 0 else { return [] }
         var out = [Int16](repeating: 0, count: count)
-        bytes.withUnsafeBytes { raw in
+        bytes.withUnsafeBytes { (raw: UnsafeRawBufferPointer) in
             out.withUnsafeMutableBufferPointer { dst in
                 for i in 0..<count {
                     let lo = UInt16(raw[2 * i])
@@ -45,7 +45,7 @@ public enum PCM {
 
     public static func littleEndianBytes(_ samples: [Int16]) -> Data {
         var data = Data(count: samples.count * 2)
-        data.withUnsafeMutableBytes { raw in
+        data.withUnsafeMutableBytes { (raw: UnsafeMutableRawBufferPointer) in
             for (i, s) in samples.enumerated() {
                 let u = UInt16(bitPattern: s)
                 raw[2 * i] = UInt8(u & 0xFF)

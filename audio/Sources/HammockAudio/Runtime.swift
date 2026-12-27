@@ -104,7 +104,7 @@ final class LineWriter: @unchecked Sendable {
 
     /// 写到文件描述符 1。主机先走、管道断了也不崩（SIGPIPE 已忽略）。
     private static func writeAll(_ data: Data) {
-        data.withUnsafeBytes { raw in
+        data.withUnsafeBytes { (raw: UnsafeRawBufferPointer) in
             guard let base = raw.baseAddress else { return }
             var offset = 0
             while offset < raw.count {
