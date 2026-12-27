@@ -297,7 +297,8 @@ struct EarTests {
 
     /// 说到一半静音、停止、听写坏了：开了口的一定有一条收口，不让主机以为一直有人在说。
     @Test func speakingAlwaysEnds() async throws {
-        for (k, cut) in [{ (r: Rig) in r.ear.discard() }, { $0.ear.missed() }, { $0.ear.end() }, { $0.opened[0].report(.failed("断了")) }].enumerated() {
+        let cuts: [(Rig) -> Void] = [{ $0.ear.discard() }, { $0.ear.missed() }, { $0.ear.end() }, { $0.opened[0].report(.failed("断了")) }]
+        for (k, cut) in cuts.enumerated() {
             let rig = Rig { _, report in FakeRecognizer(report: report) { _ in "好" } }
             rig.begin(speaking: true)
             #expect(await rig.wait { rig.states.count == 1 })

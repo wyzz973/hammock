@@ -9,9 +9,9 @@ import Testing
     await withCheckedContinuation { done in RunLoop.main.perform { done.resume(returning: MainActor.assumeIsolated(work)) } }
 }
 
-extension SettingsScene.Stage: CustomTestReflectable {
+extension SettingsScene.Stage: CustomReflectable {
     /// 断言没过时不把整扇窗都印出来。
-    package nonisolated var customTestMirror: Mirror { Mirror(self, children: [:]) }
+    package nonisolated var customMirror: Mirror { Mirror(self, children: [:]) }
 }
 
 extension SettingsScene.Stage {

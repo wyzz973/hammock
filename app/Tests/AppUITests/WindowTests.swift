@@ -87,7 +87,8 @@ struct WindowTests {
         #expect(launcher.told == ["restartHost"])
     }
 
-    @Test func 让到一边再回到原来的地方() async {
+    @Test(.enabled(if: CGDisplayIsAsleep(CGMainDisplayID()) == 0, "屏幕熄着的时候系统不走窗口动画"))
+    func 让到一边再回到原来的地方() async {
         let window = TestWindow.open(Text("试")), desk = Desk(), home = window.frame
         defer {
             window.close()
