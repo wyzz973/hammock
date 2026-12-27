@@ -231,11 +231,11 @@ struct GlassBarLayout {
     private func statusButtons(_ s: BarScene) -> [(BarAction, GlassBarLayout.ButtonKind, CGFloat)] {
         s.actions.compactMap { a -> (BarAction, GlassBarLayout.ButtonKind, CGFloat)? in
             switch (a.id, a.role) {
-            case (_, .destructiveIcon): return (a.id, iconKind(a, s), g.statusButton)
-            case (_, .icon) where isMic(a) || isScreen(a): return (a.id, iconKind(a, s), g.miniMic)
+            case (_, .destructiveIcon): return (a.id, iconKind(a, s), CGFloat(g.statusButton))
+            case (_, .icon) where isMic(a) || isScreen(a): return (a.id, iconKind(a, s), CGFloat(g.miniMic))
             case (_, .primary), (_, .secondary):
                 let w = PaintKit.width(a.label, font: font(FontSpec(13, .semibold))) + 28
-                return (a.id, .pill(a.label, key: nil, tinted: a.role == .primary), max(g.statusButton, w.rounded(.up)))
+                return (a.id, .pill(a.label, key: nil, tinted: a.role == .primary), max(CGFloat(g.statusButton), CGFloat(w.rounded(.up))))
             default: return nil
             }
         }
