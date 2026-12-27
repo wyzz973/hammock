@@ -204,7 +204,8 @@ test('下拉框：现在这一项对着按钮弹出来；一屏放不下的用�
   await native.request('screenInput', { do: 'scroll', x: now.bounds[0] + 20, y: now.bounds[1] + 5, dx: 0, dy: 700 }); await pause(200)
   assert.ok((await menu()).some((e) => e.label === '22:45'), '滚下去就有了')
   await click(native, '19:30')
-  assert.equal((await native.desk.state()).apps.calendar.events.find((e) => e.title === '看展').end, '2026-12-26 19:30')
+  const end = (s) => s.apps.calendar.events.find((e) => e.title === '看展').end
+  assert.equal(end(await until(native, (s) => end(s) !== '2026-12-26 17:00')), '2026-12-26 19:30') // 点了菜单要过一会儿才算数，慢的机器上更久
 })
 
 test('对话框里的输入框：⌘A 全选、打字换掉；别的 ⌘ 组合键照旧不管用', async (t) => {

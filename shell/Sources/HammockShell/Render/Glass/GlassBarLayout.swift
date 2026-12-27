@@ -229,7 +229,7 @@ struct GlassBarLayout {
     /// 状态条的按钮：停止是玻璃圆钮；其余（暂停时的继续、停止，指引时的执行）是小胶囊，主按钮带颜色；
     /// 对话开着时的小麦克风是 26 的圆。
     private func statusButtons(_ s: BarScene) -> [(BarAction, GlassBarLayout.ButtonKind, CGFloat)] {
-        s.actions.compactMap { a in
+        s.actions.compactMap { a -> (BarAction, GlassBarLayout.ButtonKind, CGFloat)? in
             switch (a.id, a.role) {
             case (_, .destructiveIcon): return (a.id, iconKind(a, s), g.statusButton)
             case (_, .icon) where isMic(a) || isScreen(a): return (a.id, iconKind(a, s), g.miniMic)
@@ -356,7 +356,7 @@ struct GlassBarLayout {
         if !shown.isEmpty {
             y += g.factsMargin.top
             let lineH = (g.factsFont.size * g.factsLineHeight).rounded()
-            let boxH = g.factsPadding.height * 2 + lineH * CGFloat(shown.count)
+            let boxH: CGFloat = g.factsPadding.height * CGFloat(2) + lineH * CGFloat(shown.count)
             let box = CGRect(x: pad.leading, y: y, width: inner, height: boxH)
             l.facts = box
             var fy = box.minY + g.factsPadding.height

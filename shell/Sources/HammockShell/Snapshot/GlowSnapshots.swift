@@ -80,7 +80,8 @@ import ShellCore
         ctx.setFillColor((dark ? RGBA(hex: 0x14181D) : RGBA(hex: 0xFFFFFF)).cgColor)
         ctx.fill(box)
         let ink = dark ? RGBA(hex: 0xC9D2D8) : RGBA(hex: 0x39464D)
-        for (i, line) in (typing ? ["收件人：张三", "主题：Q4 评审材料", "正文写到这里"] : ["新版引导上线之后，次日留存从", "31% 回到了 38%，样本都超过了", "四千人，结论比较稳。"]).enumerated() {
+        let lines: [String] = typing ? ["收件人：张三", "主题：Q4 评审材料", "正文写到这里"] : ["新版引导上线之后，次日留存从", "31% 回到了 38%，样本都超过了", "四千人，结论比较稳。"]
+        for (i, line) in lines.enumerated() {
             PaintKit.draw(PaintKit.line(line, font: .systemFont(ofSize: 14), color: ink.cgColor), at: CGPoint(x: box.minX + 18, y: box.minY + 44 + CGFloat(i) * 25), lineHeight: 25, in: ctx)
         }
     }

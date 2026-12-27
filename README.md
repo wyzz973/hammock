@@ -66,7 +66,7 @@ Hammock 没有自己的服务器。发送什么、发给谁、何时发送，在
 
 ### 从源码构建
 
-需要 Xcode 26 和 Node 24.5 或更新版本。Node 使用官网或 nvm 安装的版本，Homebrew 安装的无法打包进应用。没有其他依赖。
+需要 Xcode 26 或更新版本，以及 Node 24.5 或更新版本。Node 使用官网或 nvm 安装的版本，Homebrew 安装的无法打包进应用。没有其他依赖。
 
 ```bash
 git clone https://github.com/wyzz973/hammock.git
