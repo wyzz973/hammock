@@ -34,6 +34,8 @@ let package = Package(
                 .linkedFramework("AudioToolbox"),
                 .linkedFramework("Speech"),
                 .unsafeFlags(["-Xlinker", "-sectcreate", "-Xlinker", "__TEXT", "-Xlinker", "__info_plist", "-Xlinker", infoPlist]),
+                // 写明记进程序的最低系统和 SDK 版本（约定在 scripts/lib/macho.mjs）：不写的话，各版 Xcode 记的不一样，系统对待它的方式也会跟着变。
+                .unsafeFlags(["-Xlinker", "-platform_version", "-Xlinker", "macos", "-Xlinker", "15.0", "-Xlinker", "15.0"], .when(configuration: .release)),
             ]
         ),
         .testTarget(name: "AudioCoreTests", dependencies: ["AudioCore", "CAudioRT"], path: "Tests/AudioCoreTests"),

@@ -25,7 +25,7 @@
 ## 最低系统和 SDK 版本是钉死的
 
 怎么编见[开发文档](../docs/dev/README.md#编)。`scripts/build-all.sh` 编完会核对记进每个程序里的最低系统和 SDK 版本。
-这两个数会改变系统对待它们的方式：只有启动器用当前的 SDK（它有标准窗口，要当前系统的样子），另外三样钉在量过的那个值上（`scripts/lib/macho.mjs`）。所以不要换成 Xcode 工程，也不要随手改 `Package.swift` 里的最低系统。
+这两个数会改变系统对待它们的方式：只有启动器用当前的 SDK（它有标准窗口，要当前系统的样子），另外三样钉在量过的那个值上（`scripts/lib/macho.mjs`）。这三样的值在各自的 `Package.swift` 里写明，用哪一版 Xcode 编都一样。所以不要换成 Xcode 工程，也不要随手改 `Package.swift` 里的这两个数。
 
 ## 签名
 

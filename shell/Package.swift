@@ -12,7 +12,9 @@ let package = Package(
     ],
     targets: [
         .target(name: "ShellCore", path: "Sources/ShellCore"),
-        .executableTarget(name: "HammockShell", dependencies: ["ShellCore"], path: "Sources/HammockShell"),
+        // 写明记进程序的最低系统和 SDK 版本（约定在 scripts/lib/macho.mjs）：不写的话，各版 Xcode 记的不一样，系统对待它的方式也会跟着变。
+        .executableTarget(name: "HammockShell", dependencies: ["ShellCore"], path: "Sources/HammockShell",
+                          linkerSettings: [.unsafeFlags(["-Xlinker", "-platform_version", "-Xlinker", "macos", "-Xlinker", "14.0", "-Xlinker", "14.0"], .when(configuration: .release))]),
         .testTarget(name: "ShellCoreTests", dependencies: ["ShellCore"], path: "Tests/ShellCoreTests"),
         // 面板机制里离不开 AppKit 的部分（点击怎么分发）。只建不上屏的窗口，不碰用户的屏幕和键盘。
         .testTarget(name: "HammockShellTests", dependencies: ["HammockShell", "ShellCore"], path: "Tests/HammockShellTests"),
